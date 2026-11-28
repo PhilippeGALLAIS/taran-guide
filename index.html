@@ -85,7 +85,7 @@ tr.stop td:first-child{color:var(--orange);font-weight:700}
   <a class="logo" href="#/">TARAN<span>+</span> <span style="color:var(--discret);font-weight:500;font-size:14px">le guide</span></a>
 </header>
 <main id="app"></main>
-<footer>Guide TARAN+ · version de l'appli : 0.30.2 · <a href="#/" style="color:inherit">Sommaire</a></footer>
+<footer>Guide TARAN+ · version de l'appli : 1.0 · <a href="#/" style="color:inherit">Sommaire</a></footer>
 </div>
 
 <script>
@@ -95,6 +95,7 @@ const PAGES = {
   chapo:"Posez le téléphone devant la cible : TARAN+ voit chaque nouvel impact et tient le compte pour vous.",
   etapes:[
    {t:"Choisir la cible, le calibre et l'arme",x:"Sélectionnez la cible, le calibre et l'arme de votre râtelier, puis le nombre de coups attendus par photo.",s:"img:reglages"},
+   {t:"Chronométrer mes coups",x:"En option, le micro note l'instant de chaque coup pendant la séance. Avec une arme apprise, les tirs des voisins sont ignorés. Rien ne s'affiche pendant le tir, seulement un petit micro en haut de l'écran : les temps partent dans l'Analyse avec la série.",s:"img:livechrono"},
    {t:"Cadrer la cible",x:"Mettez la cible ENTIÈRE dans le repère. Le cadre devient vert quand elle est bien reconnue, rouge sinon.",s:"img:cadre"},
    {t:"Photographier : TARAN+ compte",x:"Chaque impact détecté est marqué. Touchez un impact pour le retirer, une zone vide pour en ajouter un.",s:"img:estim1"},
    {t:"Voir le score estimé",x:"Le score et la répartition par zone s'affichent. Estimation rapide : pour l'enregistrer, passez par l'analyse.",s:"img:estim2"}],
@@ -112,7 +113,7 @@ const PAGES = {
    {t:"Enregistrer la cible",x:"La cible validée rejoint la séance, avec sa miniature et son nombre d'impacts.",s:"img:seancecible"},
    {t:"Statistiques de groupement",x:"Les impacts sont tracés autour du centre, avec le cercle du rayon moyen. Saisissez la distance de tir pour avoir aussi des MOA.",s:"img:grp1"},
    {t:"Les chiffres du groupement",x:"Écart extrême, rayon moyen, CEP 90, écart-type, surface et point moyen d'impact par rapport au centre.",s:"img:grp2"},
-   {t:"Lire le bilan de la séance",x:"Progression photo par photo, estimation Live comparée à l'analyse précise, moyenne par impact.",s:"img:bilan"}],
+   {t:"Lire le bilan de la séance",x:"Progression photo par photo, estimation Live comparée à l'analyse précise, moyenne par impact. Si vos coups ont été chronométrés dans le C50 Live : durée de chaque série, écart moyen entre deux coups, régularité, doublettes et sons ignorés.",s:"img:bilan"}],
   note:""},
  calibrage:{ico:"📏",nom:"Calibrage",court:"Donner l'échelle à la photo pour avoir des mm exacts.",
   chapo:"Le calibrage dit à TARAN+ combien de millimètres font deux points de la photo. Regardez l'animation.",
@@ -126,11 +127,13 @@ const PAGES = {
  timer:{ico:"⏱️",nom:"Shot timer",court:"Chronomètre de tir : libre, 3 s / 7 s, olympique, Five to Gogo.",
   chapo:"Un vrai timer de stand : bip de départ, temps de chaque coup, bilan de série.",
   etapes:[
-   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique ou Five to Gogo.",s:"img:timer"},
+   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique ou Five to Gogo. La tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
    {t:"Régler l'entraînement",x:"Nombre de coups, départ immédiat, fixe ou aléatoire, temps imparti : tout se règle avec des curseurs ou les boutons − / +.",s:"img:libre"},
    {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Gogo ont leurs propres réglages. C50 Live peut compter les points entre les séries.",s:"img:t37"},
-   {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"}],
-  note:""},
+   {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"},
+   {t:"Apprendre mon arme",x:"Choisissez l'arme, puis tirez 5 coups, un à la fois, en validant chacun. « Valider » prend le dernier son entendu ; si un voisin a tiré en même temps, écartez-le et tirez à nouveau. Ensuite, le Shot timer et le C50 Live ignorent les tirs qui ne ressemblent pas à votre arme, doublettes comprises.",s:"img:apprendre"},
+   {t:"Un profil qui s'affine seul",x:"Chaque série propre (le bon nombre de coups, tous reconnus, aucun parasite) affine le profil. Si vous changez de stand ou de munitions et que des coups sont ignorés à tort, utilisez « Réapprendre ».",s:"img:apprendre"}],
+  note:"Le son est analysé en direct : il n'est jamais enregistré. Le profil d'une arme n'est qu'une petite valeur gardée sur votre téléphone."},
  diy:{ico:"🏁",nom:"DIY Five to Gogo",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
   chapo:"",etapes:[],note:""},
  ratelier:{ico:"🔫",nom:"Râtelier",court:"Vos armes, leurs lots de munitions et leur calibre.",
@@ -157,12 +160,16 @@ const PAGES = {
    {t:"Modifier la séance",x:"Changez son nom, sa date et son heure. La date de la photo peut être reprise en un toucher.",s:"img:modifseance"},
    {t:"Glisser vers la gauche : Supprimer",x:"Une ligne glissée vers la gauche fait apparaître le bouton rouge Supprimer.",s:"img:glisserG"},
    {t:"Confirmer la suppression",x:"Une confirmation est demandée : la séance et toutes ses cibles (photos, calibrages, impacts) seront définitivement supprimées.",s:"img:suppr"},
-   {t:"Les temps du Shot timer",x:"L'onglet Timer suit, par mode, le temps moyen par coup, la tendance et le classement des séries de la dernière passe. Les modes sans donnée se masquent seuls.",s:"img:timerhisto"}],
+   {t:"Les temps du Shot timer",x:"L'onglet Timer suit, par mode, le temps moyen par coup, la tendance et le classement des séries de la dernière passe. Les modes sans donnée se masquent seuls. ",s:"img:timerhisto"},
+   {t:"Les temps par arme",x:"Sous les modes, la section « Par arme » rappelle le profil audio appris de chaque arme. Dès que vous tirez avec, elle donne l'écart des doublettes, l'écart entre deux coups au C50 Live et la part de sons ignorés, avec leur évolution.",s:"img:timerarme"}],
   note:""},
- reglages:{ico:"⚙️",nom:"Réglages",court:"Langue, thème, sauvegarde, assistance.",
+ reglages:{ico:"⚙️",nom:"Réglages",court:"Langue, pays, cibles, thème, sauvegarde.",
   chapo:"Les réglages généraux de l'application.",
   etapes:[
-   {t:"Langue, thème et taille du texte",x:"Français ou English, thème sombre, clair ou celui du système, et trois tailles de texte. La langue s'applique tout de suite. L'alerte munitions fixe le seuil par défaut.",s:"img:reg1"},
+   {t:"Choisir la langue",x:"13 langues : français, anglais, allemand, espagnol, italien, portugais, néerlandais, polonais, tchèque, suédois, norvégien, danois et finnois. La langue s'applique tout de suite, sans redémarrer.",s:"img:langue"},
+   {t:"Le pays d'usage",x:"Il sert seulement à proposer les cibles de vos fédérations (France : FFTir, UFOLEP et ISSF). Il ne change ni la langue, ni les unités, ni vos séances.",s:"img:pays"},
+   {t:"Ma liste de cibles",x:"Touchez une cible pour l'ajouter à vos listes ou l'en retirer, ou le bouton d'une famille pour toutes ses cibles. « Rétablir » revient à la liste de votre pays.",s:"img:maliste"},
+   {t:"Thème et taille du texte",x:"Thème sombre, clair ou celui du système, et trois tailles de texte. L'alerte munitions fixe le seuil par défaut.",s:"img:reg1"},
    {t:"Moteur de détection et remise à zéro",x:"Le processeur (CPU) est utilisé par défaut, c'est le plus fiable. Vous pouvez tester l'accélération matérielle. Chaque catégorie de données peut être réinitialisée séparément, avec confirmation.",s:"img:reg2"},
    {t:"Sauvegarder et restaurer",x:"Un seul fichier chiffré par mot de passe contient armes, séances, munitions, réglages et photos. Idéal avant de changer de téléphone.",s:"img:reg3"},
    {t:"Assistance",x:"Rien n'est envoyé sans votre action : un e-mail est préparé et vous le relisez avant l'envoi. La politique de confidentialité est accessible ici.",s:"img:reg4"}],
