@@ -85,7 +85,7 @@ tr.stop td:first-child{color:var(--orange);font-weight:700}
   <a class="logo" href="#/">TARAN<span>+</span> <span style="color:var(--discret);font-weight:500;font-size:14px">le guide</span></a>
 </header>
 <main id="app"></main>
-<footer>Guide TARAN+ · version de l'appli : 1.0 · <a href="#/" style="color:inherit">Sommaire</a></footer>
+<footer>Guide TARAN+ · version de l'appli : 1.0.6 · <a href="#/" style="color:inherit">Sommaire</a></footer>
 </div>
 
 <script>
@@ -376,7 +376,8 @@ const app=document.getElementById("app");
 let timerHandle=null;
 function accueil(){
  app.innerHTML=`<h1>Tout savoir sur TARAN+</h1><p class="chapo">Choisissez une rubrique, comme dans le sommaire de l'appli. Chaque page explique pas à pas, avec une animation.</p>
- <div class="grille">${ORDRE.map(k=>`<a class="tuile" href="#/${k}"><span class="ico">${PAGES[k].ico}</span><b>${PAGES[k].nom}</b><small>${PAGES[k].court}</small></a>`).join("")}</div>`;
+ <div class="grille">${ORDRE.map(k=>`<a class="tuile" href="#/${k}"><span class="ico">${PAGES[k].ico}</span><b>${PAGES[k].nom}</b><small>${PAGES[k].court}</small></a>`).join("")}</div>
+ <p class="chapo" style="margin-top:20px">Vue d'ensemble de l'appli sur une seule image : <a href="doc/diagramme-fonctionnel-taran.png" target="_blank" rel="noopener" style="color:var(--vert)">diagramme fonctionnel (PNG)</a>.</p>`;
 }
 function page(k){
  const d=PAGES[k]; if(!d) return accueil();
