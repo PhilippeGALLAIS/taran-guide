@@ -377,7 +377,7 @@ let timerHandle=null;
 function accueil(){
  app.innerHTML=`<h1>Tout savoir sur TARAN+</h1><p class="chapo">Choisissez une rubrique, comme dans le sommaire de l'appli. Chaque page explique pas à pas, avec une animation.</p>
  <div class="grille">${ORDRE.map(k=>`<a class="tuile" href="#/${k}"><span class="ico">${PAGES[k].ico}</span><b>${PAGES[k].nom}</b><small>${PAGES[k].court}</small></a>`).join("")}</div>
- <p class="chapo" style="margin-top:20px">Vue d'ensemble de l'appli sur une seule image : <a href="doc/diagramme-fonctionnel-taran.png" target="_blank" rel="noopener" style="color:var(--vert)">diagramme fonctionnel (PNG)</a>.</p>`;
+ <p class="chapo" style="margin-top:20px">Vue d'ensemble de l'appli sur une seule image : <a href="doc/diagramme-fonctionnel-taran.svg" target="_blank" rel="noopener" style="color:var(--vert)">diagramme fonctionnel</a>.</p>`;
 }
 function page(k){
  const d=PAGES[k]; if(!d) return accueil();
