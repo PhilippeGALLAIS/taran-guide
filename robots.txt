@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://philippegallais.github.io/taran-guide/sitemap.xml
