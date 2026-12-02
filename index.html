@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Guide de l'application TARAN+ : analyse de cible, C50 Live, shot timer, râtelier, entretien, historique.">
-<title>Guide TARAN+</title>
+<title>Guide TARAN+ : application Android de tir sportif</title>
+<link rel="canonical" href="https://philippegallais.github.io/taran-guide/">
 <style>
 :root{
   --bg:#F2F4F6; --carte:#FFFFFF; --texte:#14181D; --discret:#5E6A76; --trait:#D9DEE3;
@@ -377,7 +378,7 @@ let timerHandle=null;
 function accueil(){
  app.innerHTML=`<h1>Tout savoir sur TARAN+</h1><p class="chapo">Choisissez une rubrique, comme dans le sommaire de l'appli. Chaque page explique pas à pas, avec une animation.</p>
  <div class="grille">${ORDRE.map(k=>`<a class="tuile" href="#/${k}"><span class="ico">${PAGES[k].ico}</span><b>${PAGES[k].nom}</b><small>${PAGES[k].court}</small></a>`).join("")}</div>
- <p class="chapo" style="margin-top:20px">Vue d'ensemble de l'appli sur une seule image : <a href="doc/diagramme-fonctionnel-taran.svg" target="_blank" rel="noopener" style="color:var(--vert)">diagramme fonctionnel</a>.</p>`;
+ <p class="chapo" style="margin-top:20px">Vue d'ensemble de l'appli sur une seule image : <a href="doc/diagramme-fonctionnel.html" target="_blank" rel="noopener" style="color:var(--vert)">diagramme fonctionnel</a>.</p>`;
 }
 function page(k){
  const d=PAGES[k]; if(!d) return accueil();
