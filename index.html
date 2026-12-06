@@ -126,16 +126,39 @@ const PAGES = {
    {t:"L'échelle est fixée",x:"TARAN+ affiche la distance (ici 200 mm). Tous les résultats en découlent.",s:"calibrage",p:3},
    {t:"Sur une vraie cible",x:"Glissez les repères pour ajuster, puis touchez Terminer. Vous pouvez recalibrer à tout moment.",s:"img:calibpose"}],
   note:"Astuce : plus les deux repères sont éloignés, plus le calibrage est précis."},
- timer:{ico:"⏱️",nom:"Shot timer",court:"Chronomètre de tir : libre, 3 s / 7 s, olympique, Five to Gogo.",
+ timer:{ico:"⏱️",nom:"Shot timer",court:"Chronomètre de tir : libre, 3 s / 7 s, olympique, Match TAR, Five to Gogo.",
   chapo:"Un vrai timer de stand : bip de départ, temps de chaque coup, bilan de série.",
   etapes:[
-   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique ou Five to Gogo. La tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
+   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique, Match TAR ou Five to Gogo. La tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
    {t:"Régler l'entraînement",x:"Nombre de coups, départ immédiat, fixe ou aléatoire, temps imparti : tout se règle avec des curseurs ou les boutons − / +.",s:"img:libre"},
    {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Gogo ont leurs propres réglages. C50 Live peut compter les points entre les séries.",s:"img:t37"},
    {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"},
    {t:"Apprendre mon arme",x:"Choisissez l'arme, puis tirez 5 coups, un à la fois, en validant chacun. « Valider » prend le dernier son entendu ; si un voisin a tiré en même temps, écartez-le et tirez à nouveau. Ensuite, le Shot timer et le C50 Live ignorent les tirs qui ne ressemblent pas à votre arme, doublettes comprises.",s:"img:apprendre"},
    {t:"Un profil qui s'affine seul",x:"Chaque série propre (le bon nombre de coups, tous reconnus, aucun parasite) affine le profil. Si vous changez de stand ou de munitions et que des coups sont ignorés à tort, utilisez « Réapprendre ».",s:"img:apprendre"}],
   note:"Le son est analysé en direct : il n'est jamais enregistré. Le profil d'une arme n'est qu'une petite valeur gardée sur votre téléphone."},
+ tar:{ico:"🎖️",nom:"Match TAR",court:"Simuler un match TAR 830, 831 ou 832 sur un seul pas de tir.",
+  chapo:"Les épreuves de tir aux armes réglementaires de la FFTir, de l'installation au bilan : ordres de tir à la voix, coups validés au micro, score avec C50 Live.",
+  etapes:[
+   {t:"Activer les épreuves TAR",x:"Dans Réglages › Langue et pays, l'option « Épreuves TAR 830 / 831 / 832 » est activée d'office en France. Elle ajoute la carte « Match TAR » au menu du Shot timer.",s:"img:tarpays"},
+   {t:"Ouvrir le Match TAR",x:"Dans le menu du Shot timer, touchez la carte « Match TAR ».",s:"img:tarmenu"},
+   {t:"Choisir l'épreuve",x:"830 Pistolet / Revolver et 832 Armes authentiques : essais, précision C50 puis gongs. 831 Vitesse réglementaire : séries de 20 s puis de 10 s. « Fiche règlement » résume les règles.",s:"img:tarepreuve"},
+   {t:"Installer le stand",x:"Une seule C50 ou deux cibles. Les gongs peuvent être simulés par un carré de 200 mm au centre de la C50, ou ce sont de vrais gongs que vous cochez à la main. « + Enregistrer » garde jusqu'à 3 profils.",s:"img:tarinstall"},
+   {t:"L'assistance du match",x:"Le Shot timer valide chaque coup entendu dans le temps. C50 Live s'ouvre tout seul après « Stop » pour compter la série sur la photo de la cible.",s:"img:tarassist"},
+   {t:"Son, micro et options",x:"Ordres de tir à la voix (« Chargez », « Tirez », « Stop »), annonces d'étapes, vibration et décalage du casque Bluetooth. Les pénalités hors temps du règlement sont toujours appliquées.",s:"img:taroptions"},
+   {t:"Vérifier avant de démarrer",x:"Le déroulé de l'épreuve se déplie en haut. Chaque bloc se replie sur un résumé d'une ligne : un coup d'œil suffit avant « Démarrer le match ».",s:"img:tarresume"},
+   {t:"La précision",x:"10 coups en 7 minutes, en deux chargeurs de 5. Chaque coup validé allume une pastille ; le contour vert indique que le temps court. Après le 5e coup, le micro attend la « Pause rameneur » ou « Continuer sans pause ».",s:"img:tarprecision"},
+   {t:"Les gongs",x:"Séries de 5 coups en 20 s puis en 10 s. Annuler la série reste possible tant qu'elle n'est pas finie ; SKIP passe à l'étape suivante.",s:"img:targongs"},
+   {t:"Corriger une série déjà validée",x:"Une tache prise pour un impact ? « ✎ Modifier une série validée » liste les séries déjà comptées. Choisissez celle à corriger.",s:"img:tarchoix"},
+   {t:"Les impacts de la série",x:"Chaque impact est placé sur la cible avec ses points. « Modifier » propose de le remplacer par le vrai impact, ou de le retirer (coup hors cible, 0 point).",s:"img:tarcorr"},
+   {t:"Remplacer par le vrai impact",x:"Touchez la cible là où se trouve le vrai trou : ses points sont calculés, l'ancien impact reste en gris. Le nombre de coups de la série ne change pas.",s:"img:tarremplacer"},
+   {t:"Enregistrer la correction",x:"La ligne corrigée apparaît en vert, avec « Annuler ». « Enregistrer » recalcule la série, les pénalités et le score du match.",s:"img:tarremplace"},
+   {t:"Corriger les gongs",x:"Pour une série de gongs, cochez simplement les gongs tombés.",s:"img:targongcorr"},
+   {t:"Le bilan du match",x:"Score sur 200, points de chaque phase, coups hors temps, pénalités, temps du 1er coup et groupement sur la cible papier.",s:"img:tarbilan"},
+   {t:"Le détail de chaque série",x:"Une frise par série montre l'instant de chaque coup jusqu'au « Stop », avec le 1er coup, l'écart moyen et le dernier coup.",s:"img:tarseries"},
+   {t:"Mes matchs TAR",x:"Historique & progression › Timer › Match TAR : chaque match est gardé, rangé par mois. Touchez un match pour rouvrir son bilan, glissez-le à gauche pour le supprimer.",s:"img:tarmatchs"},
+   {t:"Votre progression par épreuve",x:"Courbe des derniers matchs, meilleur score, moyenne et moyenne par phase. Le point faible du moment est signalé.",s:"img:tarprog"},
+   {t:"Comparer 2 ou 3 matchs",x:"Cochez 2 ou 3 matchs : le meilleur de chaque ligne est en vert, l'écart compare le plus récent au plus ancien, et les groupes sont superposés sur une même cible.",s:"img:tarcomparer"}],
+  note:"Le match se tire sur un seul pas de tir. Les impacts de chaque étape sont mémorisés : pastiller la cible entre les étapes est recommandé, pas obligatoire."},
  diy:{ico:"🏁",nom:"DIY Five to Gogo",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
   chapo:"",etapes:[],note:""},
  ratelier:{ico:"🔫",nom:"Râtelier",court:"Vos armes, leurs lots de munitions et leur calibre.",
@@ -153,7 +176,7 @@ const PAGES = {
  historique:{ico:"📈",nom:"Historique & progression",court:"Retrouver séances, courbes et classements.",
   chapo:"Trois onglets : Score, Groupement, Timer. Filtrez par arme et par période.",
   etapes:[
-   {t:"Retrouver vos séances",x:"La liste montre chaque séance avec sa date, son calibre et son arme.",s:"img:histo"},
+   {t:"Retrouver vos séances",x:"Les séances sont rangées par mois : le mois en cours et le précédent sont ouverts, les années passées regroupées. Chaque ligne montre le jour, l'heure, le calibre et l'arme.",s:"img:histo"},
    {t:"Suivre votre progression",x:"Trois onglets : Score, Groupement, Timer. Filtrez par arme, calibre et période. La flèche verte ▲ indique un progrès sur la séance précédente.",s:"img:progression"},
    {t:"L'onglet Groupement",x:"Suivez le rayon moyen, le CEP 90 ou l'écart extrême, par format de série et par période.",s:"img:groupement"},
    {t:"Choisir les séries à comparer",x:"Sélectionnez 2 à 4 séries d'une même arme : chacune reçoit une couleur.",s:"img:compchoix"},
@@ -168,6 +191,7 @@ const PAGES = {
  reglages:{ico:"⚙️",nom:"Réglages",court:"Langue, pays, cibles, thème, sauvegarde.",
   chapo:"Les réglages généraux de l'application.",
   etapes:[
+   {t:"Des catégories repliables",x:"Les réglages sont rangés en catégories : Au quotidien, Mes données et Avancé. Chacune se déplie d'un toucher et affiche un résumé de ses choix.",s:"img:regcat"},
    {t:"Choisir la langue",x:"13 langues : français, anglais, allemand, espagnol, italien, portugais, néerlandais, polonais, tchèque, suédois, norvégien, danois et finnois. La langue s'applique tout de suite, sans redémarrer.",s:"img:langue"},
    {t:"Le pays d'usage",x:"Il sert seulement à proposer les cibles de vos fédérations (France : FFTir, UFOLEP et ISSF). Il ne change ni la langue, ni les unités, ni vos séances.",s:"img:pays"},
    {t:"Ma liste de cibles",x:"Touchez une cible pour l'ajouter à vos listes ou l'en retirer, ou le bouton d'une famille pour toutes ses cibles. « Rétablir » revient à la liste de votre pays.",s:"img:maliste"},
@@ -177,7 +201,7 @@ const PAGES = {
    {t:"Assistance",x:"Rien n'est envoyé sans votre action : un e-mail est préparé et vous le relisez avant l'envoi. La politique de confidentialité est accessible ici.",s:"img:reg4"}],
   note:""},
 };
-const ORDRE=["live","analyse","calibrage","timer","ratelier","entretien","historique","reglages","diy"];
+const ORDRE=["live","analyse","calibrage","timer","tar","ratelier","entretien","historique","reglages","diy"];
 
 /* ---------- Scènes SVG ---------- */
 function scene(type,p){
