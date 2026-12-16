@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Guide de l'application TARAN+ : analyse de cible, C50 Live, shot timer, râtelier, entretien, historique.">
+<meta name="description" content="Guide de l'application TARAN+ : analyse de cible, C50 Live, shot timer, Match TAR, drills, râtelier, entretien, historique, export PDF, partage des bilans et montre connectée.">
 <title>Guide TARAN+ : application Android de tir sportif</title>
 <link rel="canonical" href="https://philippegallais.github.io/taran-guide/">
 <style>
@@ -86,7 +86,7 @@ tr.stop td:first-child{color:var(--orange);font-weight:700}
   <a class="logo" href="#/">TARAN<span>+</span> <span style="color:var(--discret);font-weight:500;font-size:14px">le guide</span></a>
 </header>
 <main id="app"></main>
-<footer>Guide TARAN+ · version de l'appli : 1.1.45 · <a href="#/" style="color:inherit">Sommaire</a></footer>
+<footer>Guide TARAN+ · version de l'appli : 1.2 · <a href="#/" style="color:inherit">Sommaire</a></footer>
 </div>
 
 <script>
@@ -96,7 +96,8 @@ const PAGES = {
   chapo:"Posez le téléphone devant la cible : TARAN+ voit chaque nouvel impact et tient le compte pour vous.",
   etapes:[
    {t:"Choisir la cible, le calibre et l'arme",x:"Sélectionnez la cible, le calibre et l'arme de votre râtelier, puis le nombre de coups attendus par photo.",s:"img:reglages"},
-   {t:"Chronométrer mes coups",x:"En option, le micro note l'instant de chaque coup pendant la séance. Avec une arme apprise, les tirs des voisins sont ignorés. Rien ne s'affiche pendant le tir, seulement un petit micro en haut de l'écran : les temps partent dans l'Analyse avec la série. Si l'appli entend plus de coups qu'elle ne trouve d'impacts, elle propose de chercher les impacts manquants sur la photo.",s:"img:livechrono"},
+   {t:"Chronométrer mes coups",x:"En option, le micro note l'instant de chaque coup. Avec une arme apprise, les tirs des voisins sont ignorés. Sans profil appris, choisissez la sensibilité du micro : Tir réel, Airsoft / bruit faible ou Manuel. Les temps partent dans l'Analyse avec la série. Si l'appli entend plus de coups qu'elle ne trouve d'impacts, elle propose de chercher les impacts manquants sur la photo.",s:"img:livechrono"},
+   {t:"Une série chronométrée",x:"Avec le chrono, un écran s'affiche avant chaque photo. Touchez « Début de série » : un décompte de 3 s puis un bip donnent le départ, et le compteur montre les coups entendus (par exemple 3 / 5). Un écho pris pour un coup ? « Annuler le dernier tir ». La photo s'ouvre 5 s après le dernier coup, ou tout de suite avec « Fin de série ».",s:"seriechrono"},
    {t:"Cadrer la cible",x:"Mettez la cible ENTIÈRE dans le repère. Le cadre devient vert quand elle est bien reconnue, rouge sinon.",s:"img:cadre"},
    {t:"Photographier : TARAN+ compte",x:"Chaque impact détecté est marqué. Touchez un impact pour le retirer, une zone vide pour en ajouter un.",s:"img:estim1"},
    {t:"Voir le score estimé",x:"Le score et la répartition par zone s'affichent. Estimation rapide : pour l'enregistrer, passez par l'analyse.",s:"img:estim2"}],
@@ -112,10 +113,16 @@ const PAGES = {
    {t:"Vérifier les impacts",x:"Les impacts détectés sont cerclés. Les moins sûrs apparaissent en rouge : vous pouvez les retirer ou en ajouter.",s:"img:detect"},
    {t:"Voir le score",x:"Le bouton Score détaille le total, la moyenne par coup, les dix et les mouches, zone par zone.",s:"img:score"},
    {t:"Enregistrer la cible",x:"La cible validée rejoint la séance, avec sa miniature et son nombre d'impacts.",s:"img:seancecible"},
-   {t:"Statistiques de groupement",x:"Les impacts sont tracés autour du centre, avec le cercle du rayon moyen. Saisissez la distance de tir pour avoir aussi des MOA.",s:"img:grp1"},
+   {t:"Statistiques de groupement",x:"Les impacts sont tracés autour du centre, une couleur par série du C50 Live : touchez une série dans la légende pour la mettre en avant. Saisissez la distance de tir pour avoir aussi des MOA.",s:"img:grp1"},
+   {t:"L'ellipse 90 %",x:"Une ellipse entoure environ 90 % des impacts. Son grand axe, en pointillé, montre dans quel sens le groupe s'étire, avec sa taille en mm sous le nuage (ou « groupe presque rond »).",s:"ellipse"},
+   {t:"Le radar de dispersion",x:"Le bouton Nuage / Radar bascule sur le radar : 16 secteurs autour du centre du groupement et 3 anneaux (proche, moyen, loin). Le côté où partent vos coups se voit d'un coup d'œil.",s:"radar"},
    {t:"Les chiffres du groupement",x:"Écart extrême, rayon moyen, CEP 90, écart-type, surface et point moyen d'impact par rapport au centre.",s:"img:grp2"},
+   {t:"Le réglage optique",x:"Le groupe décalé est converti en clics de correction, selon la distance et la valeur d'un clic de votre organe de visée. À partir de 10 impacts, si un coup est parti très loin du groupe, l'interrupteur « Sans les coups écartés » recalcule les clics sans lui : les coups écartés sont barrés en gris.",s:"reglage"},
    {t:"Lire le bilan de la séance",x:"Progression photo par photo, estimation Live comparée à l'analyse précise, moyenne par impact. Si vos coups ont été chronométrés dans le C50 Live, la durée de chaque photo s'affiche à côté de son score.",s:"img:bilan"},
-   {t:"Le rythme de tir",x:"La carte « Rythme de tir » donne l'écart moyen entre deux coups et sa régularité. Une photo où des voisins ont pu être entendus n'est pas comptée : sa durée est remplacée par un tiret et la carte indique sur combien de photos le calcul est fait.",s:"img:rythme"}],
+   {t:"Le rythme de tir",x:"La carte « Rythme de tir » donne l'écart moyen entre deux coups et sa régularité. Une photo où des voisins ont pu être entendus n'est pas comptée : sa durée est remplacée par un tiret et la carte indique sur combien de photos le calcul est fait.",s:"img:rythme"},
+   {t:"Une note de séance",x:"La carte « Note de séance » (crayon) garde vos remarques : conditions, réglages, ressenti. Elle est reprise dans le PDF.",s:"note"},
+   {t:"Partager mon bilan",x:"Le bouton Partager crée des images de votre séance : Publication (4:5), Story (9:16) ou Carrousel de plusieurs images (score, groupement, progression, rythme). Partagez-les ou enregistrez-les dans la galerie. Gratuit.",s:"partage"},
+   {t:"Exporter en PDF",x:"Le PDF reprend tout le bilan : arme, calibre, chiffres clés, progression sur vos dernières séances, temps des coups, une page par cible avec les impacts numérotés, vos notes et le réglage optique. Réservé à la version Pro.",s:"pdf"}],
   note:""},
  calibrage:{ico:"📏",nom:"Calibrage",court:"Donner l'échelle à la photo pour avoir des mm exacts.",
   chapo:"Le calibrage dit à TARAN+ combien de millimètres font deux points de la photo. Regardez l'animation.",
@@ -131,11 +138,11 @@ const PAGES = {
   etapes:[
    {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique, Match TAR, Five to Gogo ou Drills. Chaque tuile rappelle son principe. Plus bas, la tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
    {t:"Régler l'entraînement",x:"Nombre de coups, départ immédiat, fixe ou aléatoire, par time et arrêt après silence : tout se règle avec des curseurs ou les boutons − / +. Les réglages sont rangés en blocs repliables (A Programme, B Assistance, C Arme et suivi) et « + Enregistrer » garde jusqu'à 3 profils.",s:"img:libre"},
-   {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Gogo ont leurs propres réglages, rangés dans les mêmes blocs, avec leurs profils. C50 Live peut compter les points entre les séries.",s:"img:t37"},
-   {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"},
-   {t:"Apprendre mon arme",x:"Choisissez l'arme, puis tirez 5 coups, un à la fois, en validant chacun. « Valider » prend le dernier son entendu ; si un voisin a tiré en même temps, écartez-le et tirez à nouveau. Ensuite, le Shot timer et le C50 Live ignorent les tirs qui ne ressemblent pas à votre arme, doublettes comprises.",s:"img:apprendre"},
+   {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Gogo ont leurs propres réglages, rangés dans les mêmes blocs, avec leurs profils. C50 Live peut compter les points entre les séries. En fin de passe 3 s / 7 s, « Partager mon bilan » crée une image du score.",s:"img:t37"},
+   {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. En Shot timer libre, « Coup 1 » donne votre temps de réaction depuis le bip et « Coups entendus : n sur N » le compte. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"},
+   {t:"Apprendre mon arme",x:"Choisissez l'arme, puis tirez 5 coups, un à la fois, en validant chacun. « Valider » prend le dernier son entendu ; si un voisin a tiré en même temps, écartez-le et tirez à nouveau. Ensuite, le Shot timer et le C50 Live ignorent les tirs qui ne ressemblent pas à votre arme, doublettes comprises. Les armes à air (plombs et airsoft) ont leur propre filtre : une arme à air apprise avant la version 1.2 s'affiche « à apprendre », il suffit de la réapprendre. Avec une montre connectée, les tirs sont validés tout seuls.",s:"img:apprendre"},
    {t:"Un profil qui s'affine seul",x:"Chaque série propre (le bon nombre de coups, tous reconnus, aucun parasite) affine le profil. Si vous changez de stand ou de munitions et que des coups sont ignorés à tort, utilisez « Réapprendre ».",s:"img:apprendre"}],
-  note:"Le son est analysé en direct : il n'est jamais enregistré. Le profil d'une arme n'est qu'une petite valeur gardée sur votre téléphone."},
+  note:"Le son est analysé en direct : il n'est jamais enregistré. Le profil d'une arme n'est qu'une petite valeur gardée sur votre téléphone. Avec une montre Wear OS, vos tirs sont aussi confirmés par le recul au poignet : voir la page Montre connectée."},
  tar:{ico:"🎖️",nom:"Match TAR",court:"Simuler un match TAR 830, 831 ou 832 sur un seul pas de tir.",
   chapo:"Les épreuves de tir aux armes réglementaires de la FFTir, de l'installation au bilan : ordres de tir à la voix, coups validés au micro, score avec C50 Live.",
   etapes:[
@@ -146,7 +153,7 @@ const PAGES = {
    {t:"L'assistance du match",x:"Le Shot timer valide chaque coup entendu dans le temps. C50 Live s'ouvre tout seul après « Stop » pour compter la série sur la photo de la cible.",s:"img:tarassist"},
    {t:"Son, micro et options",x:"Ordres de tir à la voix (« Chargez », « Tirez », « Stop »), annonces d'étapes, vibration et décalage du casque Bluetooth. Les pénalités hors temps du règlement sont toujours appliquées.",s:"img:taroptions"},
    {t:"Vérifier avant de démarrer",x:"Le déroulé de l'épreuve se déplie en haut. Chaque bloc se replie sur un résumé d'une ligne : un coup d'œil suffit avant « Démarrer le match ».",s:"img:tarresume"},
-   {t:"La précision",x:"10 coups en 7 minutes, en deux chargeurs de 5. Chaque coup validé allume une pastille ; le contour vert indique que le temps court. Après le 5e coup, le micro attend la « Pause rameneur » ou « Continuer sans pause ».",s:"img:tarprecision"},
+   {t:"La précision",x:"10 coups en 7 minutes, en deux chargeurs de 5. Chaque coup validé allume une pastille ; le contour vert indique que le temps court. Après le 5e coup, le micro attend la « Pause rameneur » ou « Continuer sans pause ». Si vous touchez « Continuer » avant que C50 Live ait compté la série, l'appli demande confirmation.",s:"img:tarprecision"},
    {t:"Les gongs",x:"Séries de 5 coups en 20 s puis en 10 s. Annuler la série reste possible tant qu'elle n'est pas finie ; SKIP passe à l'étape suivante.",s:"img:targongs"},
    {t:"Corriger une série déjà validée",x:"Une tache prise pour un impact ? « ✎ Modifier une série validée » liste les séries déjà comptées. Choisissez celle à corriger.",s:"img:tarchoix"},
    {t:"Les impacts de la série",x:"Chaque impact est placé sur la cible avec ses points. « Modifier » propose de le remplacer par le vrai impact, ou de le retirer (coup hors cible, 0 point).",s:"img:tarcorr"},
@@ -155,6 +162,7 @@ const PAGES = {
    {t:"Corriger les gongs",x:"Pour une série de gongs, cochez simplement les gongs tombés.",s:"img:targongcorr"},
    {t:"Le bilan du match",x:"Score sur 200, points de chaque phase, coups hors temps, pénalités, temps du 1er coup et groupement sur la cible papier.",s:"img:tarbilan"},
    {t:"Le détail de chaque série",x:"Une frise par série montre l'instant de chaque coup jusqu'au « Stop », avec le 1er coup, l'écart moyen et le dernier coup.",s:"img:tarseries"},
+   {t:"Partager et exporter",x:"En fin de bilan : une note de match (crayon), « Partager mon bilan » en images (un nouveau record de l'épreuve est signalé) et « Exporter en PDF » sur une page, avec la cible du groupement et une mini-cible par série (Pro).",s:"partage"},
    {t:"Mes matchs TAR",x:"Historique & progression › Timer › Match TAR : chaque match est gardé, rangé par mois. Touchez un match pour rouvrir son bilan, glissez-le à gauche pour le supprimer.",s:"img:tarmatchs"},
    {t:"Votre progression par épreuve",x:"Courbe des derniers matchs, meilleur score, moyenne et moyenne par phase. Le point faible du moment est signalé.",s:"img:tarprog"},
    {t:"Comparer 2 ou 3 matchs",x:"Cochez 2 ou 3 matchs : le meilleur de chaque ligne est en vert, l'écart compare le plus récent au plus ancien, et les groupes sont superposés sur une même cible.",s:"img:tarcomparer"}],
@@ -174,6 +182,7 @@ const PAGES = {
    {t:"Compter à la main",x:"Sans C50 Live, ou pour corriger, indiquez le nombre de tirs dans chaque zone avec − et +. Le score du run se calcule tout seul.",s:"img:dr5saisie"},
    {t:"Le bilan du passage",x:"Score sur 125, comparaison avec votre dernier passage identique et votre record, puis le détail par run : points, temps du 1er coup et écart moyen entre les coups.",s:"img:dr5bilan"},
    {t:"Le bilan des 2 passages",x:"Les deux tours côte à côte, run par run, et une frise des temps de chaque run : on voit où la vitesse fait perdre des points.",s:"img:dr5bilan2"},
+   {t:"Partager et exporter",x:"En fin de bilan : une note (crayon), « Partager mon bilan » en carrousel d'images (une image par run) et « Exporter en PDF » sur 2 pages (Pro).",s:"partage"},
    {t:"La boussole : le principe",x:"8 runs de 5 tirs. Chaque run, une direction (N, N-E, E, S-E, S, S-O, O, N-O) est tirée au hasard et annoncée une seule fois. La zone est un cercle de la taille du 7, centré sur l'anneau du 6. 1:00 par run, réglable de 0:05 à 2:00. Score sur 200.",s:"img:drbinstall"},
    {t:"Trouver la bonne zone",x:"La direction s'affiche avec sa zone au moment de l'ordre « Tirez ». Le comptage se fait comme pour le 5♥, avec C50 Live ou à la main.",s:"img:drbrun"},
    {t:"La rose des points",x:"Le bilan dessine vos points par direction : vert pour 20 et plus, ambre de 10 à 15, rouge en dessous de 10. Vos points faibles sont nommés.",s:"img:drbbilan"},
@@ -181,13 +190,29 @@ const PAGES = {
    {t:"Mes boussoles",x:"Même principe avec le filtre « La boussole » : la liste de vos boussoles, votre record et votre moyenne.",s:"img:drmesb"},
    {t:"Comparer 2 ou 3 drills",x:"Cochez 2 ou 3 drills : points de chaque tour, perte entre les tours, temps et zones manquées, puis le détail run par run. Le run qui progresse le moins est signalé.",s:"img:drcomparer"}],
   note:"Tous les impacts restent sur la même C50 jusqu'à la fin du drill : pas besoin de pastiller entre les runs."},
+ montre:{ico:"⌚",nom:"Montre connectée",court:"Une montre Wear OS sent le recul au poignet et sert de télécommande.",
+  chapo:"Avec TARAN+ sur une montre Wear OS (par exemple une Galaxy Watch), un son n'est compté comme votre tir que si la montre sent le recul au même moment. Les tirs des voisins sont écartés, et la montre affiche vos coups et lance vos séries. Réservé à la version Pro.",
+  etapes:[
+   {t:"Installer TARAN+ sur la montre",x:"TARAN+ doit être installé sur la montre, reliée à votre téléphone. La liaison est directe entre la montre et le téléphone : rien ne passe par Internet.",s:"montre",p:1},
+   {t:"Activer la montre",x:"Réglages › Montre connectée : activez « Confirmer mes tirs avec la montre ». La ligne d'état indique si la montre est trouvée. Si la montre est trouvée mais ne répond pas, installez TARAN+ dessus.",s:"montrereglage"},
+   {t:"Tester la montre",x:"Touchez « Tester la montre », puis faites un geste sec avec le bras qui porte la montre : « Choc reçu ✓ » confirme que tout fonctionne.",s:"montrereglage"},
+   {t:"Vos tirs confirmés",x:"Dans tous les modes du Shot timer, le Match TAR, les drills et le C50 Live chronométré, un son n'est gardé que si la montre sent le recul au même moment. Les tirs des voisins, sans recul à votre poignet, sont écartés. Sous le résultat, une ligne indique « ⌚ n sons écartés ».",s:"montre",p:2},
+   {t:"La pastille ⌚",x:"En haut des écrans, la pastille indique l'état de la montre : « Montre OK », « Absente » (rien ne change, le micro seul compte vos coups) ou « Ignorée ».",s:"pastille"},
+   {t:"Une arme sans recul",x:"Si la montre ne sent aucun recul sur vos premiers tirs (arme à air sans culasse mobile, par exemple), elle est ignorée pour cette arme. Réglages › Montre connectée › « Réinitialiser » efface ce choix.",s:"pastille"},
+   {t:"La télécommande",x:"La montre s'ouvre toute seule avec l'écran du mode. Shot timer libre : « Départ » lance la série depuis votre poignet. C50 Live chronométré : « Début série 1 », puis « Fin de série » si le nombre de coups n'est pas fixé.",s:"montre",p:1},
+   {t:"Le départ au poignet",x:"Au bip, la montre vibre et affiche « Tirez ! », à l'heure exacte du bip du téléphone.",s:"montre",p:3},
+   {t:"Vos coups sur la montre",x:"Chaque coup s'affiche : son numéro, l'écart avec le précédent et un anneau qui se remplit. Au 1er coup, la montre donne votre temps de réaction depuis le bip.",s:"montre",p:2},
+   {t:"La fin de série",x:"La synthèse reste affichée, avec le meilleur écart et le bouton « Recommencer » qui relance une série sur le téléphone.",s:"montre",p:4},
+   {t:"Apprendre mon arme",x:"Montre au poignet, vos 5 tirs d'apprentissage sont validés tout seuls (son + recul). Ensuite, chaque tir confirmé par la montre affine le profil de votre arme. Sans recul détecté, les boutons Valider / Écarter restent là.",s:"img:apprendre"}],
+  note:"Portez la montre au poignet de votre choix : le recul est plus faible au poignet de soutien, mais il reste bien senti. Le téléphone garde le temps exact de chaque coup, la montre ne fait que confirmer."},
  diy:{ico:"🏁",nom:"DIY Five to Gogo",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
   chapo:"",etapes:[],note:""},
  ratelier:{ico:"🔫",nom:"Râtelier",court:"Vos armes, leurs lots de munitions et leur calibre.",
   chapo:"Enregistrez vos armes une fois : elles se retrouvent dans toutes les fonctions.",
   etapes:[
    {t:"Vos armes",x:"Chaque arme affiche son type, son calibre et son nombre de coups au total.",s:"img:ratelier"},
-   {t:"Ajouter une arme",x:"Nom, calibre, type d'arme et date d'achat. Le calibre règle la détection des impacts.",s:"img:arme"}],
+   {t:"Ajouter une arme",x:"Nom, calibre, type d'arme et date d'achat. Le calibre règle la détection des impacts.",s:"img:arme"},
+   {t:"Vos records 🏆",x:"Sous chaque arme, votre meilleure moyenne de points par coup, une ligne par type de cible (les barèmes ne se comparent pas). Seules les séances de 10 coups ou plus liées à l'arme comptent.",s:"record"}],
   note:""},
  entretien:{ico:"🧽",nom:"Entretien",court:"Suivre le nettoyage et le nombre de coups tirés.",
   chapo:"TARAN+ cumule les coups par arme et vous prévient quand il est temps de nettoyer.",
@@ -210,7 +235,7 @@ const PAGES = {
    {t:"Les temps du Shot timer",x:"L'onglet Timer suit, par mode, le temps moyen par coup, la tendance et le classement des séries de la dernière passe. Vos matchs TAR et vos drills y sont aussi rangés. Les modes sans donnée se masquent seuls.",s:"img:timerhisto"},
    {t:"Les temps par arme",x:"Sous les modes, la section « Par arme » rappelle le profil audio appris de chaque arme. Dès que vous tirez avec, elle donne l'écart des doublettes et l'écart entre deux coups au C50 Live, avec leur évolution.",s:"img:timerarme"}],
   note:""},
- reglages:{ico:"⚙️",nom:"Réglages",court:"Langue, pays, cibles, thème, sauvegarde.",
+ reglages:{ico:"⚙️",nom:"Réglages",court:"Langue, pays, cibles, thème, montre, sauvegarde.",
   chapo:"Les réglages généraux de l'application.",
   etapes:[
    {t:"Des catégories repliables",x:"Les réglages sont rangés en catégories : Au quotidien, Mes données et Avancé. Chacune se déplie d'un toucher et affiche un résumé de ses choix.",s:"img:regcat"},
@@ -219,13 +244,15 @@ const PAGES = {
    {t:"Ma liste de cibles",x:"Touchez une cible pour l'ajouter à vos listes ou l'en retirer, ou le bouton d'une famille pour toutes ses cibles. « Rétablir » revient à la liste de votre pays.",s:"img:maliste"},
    {t:"Affichage et son",x:"Thème sombre, clair ou celui du système, trois tailles de texte, et le son de l'animation de lancement.",s:"img:reg1"},
    {t:"Munitions",x:"Le seuil d'alerte par défaut, utilisé tant qu'un calibre suivi n'a pas le sien. Un point rouge apparaît sur la tuile Râtelier dès qu'un calibre passe sous son seuil.",s:"img:regmun"},
+   {t:"Montre connectée",x:"Activez la confirmation de vos tirs par une montre Wear OS, vérifiez son état et testez-la. Tout est expliqué dans la page Montre connectée. Version Pro.",s:"montrereglage"},
    {t:"Détection IA",x:"Le processeur (CPU) est utilisé par défaut, c'est le plus fiable. « Lancer le test » mesure la vitesse du CPU et de l'accélération matérielle (NNAPI) sur votre téléphone : vous choisissez ensuite.",s:"img:reg2"},
    {t:"Réinitialisation",x:"Râtelier, munitions, séances et historique, ou tout : chaque catégorie de données se remet à zéro séparément, avec une confirmation. Ces actions sont irréversibles.",s:"img:regreinit"},
    {t:"Sauvegarder et restaurer",x:"Un seul fichier chiffré par mot de passe contient armes, séances, munitions, réglages et photos. Idéal avant de changer de téléphone.",s:"img:reg3"},
+   {t:"Place libérée tout seul",x:"À chaque ouverture, l'appli efface les PDF exportés et les photos non rattachées à une cible de plus de 7 jours, et les images de partage de plus d'un jour. Vos séances, cibles et bilans ne sont jamais touchés.",s:"purge"},
    {t:"Assistance",x:"Rien n'est envoyé sans votre action : un e-mail est préparé et vous le relisez avant l'envoi. La politique de confidentialité est accessible ici.",s:"img:reg4"}],
   note:""},
 };
-const ORDRE=["live","analyse","calibrage","timer","tar","drills","ratelier","entretien","historique","reglages","diy"];
+const ORDRE=["live","analyse","calibrage","timer","tar","drills","montre","ratelier","entretien","historique","reglages","diy"];
 
 /* ---------- Scènes SVG ---------- */
 function scene(type,p){
@@ -249,6 +276,93 @@ function scene(type,p){
    <text id="lcd" x="160" y="72" text-anchor="middle" class="lcd" style="fill:var(--vert);font-size:44px">0,00</text>
    <text x="160" y="116" text-anchor="middle" id="lcdEtat">Prêt</text>
    <g id="coups"></g></svg>`;
+ }
+ if(type==="seriechrono"){
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="Écran de série chronométrée : compteur de coups entendus">
+   <rect x="90" y="6" width="140" height="158" rx="16" fill="var(--voile)" stroke="var(--trait)"/>
+   <circle cx="160" cy="52" r="30" fill="none" stroke="var(--cible)" stroke-width="2"/><circle cx="160" cy="52" r="12" fill="var(--cible)"/>
+   <text x="160" y="104" text-anchor="middle" class="t-fort" style="font-size:18px">3 / 5</text>
+   <text x="160" y="118" text-anchor="middle">coups entendus</text>
+   <g>${[0,1,2,3,4].map(i=>`<circle cx="${124+i*18}" cy="134" r="6" fill="${i<3?"var(--vert)":"var(--trait)"}"/>`).join("")}</g>
+   <rect x="110" y="146" width="100" height="12" rx="6" fill="var(--orange)"/></svg>`;
+ }
+ if(type==="ellipse"||type==="radar"){
+  const pts=[[150,80],[168,70],[158,95],[175,88],[140,74],[182,64],[162,84],[147,92],[171,79],[190,58]];
+  const imp=pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${["var(--impact)","var(--orange)","var(--vert)"][i%3]}"/>`).join("");
+  if(type==="ellipse") return `<svg viewBox="0 0 320 170" role="img" aria-label="Nuage des impacts avec l'ellipse 90 %">
+   <circle cx="160" cy="80" r="72" fill="none" stroke="var(--trait)"/><circle cx="160" cy="80" r="40" fill="none" stroke="var(--trait)"/>
+   <g transform="rotate(-35 164 78)"><ellipse cx="164" cy="78" rx="38" ry="18" fill="none" stroke="var(--vert)" stroke-width="2"><animate attributeName="rx" values="0;38" dur=".7s" fill="freeze"/></ellipse>
+   <line x1="120" y1="78" x2="208" y2="78" stroke="var(--vert)" stroke-dasharray="4 4"/></g>${imp}
+   <text x="160" y="164" text-anchor="middle">Ellipse 90 % : 62 × 28 mm, étirée haut-droite ↔ bas-gauche</text></svg>`;
+  let sect="";for(let i=0;i<16;i++){const a=i*Math.PI/8;sect+=`<line x1="160" y1="80" x2="${(160+70*Math.cos(a)).toFixed(1)}" y2="${(80+70*Math.sin(a)).toFixed(1)}" stroke="var(--trait)"/>`}
+  const val=[2,1,0,0,0,0,0,1,1,0,0,1,2,3,4,3];
+  let poly=val.map((v,i)=>{const a=(i-0.5)*Math.PI/8+Math.PI/16,r=10+v*14;return `${(160+r*Math.cos(a)).toFixed(1)},${(80+r*Math.sin(a)).toFixed(1)}`}).join(" ");
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="Radar de dispersion en 16 secteurs">
+   ${sect}<circle cx="160" cy="80" r="24" fill="none" stroke="var(--trait)"/><circle cx="160" cy="80" r="46" fill="none" stroke="var(--trait)"/><circle cx="160" cy="80" r="70" fill="none" stroke="var(--trait)"/>
+   <polygon points="${poly}" fill="var(--vert)" fill-opacity=".25" stroke="var(--vert)" stroke-width="2"><animate attributeName="fill-opacity" values="0;.25" dur=".7s" fill="freeze"/></polygon>
+   <text x="160" y="164" text-anchor="middle">Les coups partent surtout en haut à droite</text></svg>`;
+ }
+ if(type==="reglage"){
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="Réglage optique sans les coups écartés">
+   <circle cx="110" cy="80" r="70" fill="none" stroke="var(--trait)"/><circle cx="110" cy="80" r="16" fill="var(--cible)"/>
+   ${[[132,58],[140,62],[136,52],[146,56],[130,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--impact)"/>`).join("")}
+   <g opacity=".5"><circle cx="70" cy="120" r="4" fill="var(--discret)"/><line x1="64" y1="114" x2="76" y2="126" stroke="var(--discret)" stroke-width="2"/></g>
+   <text x="215" y="58" class="t-fort">↓ 4 clics</text><text x="215" y="78" class="t-fort">← 6 clics</text>
+   <text x="205" y="98">tous : ↓ 3 · ← 5</text>
+   <rect x="215" y="112" width="30" height="16" rx="8" fill="var(--vert)"/><circle cx="237" cy="120" r="6" fill="var(--sur-accent)"/>
+   <text x="252" y="124">sans écartés</text></svg>`;
+ }
+ if(type==="note"){
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="Carte Note de séance">
+   <rect x="60" y="20" width="200" height="110" rx="14" fill="var(--voile)" stroke="var(--trait)"/>
+   <text x="78" y="46" class="t-fort">✎ Note de séance</text>
+   <text x="78" y="72">Vent de gauche, lunette +2 clics.</text><text x="78" y="90">Bonne 2e série, fatigue à la fin.</text></svg>`;
+ }
+ if(type==="partage"||type==="pdf"){
+  if(type==="pdf") return `<svg viewBox="0 0 320 160" role="img" aria-label="Pages du PDF de la séance">
+   ${[0,1,2].map(i=>`<g transform="translate(${70+i*62} ${18+i*6})"><rect width="80" height="112" rx="6" fill="var(--carte)" stroke="var(--trait)"/><rect x="8" y="8" width="64" height="8" rx="3" fill="var(--vert)"/><circle cx="40" cy="52" r="22" fill="none" stroke="var(--cible)"/><circle cx="40" cy="52" r="7" fill="var(--cible)"/><rect x="8" y="84" width="50" height="6" rx="3" fill="var(--trait)"/><rect x="8" y="96" width="38" height="6" rx="3" fill="var(--trait)"/></g>`).join("")}
+   <text x="160" y="154" text-anchor="middle">bilan · progression · une page par cible</text></svg>`;
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="Formats de partage : publication, story, carrousel">
+   <g><rect x="34" y="34" width="72" height="90" rx="8" fill="#14202B"/><text x="70" y="70" text-anchor="middle" style="fill:#fff;font-size:20px;font-weight:700">186</text><text x="70" y="88" text-anchor="middle" style="fill:#C9D3DD;font-size:9px">Publication 4:5</text></g>
+   <g><rect x="124" y="16" width="72" height="128" rx="8" fill="#14202B"/><text x="160" y="76" text-anchor="middle" style="fill:#fff;font-size:20px;font-weight:700">186</text><text x="160" y="94" text-anchor="middle" style="fill:#C9D3DD;font-size:9px">Story 9:16</text></g>
+   <g><rect x="230" y="40" width="64" height="80" rx="8" fill="var(--voile)" stroke="var(--trait)"/><rect x="222" y="36" width="64" height="80" rx="8" fill="var(--carte)" stroke="var(--trait)"/><rect x="214" y="32" width="64" height="80" rx="8" fill="#14202B"/><text x="246" y="76" text-anchor="middle" style="fill:#C9D3DD;font-size:9px">Carrousel</text></g>
+   <text x="160" y="162" text-anchor="middle">Partager ou enregistrer dans la galerie</text></svg>`;
+ }
+ if(type==="record"){
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="Records d'une arme au râtelier">
+   <rect x="50" y="18" width="220" height="116" rx="14" fill="var(--voile)" stroke="var(--trait)"/>
+   <text x="68" y="44" class="t-fort">Pistolet .22 LR</text><text x="68" y="62">1 240 coups</text>
+   <text x="68" y="90">🏆 C50 : 9,1 pts / coup</text><text x="68" y="112">🏆 ISSF 25 m : 8,7 pts / coup</text></svg>`;
+ }
+ if(type==="purge"){
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="Fichiers anciens effacés automatiquement">
+   ${[0,1,2].map(i=>`<g transform="translate(${70+i*64} 30)" opacity="${i===2?1:.45}"><rect width="50" height="64" rx="6" fill="var(--carte)" stroke="var(--trait)"/><text x="25" y="38" text-anchor="middle">${["PDF","photo","image"][i]}</text></g>`).join("")}
+   <text x="160" y="120" text-anchor="middle">plus de 7 jours : effacés · séances et bilans gardés</text></svg>`;
+ }
+ if(type==="montre"){
+  const R=2*Math.PI*58;
+  const ecran=p===1?`<image href="" /><text x="160" y="78" text-anchor="middle" class="t-fort" style="font-size:15px">TARAN+</text><text x="160" y="96" text-anchor="middle">Prêt</text><rect x="122" y="106" width="76" height="22" rx="11" fill="var(--vert)"/><text x="160" y="121" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">Départ</text>`
+   :p===3?`<text x="160" y="92" text-anchor="middle" class="t-fort" style="font-size:22px">Tirez !</text><text x="160" y="112" text-anchor="middle">bzz · bzz</text>`
+   :p===4?`<text x="160" y="70" text-anchor="middle" class="t-fort">5 coups</text><text x="160" y="88" text-anchor="middle">meilleur écart 0,31 s</text><text x="160" y="103" text-anchor="middle">réaction 0,82 s</text><rect x="114" y="110" width="92" height="22" rx="11" fill="var(--vert)"/><text x="160" y="125" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">Recommencer</text>`
+   :`<text x="160" y="70" text-anchor="middle">coup</text><text x="160" y="98" text-anchor="middle" class="t-fort" style="font-size:28px">3</text><text x="160" y="118" text-anchor="middle">écart 0,42 s</text>`;
+  const anneau=p===2?`<circle cx="160" cy="88" r="58" fill="none" stroke="var(--vert)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 160 88)" stroke-dasharray="${R*0.6} ${R}"><animate attributeName="stroke-dasharray" from="0 ${R}" to="${R*0.6} ${R}" dur=".8s"/></circle>`:"";
+  return `<svg viewBox="0 0 320 176" role="img" aria-label="Écran de TARAN+ sur la montre">
+   <rect x="138" y="4" width="44" height="22" rx="6" fill="var(--trait)"/><rect x="138" y="150" width="44" height="22" rx="6" fill="var(--trait)"/>
+   <circle cx="160" cy="88" r="70" fill="var(--cible)"/><circle cx="160" cy="88" r="64" fill="var(--carte)"/>${anneau}${ecran.replace('<image href="" />','')}</svg>`;
+ }
+ if(type==="montrereglage"){
+  return `<svg viewBox="0 0 320 160" role="img" aria-label="Réglages, Montre connectée">
+   <rect x="40" y="10" width="240" height="140" rx="14" fill="var(--voile)" stroke="var(--trait)"/>
+   <text x="58" y="36" class="t-fort">⌚ Montre connectée</text>
+   <text x="58" y="62">Confirmer mes tirs avec la montre</text><rect x="232" y="24" width="30" height="16" rx="8" fill="var(--vert)"/><circle cx="254" cy="32" r="6" fill="var(--sur-accent)"/>
+   <text x="58" y="86">Montre : Galaxy Watch5 ✓</text>
+   <rect x="58" y="98" width="118" height="22" rx="11" fill="var(--orange)"/><text x="117" y="113" text-anchor="middle" style="fill:#fff;font-weight:700">Tester la montre</text>
+   <text x="58" y="140">Choc reçu ✓</text></svg>`;
+ }
+ if(type==="pastille"){
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="Pastilles d'état de la montre">
+   ${[["⌚ Montre OK","var(--vert)"],["⌚ Absente","var(--discret)"],["⌚ Ignorée","var(--orange)"]].map(([t,c],i)=>`<rect x="${20+i*100}" y="56" width="88" height="28" rx="14" fill="none" stroke="${c}" stroke-width="2"/><text x="${64+i*100}" y="74" text-anchor="middle" style="fill:${c};font-weight:700">${t}</text>`).join("")}
+   <text x="160" y="118" text-anchor="middle">en haut à droite des écrans de tir</text></svg>`;
  }
  if(type.startsWith("img:")){return `<div style="display:flex;justify-content:center"><img src="img/${type.slice(4)}.jpg" alt="Capture de l'appli" style="width:100%;max-width:270px;border-radius:22px;border:6px solid var(--cible);background:var(--cible);display:block"></div>`;}
  if(type==="cadre"){
