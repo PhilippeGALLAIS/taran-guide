@@ -102,6 +102,21 @@ pages:{
    {t:"Moje drille Kompas",x:"To samo z filtrem „Kompas”: lista drillów Kompas, Twój rekord i średnia."},
    {t:"Porównaj 2 lub 3 drille",x:"Zaznacz 2 lub 3 drille: punkty w każdej rundzie, strata między rundami, czasy i nietrafione strefy, a potem szczegóły każdego przebiegu. Przebieg z najmniejszym postępem jest wskazany."}],
   note:"Wszystkie przestrzeliny zostają na tej samej C50 do końca drillu: nie trzeba zaklejać między przebiegami."},
+ sequences:{nom:"Tory IPSC",court:"Twórz tory, mierz czas i obliczaj Hit Factor.",
+  chapo:"Opisz swój tor krok po kroku: TARAN+ mierzy czas, oblicza Hit Factor i pokazuje, gdzie zyskujesz czas.",
+  etapes:[
+   {t:"Twoje sekwencje",x:"Timer strzelecki › Sekwencje (IPSC): tor ocenia się na punkty i czas (Hit Factor), drill tylko na czas. Dotknij sekwencji, aby ją uruchomić."},
+   {t:"Utwórz tor",x:"Podaj nazwę, wybierz broń z szafy, a potem dodaj kroki: strzelanie, przemieszczenie, przeładowanie, klęk, zmiana broni… Bez wybranej broni używana jest ta z ekranu timera."},
+   {t:"Ustaw kroki",x:"Przy każdym strzelaniu podaj tarcze papierowe (po 2 trafienia), metal i no-shoot. Potem wybierz Minor lub Major oraz rodzaj startu."},
+   {t:"Strzelaj tor",x:"Pasek pokazuje bieżący krok. Liczba strzałów jest dowolna: timer zatrzymuje się po 10 s bez strzału albo przyciskiem „Zatrzymaj” i zachowuje czas ostatniego strzału. Drill kończy się po zaplanowanej liczbie strzałów."},
+   {t:"Podsumowanie",x:"Czas, reakcja i długość każdego kroku, z różnicą względem Twoich najlepszych czasów. Na końcu hałas został uznany za strzał? „Usuń ostatni strzał” poprawia czas."},
+   {t:"Punkty i Hit Factor",x:"Wpisz A, C, D, Miss, przewrócony metal, no-shoot i procedury. Hit Factor to suma punktów podzielona przez czas."},
+   {t:"Twoje postępy",x:"Wykres śledzi Twój Hit Factor albo czas. Idealny przebieg sumuje Twoje najlepsze czasy każdego kroku."},
+   {t:"Porównaj 2 przebiegi",x:"Zaznacz 2 przebiegi: czas każdego kroku, punkty i Hit Factor widać obok siebie."},
+   {t:"Kluby i zawody",x:"Zbierz do 30 torów w klubie lub zawodach, w kolejności strzelania. Ten sam tor może być na kilku listach."},
+   {t:"Wyślij na zegarek",x:"„Wyślij na zegarek” kopiuje tor, klub lub zawody. „Na zegarku” pojawia się, gdy zegarek potwierdzi."},
+   {t:"Twoje tory na nadgarstku",x:"Otwórz TARAN+ na zegarku, potem „Moje tory”: strzały i kroki odczytasz bez telefonu. Aby strzelać, uruchom tor w telefonie."}],
+  note:"Zasady IPSC: punktacja Comstock, na każdej tarczy papierowej liczą się 2 najlepsze trafienia. Strona dotyczy TARAN+ od wersji 1.2.35."},
  montre:{nom:"Połączony zegarek",court:"Zegarek Wear OS czuje odrzut na nadgarstku i służy jako pilot.",
   chapo:"Z TARAN+ na zegarku Wear OS (na przykład Galaxy Watch) dźwięk liczy się jako Twój strzał tylko wtedy, gdy zegarek w tej samej chwili czuje odrzut. Strzały sąsiadów odpadają, a zegarek pokazuje Twoje strzały i uruchamia serie.",
   etapes:[
@@ -116,7 +131,8 @@ pages:{
    {t:"Start na nadgarstku",x:"Na sygnał zegarek wibruje i pokazuje „Ognia!”, dokładnie wtedy, gdy telefon wydaje dźwięk."},
    {t:"Twoje strzały na zegarku",x:"Każdy strzał jest pokazany: numer, odstęp od poprzedniego i wypełniający się pierścień. Przy 1. strzale zegarek podaje czas reakcji od sygnału."},
    {t:"Koniec serii",x:"Podsumowanie zostaje na ekranie, z najlepszym odstępem i przyciskiem „Od nowa”, który uruchamia nową serię na telefonie."},
-   {t:"Naucz moją broń",x:"Z zegarkiem na nadgarstku 5 strzałów nauki zatwierdza się samo (dźwięk + odrzut). Potem każdy strzał potwierdzony przez zegarek dopracowuje profil broni. Jeśli odrzut nie zostanie wykryty, pozostają przyciski zatwierdzania i odrzucania."}],
+   {t:"Naucz moją broń",x:"Z zegarkiem na nadgarstku 5 strzałów nauki zatwierdza się samo (dźwięk + odrzut). Potem każdy strzał potwierdzony przez zegarek dopracowuje profil broni. Jeśli odrzut nie zostanie wykryty, pozostają przyciski zatwierdzania i odrzucania."},
+   {t:"Twoje tory na nadgarstku",x:"Otwórz TARAN+ na zegarku, potem „Moje tory”: strzały i kroki odczytasz bez telefonu. Aby strzelać, uruchom tor w telefonie."}],
   note:"Noś zegarek na dowolnym nadgarstku: na ręce podpierającej odrzut jest słabszy, ale dobrze wyczuwalny. Dokładny czas każdego strzału zapisuje telefon; zegarek tylko potwierdza."},
  diy:{nom:"DIY Five to Gogo",court:"Bonus: mini tor z 4 tarczami i stop plate, z symulatorem."},
  ratelier:{nom:"Szafa na broń",court:"Twoja broń, partie amunicji i kaliber.",
@@ -179,7 +195,7 @@ pages:{
    {t:"Miejsce zwalniane automatycznie",x:"Przy każdym otwarciu aplikacja usuwa wyeksportowane pliki PDF i zdjęcia bez tarczy starsze niż 7 dni oraz udostępnione obrazy starsze niż jeden dzień. Sesje, tarcze i podsumowania nigdy nie są ruszane."},
    {t:"Pomoc",x:"Nic nie jest wysyłane bez Twojego działania: aplikacja przygotowuje e-mail, a Ty czytasz go przed wysłaniem. Tu znajdziesz też politykę prywatności."}]},
 },
-textes:{
+textes:{"Mes stages":"Moje tory","Club maison":"Mój klub","3 stages":"3 tory",
  "à gauche":"w lewo","à droite":"w prawo"," %":"%","PDF":"PDF","photo":"foto","image":"obraz",
  "Animation : on pose deux repères sur la cible, la distance s'affiche":"Animacja: na tarczy ustawiane są dwa znaczniki i pojawia się odległość",
  "Repère 1 : bord gauche":"Znacznik 1: lewa krawędź","Repère 2 : bord droit":"Znacznik 2: prawa krawędź","Échelle fixée":"Skala ustalona",
@@ -214,5 +230,5 @@ textes:{
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"Na pomarańczowo: oficjalny tor, mierzony od osi strzelca. Pełnym kolorem: Twoja wersja halowa, która podąża za oficjalną, gdy zmieniasz odległość.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Tarcza {0}: celowanie z {1} m, średnica {2} cm.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: seria zakończona, czas się zatrzymuje.",
 },
-images:["apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };

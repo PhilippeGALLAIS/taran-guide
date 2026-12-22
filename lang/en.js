@@ -102,6 +102,21 @@ pages:{
    {t:"My Compass drills",x:"Same idea with the “Compass” filter: the list of your Compass drills, your record and your average."},
    {t:"Compare 2 or 3 drills",x:"Tick 2 or 3 drills: points for each round, loss between rounds, times and missed zones, then the detail run by run. The run that improves the least is pointed out."}],
   note:"All the hits stay on the same C50 until the end of the drill: no need to patch between runs."},
+ sequences:{nom:"IPSC stages",court:"Create your stages, time them and work out the Hit Factor.",
+  chapo:"Describe your stage step by step: TARAN+ times it, works out your Hit Factor and shows where you gain time.",
+  etapes:[
+   {t:"Your sequences",x:"Shot timer › Sequences (IPSC): a stage is scored on points and time (Hit Factor), a drill on time only. Tap a sequence to start it."},
+   {t:"Create a stage",x:"Give it a name, choose the firearm from the gun rack, then add the steps: shooting, movement, reload, kneeling, gun swap… If you choose no firearm, the one on the timer screen is used."},
+   {t:"Set up the steps",x:"For each shooting step, enter the paper targets (2 hits each), the steel and the no-shoots. Then choose Minor or Major, and the type of start."},
+   {t:"Shoot the stage",x:"The banner shows the current step. Fire as many shots as you like: the timer stops after 10 s without a shot, or with “Stop”, and keeps the time of the last shot. A drill stops at the planned number of shots."},
+   {t:"The summary",x:"Time, reaction and duration of each step, with the gap to your best times. Was a noise taken for a shot at the end? “Remove the last shot” corrects the time."},
+   {t:"Points and Hit Factor",x:"Enter the A, C, D and Miss, the steel knocked down, the no-shoots and the procedurals. The Hit Factor is the total points divided by the time."},
+   {t:"Your progress",x:"The chart follows your Hit Factor or your time. The ideal run adds up your best time on each step."},
+   {t:"Compare 2 runs",x:"Tick 2 runs: the time of each step, the points and the Hit Factor appear side by side."},
+   {t:"Clubs and matches",x:"Group up to 30 stages in a club or a match, in the order you shoot them. The same stage can be in several lists."},
+   {t:"Send to the watch",x:"“Send to watch” copies a stage, a club or a match. “On the watch” appears once the watch has confirmed."},
+   {t:"Your stages at your wrist",x:"Open TARAN+ on the watch, then “My stages”: shots and steps can be read without the phone. To shoot, start the stage on the phone."}],
+  note:"IPSC rules: Comstock scoring, the best 2 hits count on each paper target. This page applies from version 1.2.35 of TARAN+."},
  montre:{nom:"Smartwatch",court:"A Wear OS watch feels the recoil at your wrist and works as a remote.",
   chapo:"With TARAN+ on a Wear OS watch (a Galaxy Watch, for example), a sound only counts as your shot if the watch feels the recoil at the same moment. Your neighbours' shots are left out, and the watch shows your shots and starts your series.",
   etapes:[
@@ -116,7 +131,8 @@ pages:{
    {t:"The start at your wrist",x:"On the beep, the watch vibrates and shows “Fire!”, exactly when the phone beeps."},
    {t:"Your shots on the watch",x:"Each shot is shown: its number, the time since the previous one and a ring that fills up. On the 1st shot, the watch gives your reaction time from the beep."},
    {t:"The end of the series",x:"The summary stays on screen, with the best split and the “Restart” button, which starts a new series on the phone."},
-   {t:"Learn my weapon",x:"With the watch on your wrist, your 5 learning shots are confirmed automatically (sound + recoil). After that, every shot confirmed by the watch refines your firearm's profile. If no recoil is detected, the Confirm / Discard buttons are still there."}],
+   {t:"Learn my weapon",x:"With the watch on your wrist, your 5 learning shots are confirmed automatically (sound + recoil). After that, every shot confirmed by the watch refines your firearm's profile. If no recoil is detected, the Confirm / Discard buttons are still there."},
+   {t:"Your stages at your wrist",x:"Open TARAN+ on the watch, then “My stages”: shots and steps can be read without the phone. To shoot, start the stage on the phone."}],
   note:"Wear the watch on whichever wrist you like: the recoil is weaker on the support hand, but still easy to feel. The phone keeps the exact time of each shot; the watch only confirms it."},
  diy:{nom:"DIY Five to Gogo",court:"Bonus: lay out a mini course with 4 targets and a stop plate, with a simulator."},
  ratelier:{nom:"Gun rack",court:"Your firearms, their ammunition batches and their caliber.",
@@ -179,7 +195,7 @@ pages:{
    {t:"Space freed automatically",x:"Each time it opens, the app deletes exported PDFs and photos not linked to a target that are more than 7 days old, and shared pictures more than a day old. Your sessions, targets and summaries are never touched."},
    {t:"Support",x:"Nothing is sent unless you choose to: an e-mail is prepared and you read it before sending it. The privacy policy is available here."}]},
 },
-textes:{
+textes:{"Mes stages":"My stages","Club maison":"Home club","3 stages":"3 stages",
  "à gauche":"left","à droite":"right"," %":"%","PDF":"PDF","photo":"photo","image":"picture",
  "Animation : on pose deux repères sur la cible, la distance s'affiche":"Animation: two markers are placed on the target and the distance appears",
  "Repère 1 : bord gauche":"Marker 1: left edge","Repère 2 : bord droit":"Marker 2: right edge","Échelle fixée":"Scale set",
@@ -214,5 +230,5 @@ textes:{
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"In orange: the official course, measured from the shooter's axis. In solid colour: your indoor version, which follows the official one when you change the distance.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Target {0}: sight distance {1} m, {2} cm in diameter.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: the series is over, the timer stops.",
 },
-images:["apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };
