@@ -77,16 +77,30 @@ tr.stop td:first-child{color:var(--orange);font-weight:700}
 .scene svg.diy text{font-size:13px}
 .scene #vue{overflow-x:auto}
 .scene #vue svg{min-width:560px}
+.langue{position:relative}
+.langue>button{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--trait);background:var(--carte);color:var(--texte);border-radius:12px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+.langue>button:hover,.langue>button[aria-expanded="true"]{border-color:var(--vert)}
+.langue button:focus-visible{outline:2px solid var(--vert);outline-offset:1px}
+.langue svg{flex:none}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:min(360px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu[hidden]{display:none}
+.menu button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;color:var(--texte);border-radius:10px;padding:8px 10px;font:inherit;text-align:left;cursor:pointer}
+.menu button:hover{background:var(--voile)}
+.menu button[aria-checked="true"]{background:var(--voile);font-weight:700}
+.menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;color:var(--vert)}
+.lien{border:0;background:none;padding:10px 0;font:inherit;font-weight:600;font-size:14px;color:var(--vert);cursor:pointer;text-align:left}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="page">
 <header>
-  <a class="logo" href="#/">TARAN<span>+</span> <span style="color:var(--discret);font-weight:500;font-size:14px">le guide</span></a>
+  <a class="logo" href="#/">TARAN<span>+</span> <span style="color:var(--discret);font-weight:500;font-size:14px" id="sousLogo">le guide</span></a>
+  <div class="langue"><button id="lgBtn" aria-haspopup="menu" aria-expanded="false"><span id="lgDrap"></span><span id="lgNom"></span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button>
+  <div class="menu" id="lgMenu" role="menu" hidden></div></div>
 </header>
 <main id="app"></main>
-<footer>Guide TARAN+ · version de l'appli : 1.2 · <a href="#/" style="color:inherit">Sommaire</a></footer>
+<footer id="pied"></footer>
 </div>
 
 <script>
@@ -213,9 +227,9 @@ const PAGES = {
   etapes:[
    {t:"Vos armes",x:"Chaque arme affiche son type, son calibre et son nombre de coups au total.",s:"img:ratelier"},
    {t:"Ajouter une arme",x:"Nom, calibre, type d'arme et date d'achat. Le calibre règle la détection des impacts. Avec une montre connectée, la case « ⌚ Arme sans recul » s'affiche aussi.",s:"img:arme"},
-   {t:"France : trouver la fiche SIA",x:"Disponible à partir de la version 1.2.27. Dans votre compte SIA (sia.detenteurs.interieur.gouv.fr), ouvrez le râtelier, cliquez sur l'arme, puis sur « Générer la fiche situation de l'arme ». Un PDF est téléchargé. Dans TARAN+, le lien « Où trouver ce PDF ? » rappelle ce chemin et ouvre le site.",s:"img:arme"},
-   {t:"France : importer la fiche SIA",x:"Dans la fiche de l'arme, touchez « Importer la fiche SIA (PDF) » et choisissez le PDF. Vérifiez ce qui a été lu, puis « Remplir la fiche ». Le PDF est lu sur le téléphone puis oublié : votre nom et votre adresse ne sont pas repris.",s:"img:siaimport"},
-   {t:"France : la fiche complète",x:"Identité, caractéristiques et canon sont rangés en blocs repliables, comme sur la fiche du SIA. Vous pouvez aussi tout remplir à la main. Le numéro de série est chiffré et reste masqué. Avec un autre pays d'usage, la fiche reste courte.",s:"img:siafiche"},
+   {fr:1,t:"France : trouver la fiche SIA",x:"Disponible à partir de la version 1.2.27. Dans votre compte SIA (sia.detenteurs.interieur.gouv.fr), ouvrez le râtelier, cliquez sur l'arme, puis sur « Générer la fiche situation de l'arme ». Un PDF est téléchargé. Dans TARAN+, le lien « Où trouver ce PDF ? » rappelle ce chemin et ouvre le site.",s:"img:arme"},
+   {fr:1,t:"France : importer la fiche SIA",x:"Dans la fiche de l'arme, touchez « Importer la fiche SIA (PDF) » et choisissez le PDF. Vérifiez ce qui a été lu, puis « Remplir la fiche ». Le PDF est lu sur le téléphone puis oublié : votre nom et votre adresse ne sont pas repris.",s:"img:siaimport"},
+   {fr:1,t:"France : la fiche complète",x:"Identité, caractéristiques et canon sont rangés en blocs repliables, comme sur la fiche du SIA. Vous pouvez aussi tout remplir à la main. Le numéro de série est chiffré et reste masqué. Avec un autre pays d'usage, la fiche reste courte.",s:"img:siafiche"},
    {t:"Vos records 🏆",x:"Sous chaque arme, votre meilleure moyenne de points par coup, une ligne par type de cible (les barèmes ne se comparent pas). Seules les séances de 10 coups ou plus liées à l'arme comptent.",s:"record"}],
   note:""},
  entretien:{ico:"🧽",nom:"Entretien",court:"Suivre le nettoyage et le nombre de coups tirés.",
@@ -248,11 +262,11 @@ const PAGES = {
    {t:"Présenter un document",x:"Licence oubliée ? Ouvrez « Licence de tir » et touchez l'image : elle s'affiche en plein écran, même sans réseau. Le certificat médical fonctionne de la même façon.",s:"img:pflicence"},
    {t:"Le certificat médical",x:"En France, saisissez la date écrite par le médecin : TARAN+ calcule la fin, un an plus tard. S'il est enregistré dans EDEN, vous le retrouvez dans « Mes informations ». Avec un autre pays d'usage, saisissez directement la date de fin.",s:"img:pfcertif"},
    {t:"Être prévenu à temps",x:"« M'alerter avant la fin » envoie une notification 30 jours avant. Changez ce délai avec − et +, ou coupez l'alerte. Autorisez les notifications quand le téléphone le demande.",s:"img:pfcertif"},
-   {t:"France : l'autorisation de détention",x:"Une seule autorisation couvre vos armes de catégorie B : sa date de fin se saisit ici, une seule fois. TARAN+ affiche les rappels à 6, 4, 3 et 1 mois, dont la date limite de dépôt du dossier (3 mois avant la fin).",s:"img:pfautor"},
-   {t:"France : trouver le PDF",x:"Dans votre compte SIA (sia.detenteurs.interieur.gouv.fr), ouvrez « Mes titres de détention », puis téléchargez le PDF de l'autorisation. Le lien « Où trouver ce PDF ? » vous y emmène.",s:"img:pfou"},
-   {t:"France : importer l'autorisation",x:"Touchez « Importer mon autorisation (PDF) » et vérifiez les dates lues avant d'enregistrer. Nom, naissance, adresse et numéro de l'autorisation ne sont pas repris, et le PDF n'est pas gardé.",s:"img:pfimport"},
-   {t:"France : le bandeau d'accueil",x:"Dès 6 mois avant la fin, un bandeau orange apparaît sur l'accueil avec le nombre de jours restants. Il devient rouge une fois la date limite de dépôt passée. Il ne nomme ni arme ni autorisation.",s:"img:pfbandeau"},
-   {t:"France : dossier déposé",x:"Une fois le dossier envoyé, touchez « Dossier déposé » : le bandeau et les rappels s'arrêtent. Ils reprennent à la date de fin si vous n'avez pas saisi la nouvelle date.",s:"img:pfautor"}],
+   {fr:1,t:"France : l'autorisation de détention",x:"Une seule autorisation couvre vos armes de catégorie B : sa date de fin se saisit ici, une seule fois. TARAN+ affiche les rappels à 6, 4, 3 et 1 mois, dont la date limite de dépôt du dossier (3 mois avant la fin).",s:"img:pfautor"},
+   {fr:1,t:"France : trouver le PDF",x:"Dans votre compte SIA (sia.detenteurs.interieur.gouv.fr), ouvrez « Mes titres de détention », puis téléchargez le PDF de l'autorisation. Le lien « Où trouver ce PDF ? » vous y emmène.",s:"img:pfou"},
+   {fr:1,t:"France : importer l'autorisation",x:"Touchez « Importer mon autorisation (PDF) » et vérifiez les dates lues avant d'enregistrer. Nom, naissance, adresse et numéro de l'autorisation ne sont pas repris, et le PDF n'est pas gardé.",s:"img:pfimport"},
+   {fr:1,t:"France : le bandeau d'accueil",x:"Dès 6 mois avant la fin, un bandeau orange apparaît sur l'accueil avec le nombre de jours restants. Il devient rouge une fois la date limite de dépôt passée. Il ne nomme ni arme ni autorisation.",s:"img:pfbandeau"},
+   {fr:1,t:"France : dossier déposé",x:"Une fois le dossier envoyé, touchez « Dossier déposé » : le bandeau et les rappels s'arrêtent. Ils reprennent à la date de fin si vous n'avez pas saisi la nouvelle date.",s:"img:pfautor"}],
   note:"Tout est chiffré et reste sur votre téléphone. Mon profil fait partie de la sauvegarde protégée par mot de passe. Les rappels sont une aide : vérifiez toujours vos dates sur vos documents officiels."},
  reglages:{ico:"⚙️",nom:"Réglages",court:"Mon profil, langue, pays, cibles, thème, montre, sauvegarde.",
   chapo:"Les réglages généraux de l'application.",
@@ -274,10 +288,10 @@ const PAGES = {
 const ORDRE=["live","analyse","calibrage","timer","tar","drills","montre","ratelier","entretien","historique","profil","reglages","diy"];
 
 /* ---------- Scènes SVG ---------- */
-function scene(type,p){
+function scene(type,p,france){
  if(type==="calibrage"){
   // p: 1 premier repère, 2 second, 3 distance. Animation CSS légère, rejouée à chaque étape.
-  return `<svg viewBox="0 0 320 190" role="img" aria-label="Animation : on pose deux repères sur la cible, la distance s'affiche">
+  return `<svg viewBox="0 0 320 190" role="img" aria-label="${T("Animation : on pose deux repères sur la cible, la distance s'affiche")}">
    <circle cx="160" cy="95" r="80" fill="none" stroke="var(--cible)" stroke-width="2"/>
    <circle cx="160" cy="95" r="55" fill="none" stroke="var(--cible)" stroke-width="1.5" opacity=".6"/>
    <circle cx="160" cy="95" r="22" fill="var(--cible)"/>
@@ -286,22 +300,22 @@ function scene(type,p){
    <g style="opacity:${p>=2?1:0}"><circle cx="240" cy="95" r="8" fill="var(--vert)" opacity=".25"><animate attributeName="r" values="4;11;8" dur=".6s" fill="freeze"/></circle><circle cx="240" cy="95" r="4" fill="var(--vert)"/></g>
    ${p>=3?`<line x1="80" y1="95" x2="240" y2="95" stroke="var(--vert)" stroke-width="2" stroke-dasharray="5 4"><animate attributeName="stroke-dashoffset" from="160" to="0" dur=".8s" fill="freeze"/></line>
    <rect x="128" y="64" width="64" height="22" rx="11" fill="var(--vert)"/><text x="160" y="79" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700;font-size:12px">200 mm</text>`:""}
-   <text x="8" y="182">${p===1?"Repère 1 : bord gauche":p===2?"Repère 2 : bord droit":"Échelle fixée"}</text>
+   <text x="8" y="182">${T(p===1?"Repère 1 : bord gauche":p===2?"Repère 2 : bord droit":"Échelle fixée")}</text>
   </svg>`;
  }
  if(type==="timer"){
-  return `<svg viewBox="0 0 320 150" role="img" aria-label="Afficheur du shot timer">
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="${T("Afficheur du shot timer")}">
    <rect x="20" y="14" width="280" height="84" rx="14" fill="var(--voile)" stroke="var(--trait)"/>
-   <text id="lcd" x="160" y="72" text-anchor="middle" class="lcd" style="fill:var(--vert);font-size:44px">0,00</text>
-   <text x="160" y="116" text-anchor="middle" id="lcdEtat">Prêt</text>
+   <text id="lcd" x="160" y="72" text-anchor="middle" class="lcd" style="fill:var(--vert);font-size:44px">${nb("0.00")}</text>
+   <text x="160" y="116" text-anchor="middle" id="lcdEtat">${T("Prêt")}</text>
    <g id="coups"></g></svg>`;
  }
  if(type==="seriechrono"){
-  return `<svg viewBox="0 0 320 170" role="img" aria-label="Écran de série chronométrée : compteur de coups entendus">
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="${T("Écran de série chronométrée : compteur de coups entendus")}">
    <rect x="90" y="6" width="140" height="158" rx="16" fill="var(--voile)" stroke="var(--trait)"/>
    <circle cx="160" cy="52" r="30" fill="none" stroke="var(--cible)" stroke-width="2"/><circle cx="160" cy="52" r="12" fill="var(--cible)"/>
    <text x="160" y="104" text-anchor="middle" class="t-fort" style="font-size:18px">3 / 5</text>
-   <text x="160" y="118" text-anchor="middle">coups entendus</text>
+   <text x="160" y="118" text-anchor="middle">${T("coups entendus")}</text>
    <g>${[0,1,2,3,4].map(i=>`<circle cx="${124+i*18}" cy="134" r="6" fill="${i<3?"var(--vert)":"var(--trait)"}"/>`).join("")}</g>
    <rect x="110" y="146" width="100" height="12" rx="6" fill="var(--orange)"/></svg>`;
  }
@@ -332,10 +346,10 @@ function scene(type,p){
    <text x="252" y="124">sans écartés</text></svg>`;
  }
  if(type==="note"){
-  return `<svg viewBox="0 0 320 150" role="img" aria-label="Carte Note de séance">
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="${T("Carte Note de séance")}">
    <rect x="60" y="20" width="200" height="110" rx="14" fill="var(--voile)" stroke="var(--trait)"/>
-   <text x="78" y="46" class="t-fort">✎ Note de séance</text>
-   <text x="78" y="72">Vent de gauche, lunette +2 clics.</text><text x="78" y="90">Bonne 2e série, fatigue à la fin.</text></svg>`;
+   <text x="78" y="46" class="t-fort">${T("✎ Note de séance")}</text>
+   <text x="78" y="72">${T("Vent de gauche, lunette +2 clics.")}</text><text x="78" y="90">${T("Bonne 2e série, fatigue à la fin.")}</text></svg>`;
  }
  if(type==="partage"||type==="pdf"){
   if(type==="pdf") return `<svg viewBox="0 0 320 160" role="img" aria-label="Pages du PDF de la séance">
@@ -348,24 +362,24 @@ function scene(type,p){
    <text x="160" y="162" text-anchor="middle">Partager ou enregistrer dans la galerie</text></svg>`;
  }
  if(type==="record"){
-  return `<svg viewBox="0 0 320 150" role="img" aria-label="Records d'une arme au râtelier">
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="${T("Records d'une arme au râtelier")}">
    <rect x="50" y="18" width="220" height="116" rx="14" fill="var(--voile)" stroke="var(--trait)"/>
-   <text x="68" y="44" class="t-fort">Pistolet .22 LR</text><text x="68" y="62">1 240 coups</text>
-   <text x="68" y="90">🏆 C50 : 9,1 pts / coup</text><text x="68" y="112">🏆 ISSF 25 m : 8,7 pts / coup</text></svg>`;
+   <text x="68" y="44" class="t-fort">${T("Pistolet .22 LR")}</text><text x="68" y="62">${T("1 240 coups")}</text>
+   <text x="68" y="90">${T("🏆 C50 : 9,1 pts / coup")}</text><text x="68" y="112">${T("🏆 ISSF 25 m : 8,7 pts / coup")}</text></svg>`;
  }
  if(type==="purge"){
-  return `<svg viewBox="0 0 320 150" role="img" aria-label="Fichiers anciens effacés automatiquement">
-   ${[0,1,2].map(i=>`<g transform="translate(${70+i*64} 30)" opacity="${i===2?1:.45}"><rect width="50" height="64" rx="6" fill="var(--carte)" stroke="var(--trait)"/><text x="25" y="38" text-anchor="middle">${["PDF","photo","image"][i]}</text></g>`).join("")}
-   <text x="160" y="120" text-anchor="middle">plus de 7 jours : effacés · séances et bilans gardés</text></svg>`;
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="${T("Fichiers anciens effacés automatiquement")}">
+   ${[0,1,2].map(i=>`<g transform="translate(${70+i*64} 30)" opacity="${i===2?1:.45}"><rect width="50" height="64" rx="6" fill="var(--carte)" stroke="var(--trait)"/><text x="25" y="38" text-anchor="middle">${T(["PDF","photo","image"][i])}</text></g>`).join("")}
+   <text x="160" y="120" text-anchor="middle">${T("plus de 7 jours : effacés · séances et bilans gardés")}</text></svg>`;
  }
  if(type==="montre"){
   const R=2*Math.PI*58;
-  const ecran=p===1?`<image href="" /><text x="160" y="78" text-anchor="middle" class="t-fort" style="font-size:15px">TARAN+</text><text x="160" y="96" text-anchor="middle">Prêt</text><rect x="122" y="106" width="76" height="22" rx="11" fill="var(--vert)"/><text x="160" y="121" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">Départ</text>`
-   :p===3?`<text x="160" y="92" text-anchor="middle" class="t-fort" style="font-size:22px">Tirez !</text><text x="160" y="112" text-anchor="middle">bzz · bzz</text>`
-   :p===4?`<text x="160" y="70" text-anchor="middle" class="t-fort">5 coups</text><text x="160" y="88" text-anchor="middle">meilleur écart 0,31 s</text><text x="160" y="103" text-anchor="middle">réaction 0,82 s</text><rect x="114" y="110" width="92" height="22" rx="11" fill="var(--vert)"/><text x="160" y="125" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">Recommencer</text>`
-   :`<text x="160" y="70" text-anchor="middle">coup</text><text x="160" y="98" text-anchor="middle" class="t-fort" style="font-size:28px">3</text><text x="160" y="118" text-anchor="middle">écart 0,42 s</text>`;
+  const ecran=p===1?`<image href="" /><text x="160" y="78" text-anchor="middle" class="t-fort" style="font-size:15px">TARAN+</text><text x="160" y="96" text-anchor="middle">${T("Prêt")}</text><rect x="122" y="106" width="76" height="22" rx="11" fill="var(--vert)"/><text x="160" y="121" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">${T("Départ")}</text>`
+   :p===3?`<text x="160" y="92" text-anchor="middle" class="t-fort" style="font-size:22px">${T("Tirez !")}</text><text x="160" y="112" text-anchor="middle">bzz · bzz</text>`
+   :p===4?`<text x="160" y="70" text-anchor="middle" class="t-fort">${T("5 coups")}</text><text x="160" y="88" text-anchor="middle">${T("meilleur écart 0,31 s")}</text><text x="160" y="103" text-anchor="middle">${T("réaction 0,82 s")}</text><rect x="114" y="110" width="92" height="22" rx="11" fill="var(--vert)"/><text x="160" y="125" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">${T("Recommencer")}</text>`
+   :`<text x="160" y="70" text-anchor="middle">${T("coup")}</text><text x="160" y="98" text-anchor="middle" class="t-fort" style="font-size:28px">3</text><text x="160" y="118" text-anchor="middle">${T("écart 0,42 s")}</text>`;
   const anneau=p===2?`<circle cx="160" cy="88" r="58" fill="none" stroke="var(--vert)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 160 88)" stroke-dasharray="${R*0.6} ${R}"><animate attributeName="stroke-dasharray" from="0 ${R}" to="${R*0.6} ${R}" dur=".8s"/></circle>`:"";
-  return `<svg viewBox="0 0 320 176" role="img" aria-label="Écran de TARAN+ sur la montre">
+  return `<svg viewBox="0 0 320 176" role="img" aria-label="${T("Écran de TARAN+ sur la montre")}">
    <rect x="138" y="4" width="44" height="22" rx="6" fill="var(--trait)"/><rect x="138" y="150" width="44" height="22" rx="6" fill="var(--trait)"/>
    <circle cx="160" cy="88" r="70" fill="var(--cible)"/><circle cx="160" cy="88" r="64" fill="var(--carte)"/>${anneau}${ecran.replace('<image href="" />','')}</svg>`;
  }
@@ -379,11 +393,11 @@ function scene(type,p){
    <text x="58" y="140">Choc reçu ✓</text></svg>`;
  }
  if(type==="pastille"){
-  return `<svg viewBox="0 0 320 150" role="img" aria-label="Pastilles d'état de la montre">
-   ${[["⌚ Montre OK","var(--vert)"],["⌚ Absente","var(--discret)"],["⌚ Ignorée","var(--orange)"]].map(([t,c],i)=>`<rect x="${20+i*100}" y="56" width="88" height="28" rx="14" fill="none" stroke="${c}" stroke-width="2"/><text x="${64+i*100}" y="74" text-anchor="middle" style="fill:${c};font-weight:700">${t}</text>`).join("")}
-   <text x="160" y="118" text-anchor="middle">en haut à droite des écrans de tir</text></svg>`;
+  return `<svg viewBox="0 0 320 150" role="img" aria-label="${T("Pastilles d'état de la montre")}">
+   ${[["⌚ Montre OK","var(--vert)"],["⌚ Absente","var(--discret)"],["⌚ Ignorée","var(--orange)"]].map(([t,c],i)=>`<rect x="${20+i*100}" y="56" width="88" height="28" rx="14" fill="none" stroke="${c}" stroke-width="2"/><text x="${64+i*100}" y="74" text-anchor="middle" style="fill:${c};font-weight:700">${T(t)}</text>`).join("")}
+   <text x="160" y="118" text-anchor="middle">${T("en haut à droite des écrans de tir")}</text></svg>`;
  }
- if(type.startsWith("img:")){return `<div style="display:flex;justify-content:center"><img src="img/${type.slice(4)}.jpg" alt="Capture de l'appli" style="width:100%;max-width:270px;border-radius:22px;border:6px solid var(--cible);background:var(--cible);display:block"></div>`;}
+ if(type.startsWith("img:")){return `<div style="display:flex;justify-content:center"><img src="${image(type.slice(4),france)}" alt="${u().capture}" style="width:100%;max-width:270px;border-radius:22px;border:6px solid var(--cible);background:var(--cible);display:block"></div>`;}
  if(type==="cadre"){
   return `<svg viewBox="0 0 320 170" role="img" aria-label="Cadre autour de la cible">
    <rect x="90" y="12" width="140" height="146" rx="14" fill="none" stroke="var(--vert)" stroke-width="3" stroke-dasharray="14 8"><animate attributeName="stroke-dashoffset" from="0" to="44" dur="1.6s" repeatCount="indefinite"/></rect>
@@ -407,43 +421,43 @@ function scene(type,p){
 }
 
 function pageDiy(){
- app.innerHTML=`<a class="retour" href="#/">← Sommaire</a><h1>🏁 DIY Five to Gogo</h1><p class="chapo">Bonus : un mini parcours de 4 cibles décroissantes et d'une stop plate, à tracer sur la clôture et au sol d'une salle. Réglez la distance, regardez le plan et les repères du parcours officiel, puis la vue depuis le carré du tireur.</p>
+ app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>${T("🏁 DIY Five to Gogo")}</h1><p class="chapo">${T("Bonus : un mini parcours de 4 cibles décroissantes et d'une stop plate, à tracer sur la clôture et au sol d'une salle. Réglez la distance, regardez le plan et les repères du parcours officiel, puis la vue depuis le carré du tireur.")}</p>
  <div class="scene">
-   <div class="onglets" role="group" aria-label="Choix de la vue">
-     <button id="bPlan" aria-pressed="true">Vue de dessus</button>
-     <button id="bTireur" aria-pressed="false">Vue du tireur</button>
+   <div class="onglets" role="group" aria-label="${T("Choix de la vue")}">
+     <button id="bPlan" aria-pressed="true">${T("Vue de dessus")}</button>
+     <button id="bTireur" aria-pressed="false">${T("Vue du tireur")}</button>
    </div>
    <div id="vue"></div>
    <div class="commande">
-     <label for="dist">Distance du tireur à la clôture</label><output id="oDist"></output>
+     <label for="dist">${T("Distance du tireur à la clôture")}</label><output id="oDist"></output>
      <input id="dist" type="range" min="5" max="10" step="0.1" value="7.5">
-     <label for="lat">Position du tireur (0 = au centre du plan)</label><output id="oLat"></output>
+     <label for="lat">${T("Position du tireur (0 = au centre du plan)")}</label><output id="oLat"></output>
      <input id="lat" type="range" min="-1" max="1" step="0.05" value="0">
-     <label for="auto" style="display:flex;gap:8px;align-items:center;grid-column:1/-1;margin:2px 0 4px"><input id="auto" type="checkbox" checked style="accent-color:var(--vert);width:18px;height:18px"> Adapter automatiquement les cibles au parcours officiel</label>
-     <label for="off" style="display:flex;gap:8px;align-items:center;grid-column:1/-1;margin:2px 0 8px"><input id="off" type="checkbox" checked style="accent-color:var(--vert);width:18px;height:18px"> Afficher les repères du parcours officiel</label>
-     <label for="haut">Hauteur du haut des cibles</label><output id="oHaut"></output>
+     <label for="auto" style="display:flex;gap:8px;align-items:center;grid-column:1/-1;margin:2px 0 4px"><input id="auto" type="checkbox" checked style="accent-color:var(--vert);width:18px;height:18px"> ${T("Adapter automatiquement les cibles au parcours officiel")}</label>
+     <label for="off" style="display:flex;gap:8px;align-items:center;grid-column:1/-1;margin:2px 0 8px"><input id="off" type="checkbox" checked style="accent-color:var(--vert);width:18px;height:18px"> ${T("Afficher les repères du parcours officiel")}</label>
+     <label for="haut">${T("Hauteur du haut des cibles")}</label><output id="oHaut"></output>
      <input id="haut" type="range" min="100" max="200" step="1" value="152">
    </div>
    <p class="legende" id="leg"></p>
-   <div class="nav"><button class="btn" id="raz">Remettre à 7,5 m</button><button class="btn pri" id="sim">Simuler une série</button></div>
+   <div class="nav"><button class="btn" id="raz">${T("Remettre à 7,5 m")}</button><button class="btn pri" id="sim">${T("Simuler une série")}</button></div>
  </div>
- <h2 style="margin-top:22px">Les cotes à tracer</h2>
- <p class="chapo" style="margin-bottom:6px">Modifiez le <b>diamètre</b> ou le <b>décalage</b> d'une cible : le plan, la vue du tireur et les autres colonnes se recalculent. Le centre se déduit du haut des cibles (152 cm par défaut). Les décalages se mesurent depuis l'axe du tireur.</p>
+ <h2 style="margin-top:22px">${T("Les cotes à tracer")}</h2>
+ <p class="chapo" style="margin-bottom:6px">${T("Modifiez le <b>diamètre</b> ou le <b>décalage</b> d'une cible : le plan, la vue du tireur et les autres colonnes se recalculent. Le centre se déduit du haut des cibles (152 cm par défaut). Les décalages se mesurent depuis l'axe du tireur.")}</p>
  <div class="tableau"><table>
-  <thead><tr><th>Cible</th><th>Diamètre</th><th>Décalage</th><th>Centre</th><th>Distance de visée</th><th>Taille apparente</th></tr></thead>
+  <thead><tr><th>${T("Cible")}</th><th>${T("Diamètre")}</th><th>${T("Décalage")}</th><th>${T("Centre")}</th><th>${T("Distance de visée")}</th><th>${T("Taille apparente")}</th></tr></thead>
   <tbody id="tb"></tbody></table></div>
  
- <h2 style="margin-top:22px">Repères du parcours officiel</h2>
- <p class="chapo" style="margin-bottom:6px">Sur le parcours officiel, la distance de tir et le décalage latéral se mesurent depuis le centre du carré du tireur, sur son axe. Les cibles sont toutes des gongs, à des distances différentes : la version en salle les remplace par des cibles de plus en plus petites, toutes sur la clôture, pour garder la même taille apparente.</p>
+ <h2 style="margin-top:22px">${T("Repères du parcours officiel")}</h2>
+ <p class="chapo" style="margin-bottom:6px">${T("Sur le parcours officiel, la distance de tir et le décalage latéral se mesurent depuis le centre du carré du tireur, sur son axe. Les cibles sont toutes des gongs, à des distances différentes : la version en salle les remplace par des cibles de plus en plus petites, toutes sur la clôture, pour garder la même taille apparente.")}</p>
  <div class="tableau"><table>
-  <thead><tr><th>Cible</th><th>Gong</th><th>Distance de tir</th><th>Décalage</th><th>Visée</th><th>Taille apparente</th><th>Version en salle</th></tr></thead>
+  <thead><tr><th>${T("Cible")}</th><th>${T("Gong")}</th><th>${T("Distance de tir")}</th><th>${T("Décalage")}</th><th>${T("Visée")}</th><th>${T("Taille apparente")}</th><th>${T("Version en salle")}</th></tr></thead>
   <tbody id="tbo"></tbody></table></div>
- <h2 style="margin-top:22px">Tracer le parcours, pas à pas</h2>
+ <h2 style="margin-top:22px">${T("Tracer le parcours, pas à pas")}</h2>
  <ol class="etapes-trace">
-  <li><b>Marquer le carré du tireur</b>Un carré de 91 × 91 cm. Son centre est l'axe de référence.</li>
-  <li><b>Tendre la ligne de la clôture</b>À <span id="t-dist">7,5 m</span> du centre du carré, parallèle au fond de la salle.</li>
-  <li><b>Repérer les décalages</b><span id="liste-dec"></span></li>
-  <li><b>Fixer les cibles</b>Le haut de chaque cible à <span id="t-haut">152 cm</span> : le centre se déduit du diamètre (tableau ci-dessus).</li>
+  <li><b>${T("Marquer le carré du tireur")}</b>${T("Un carré de 91 × 91 cm. Son centre est l'axe de référence.")}</li>
+  <li><b>${T("Tendre la ligne de la clôture")}</b>${T("À {0} du centre du carré, parallèle au fond de la salle.",'<span id="t-dist"></span>')}</li>
+  <li><b>${T("Repérer les décalages")}</b><span id="liste-dec"></span></li>
+  <li><b>${T("Fixer les cibles")}</b>${T("Le haut de chaque cible à {0} : le centre se déduit du diamètre (tableau ci-dessus).",'<span id="t-haut"></span>')}</li>
  </ol>
  <div class="encart" id="largeur"></div>
  `;
@@ -453,7 +467,7 @@ const CIBLES=DEF.map(c=>({...c}));
 const OFFI=[{n:"1",d:25.4,D:9.14,x:-3.12,yd:"10 yards"},{n:"2",d:25.4,D:10.97,x:-1.04,yd:"12 yards"},{n:"3",d:25.4,D:13.72,x:1.04,yd:"15 yards"},{n:"4",d:25.4,D:16.46,x:3.12,yd:"18 yards"},{n:"Stop plate",d:30.5,D:6.40,x:5.21,yd:"7 yards",stop:true}];
 OFFI.forEach(o=>{o.f=o.D;o.vis=Math.hypot(o.D,o.x);o.mrad=2*Math.atan(o.d/200/o.vis)*1000});
 const $=id=>document.getElementById(id);
-const fr=(v,n=2)=>v.toFixed(n).replace(".",",");
+const fr=(v,n=2)=>nb(v.toFixed(n));
 const sg=v=>(v>0?"+":v<0?"−":"")+fr(Math.abs(v));
 let vue="plan",courant=-1,HAUT=152;
 const centre=c=>HAUT-c.d/2;
@@ -465,10 +479,10 @@ function plan(dist,lat){
  const fmax=Math.max(dist,...(off?OFFI.map(o=>o.f):[0]));
  const S=Math.min(80,820/(fmax+1.6)),W=(X1-X0)*S,ybase=(fmax+0.9)*S+50,H=ybase+0.9*S/2+34,px=x=>(x-X0)*S,py=f=>ybase-f*S;
  const yf=py(dist);
- let s=`<svg class="diy" viewBox="0 0 ${W} ${H}" role="img" aria-label="Plan vu de dessus : clôture avec les cibles, carré du tireur et repères du parcours officiel">`;
- s+=`<line x1="${px(0)}" y1="${py(fmax+0.6)}" x2="${px(0)}" y2="${ybase}" stroke="var(--trait)" stroke-dasharray="2 5"/><text x="${px(0)+6}" y="${py(fmax+0.6)+10}">Axe du tireur</text>`;
+ let s=`<svg class="diy" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("Plan vu de dessus : clôture avec les cibles, carré du tireur et repères du parcours officiel")}">`;
+ s+=`<line x1="${px(0)}" y1="${py(fmax+0.6)}" x2="${px(0)}" y2="${ybase}" stroke="var(--trait)" stroke-dasharray="2 5"/><text x="${px(0)+6}" y="${py(fmax+0.6)+10}">${T("Axe du tireur")}</text>`;
  s+=`<rect x="${px(mn)-30}" y="${yf-7}" width="${(mx-mn)*S+60}" height="14" rx="4" fill="var(--mur)"/>`;
- s+=`<text x="${px(mn)-30}" y="${yf-34}" class="t-fort">Clôture (version en salle)</text>`;
+ s+=`<text x="${px(mn)-30}" y="${yf-34}" class="t-fort">${T("Clôture (version en salle)")}</text>`;
  const cy=ybase,sx=px(lat),c91=0.91*S;
  if(off){
   OFFI.forEach(o=>{
@@ -486,17 +500,17 @@ function plan(dist,lat){
   s+=`<text x="${x}" y="${yf+r+16}" text-anchor="middle" class="t-fort">${c.stop?"Stop":c.n} ${sg(c.x)}</text>`;
  });
  s+=`<rect x="${sx-c91/2}" y="${cy-c91/2}" width="${c91}" height="${c91}" rx="6" fill="var(--vert)" opacity=".9"/>`;
- s+=`<text x="${sx}" y="${cy+5}" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">Tireur</text>`;
+ s+=`<text x="${sx}" y="${cy+5}" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">${T("Tireur")}</text>`;
  s+=`<line x1="12" y1="${yf}" x2="12" y2="${cy}" stroke="var(--discret)"/><text x="20" y="${(yf+cy)/2}" class="t-fort">${fr(dist,1)} m</text>`;
  return s+"</svg>";
 }
 function tireur(dist,lat){
  const [X0,X1]=bornes(lat),[mn,mx]=minmax(),S=100,W=(X1-X0)*S,sol=300,H=sol+30,px=x=>(x-X0)*S,py=cm=>sol-cm*S/100;
- let s=`<svg class="diy" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vue depuis le tireur : cibles sur la clôture de 2 mètres">`;
+ let s=`<svg class="diy" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("Vue depuis le tireur : cibles sur la clôture de 2 mètres")}">`;
  s+=`<rect x="${px(mn)-40}" y="${py(200)}" width="${(mx-mn)*S+80}" height="${200*S/100}" rx="4" fill="var(--voile)" stroke="var(--mur)"/>`;
- s+=`<text x="${px(mn)-34}" y="${py(200)-6}">Clôture, h. 2 m</text>`;
+ s+=`<text x="${px(mn)-34}" y="${py(200)-6}">${T("Clôture, h. 2 m")}</text>`;
  s+=`<line x1="0" y1="${sol}" x2="${W}" y2="${sol}" stroke="var(--discret)"/>`;
- s+=`<line x1="${px(mn)-40}" y1="${py(HAUT)}" x2="${px(mx)+60}" y2="${py(HAUT)}" stroke="var(--orange)" stroke-dasharray="5 5"/><text x="${px(mx)+50}" y="${py(HAUT)-6}" text-anchor="end" style="fill:var(--orange)">Haut des cibles : ${HAUT} cm</text>`;
+ s+=`<line x1="${px(mn)-40}" y1="${py(HAUT)}" x2="${px(mx)+60}" y2="${py(HAUT)}" stroke="var(--orange)" stroke-dasharray="5 5"/><text x="${px(mx)+50}" y="${py(HAUT)-6}" text-anchor="end" style="fill:var(--orange)">${T("Haut des cibles : {0} cm",HAUT)}</text>`;
  if($("off").checked)OFFI.forEach(o=>{const x=px(o.x);
   s+=`<line x1="${x}" y1="${py(0)}" x2="${x}" y2="${py(200)}" stroke="var(--orange)" stroke-dasharray="3 5"/>`;
   s+=`<text x="${x}" y="${py(200)-24}" text-anchor="middle" style="fill:var(--orange);font-weight:600">${o.stop?"Stop":o.n} ${sg(o.x)}</text>`});
@@ -506,7 +520,7 @@ function tireur(dist,lat){
   s+=`<text x="${x}" y="${py(centre(c))+4}" text-anchor="middle" style="fill:#fff;font-weight:700">${c.stop?"":c.n}</text>`;
   s+=`<text x="${x}" y="${py(centre(c))+r+16}" text-anchor="middle">${fr(c.d,1)} cm</text>`;
  });
- s+=`<line x1="${px(lat)}" y1="${sol}" x2="${px(lat)}" y2="${sol+22}" stroke="var(--vert)" stroke-width="3"/><text x="${px(lat)}" y="${sol+22}" text-anchor="middle" style="fill:var(--vert);font-weight:700">Tireur</text>`;
+ s+=`<line x1="${px(lat)}" y1="${sol}" x2="${px(lat)}" y2="${sol+22}" stroke="var(--vert)" stroke-width="3"/><text x="${px(lat)}" y="${sol+22}" text-anchor="middle" style="fill:var(--vert);font-weight:700">${T("Tireur")}</text>`;
  return s+"</svg>";
 }
 /* Même angle et même taille apparente que le parcours officiel : tout est multiplié par (distance du tireur / distance officielle de la cible). */
@@ -517,8 +531,8 @@ function echelleOfficielle(dist){
 /* Le tableau est construit une fois : les champs restent actifs pendant la saisie, seules les colonnes calculées se mettent à jour. */
 function construireTableau(){
  $("tb").innerHTML=CIBLES.map((c,i)=>`<tr class="${c.stop?"stop":""}"><td>${c.n}</td>
-  <td><input type="number" id="d${i}" min="3" max="80" step="0.1" value="${c.d}" aria-label="Diamètre de la cible ${c.n} en cm"><span class="u">cm</span></td>
-  <td><input type="number" id="x${i}" min="-6" max="9" step="0.01" value="${c.x}" aria-label="Décalage de la cible ${c.n} en m, négatif à gauche"><span class="u">m</span></td>
+  <td><input type="number" id="d${i}" min="3" max="80" step="0.1" value="${c.d}" aria-label="${T("Diamètre de la cible {0} en cm",c.n)}"><span class="u">cm</span></td>
+  <td><input type="number" id="x${i}" min="-6" max="9" step="0.01" value="${c.x}" aria-label="${T("Décalage de la cible {0} en m, négatif à gauche",c.n)}"><span class="u">m</span></td>
   <td class="cote" id="c${i}"></td><td class="cote" id="v${i}"></td><td class="cote" id="a${i}"></td></tr>`).join("");
  CIBLES.forEach((c,i)=>{
   $("d"+i).oninput=e=>{const v=parseFloat(e.target.value.replace(",","."));if(v>0){c.d=v;$("auto").checked=false;rendre()}};
@@ -531,10 +545,10 @@ function calculs(dist,lat){
   $("c"+i).textContent=fr(centre(c),1)+" cm";$("v"+i).textContent=fr(vis)+" m";$("a"+i).textContent=fr(mrad,1)+" mrad ("+fr(mrad*3.4377,0)+" MOA)";
  });
  $("tbo").innerHTML=OFFI.map((o,i)=>{const c=CIBLES[i],vis=Math.hypot(dist,c.x-lat),m=2*Math.atan(c.d/200/vis)*1000,e=(m/o.mrad-1)*100;
-  return `<tr class="${o.stop?"stop":""}"><td>${o.n}</td><td>${fr(o.d,1)} cm</td><td>${fr(o.D)} m (${o.yd})</td><td>${fr(Math.abs(o.x))} m ${o.x<0?"à gauche":"à droite"}</td><td>${fr(o.vis)} m</td><td>${fr(o.mrad,1)} mrad</td><td>${fr(m,1)} mrad (${e>0?"+":e<0?"−":""}${fr(Math.abs(e),0)} %)</td></tr>`}).join("");
+  return `<tr class="${o.stop?"stop":""}"><td>${o.n}</td><td>${fr(o.d,1)} cm</td><td>${fr(o.D)} m (${o.yd})</td><td>${fr(Math.abs(o.x))} m ${T(o.x<0?"à gauche":"à droite")}</td><td>${fr(o.vis)} m</td><td>${fr(o.mrad,1)} mrad</td><td>${fr(m,1)} mrad (${e>0?"+":e<0?"−":""}${fr(Math.abs(e),0)}${T(" %")})</td></tr>`}).join("");
  const [mn,mx]=minmax();
- $("largeur").textContent="Le plan fait "+fr(mx-mn)+" m de large entre la première cible et la stop plate. Vérifiez la place disponible avant de tracer.";
- $("liste-dec").textContent=CIBLES.map(c=>(c.stop?"stop plate : ":"cible "+c.n+" : ")+fr(Math.abs(c.x))+" m "+(c.x<0?"à gauche":"à droite")).join(", ")+".";
+ $("largeur").textContent=T("Le plan fait {0} m de large entre la première cible et la stop plate. Vérifiez la place disponible avant de tracer.",fr(mx-mn));
+ $("liste-dec").textContent=CIBLES.map(c=>T(c.stop?"stop plate : {1} m {2}":"cible {0} : {1} m {2}",c.n,fr(Math.abs(c.x)),T(c.x<0?"à gauche":"à droite"))).join(", ")+".";
  $("t-dist").textContent=fr(dist,1)+" m";$("t-haut").textContent=HAUT+" cm";
 }
 function rendre(){
@@ -542,8 +556,8 @@ function rendre(){
  $("oDist").textContent=fr(dist,1)+" m";$("oLat").textContent=sg(lat)+" m";$("oHaut").textContent=HAUT+" cm";
  $("vue").innerHTML=vue==="plan"?plan(dist,lat):tireur(dist,lat);
  calculs(dist,lat);
- $("leg").textContent=courant<0?"En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":
-  (courant<CIBLES.length-1?"Cible "+CIBLES[courant].n+" : visée à "+fr(Math.hypot(dist,CIBLES[courant].x-lat))+" m, "+fr(CIBLES[courant].d,1)+" cm de diamètre.":"Stop plate : la série est terminée, le chrono s'arrête.");
+ $("leg").textContent=courant<0?T("En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance."):
+  (courant<CIBLES.length-1?T("Cible {0} : visée à {1} m, {2} cm de diamètre.",CIBLES[courant].n,fr(Math.hypot(dist,CIBLES[courant].x-lat)),fr(CIBLES[courant].d,1)):T("Stop plate : la série est terminée, le chrono s'arrête."));
 }
 function bascule(v){vue=v;$("bPlan").setAttribute("aria-pressed",v==="plan");$("bTireur").setAttribute("aria-pressed",v==="tireur");rendre()}
 $("bPlan").onclick=()=>bascule("plan");$("bTireur").onclick=()=>bascule("tireur");
@@ -553,34 +567,93 @@ $("sim").onclick=()=>{clearInterval(timerHandle);courant=-1;let i=0;timerHandle=
 construireTableau();rendre();
 }
 
+/* ---------- Langues ----------
+ Le français est dans ce fichier. Chaque autre langue a son fichier lang/xx.js, chargé seulement si on la choisit :
+ ui (boutons), pages (même nombre d'étapes que PAGES), textes (dessins et page DIY, clé = texte français), images (captures présentes dans img/xx/).
+ Un texte ou une image qui manque s'affiche en anglais, puis en français. */
+const LANGUES=[["fr","🇫🇷","Français"],["en","🇬🇧","English"],["de","🇩🇪","Deutsch"],["es","🇪🇸","Español"],["it","🇮🇹","Italiano"],["pt","🇵🇹","Português"],["nl","🇳🇱","Nederlands"],["pl","🇵🇱","Polski"],["cs","🇨🇿","Čeština"],["sv","🇸🇪","Svenska"],["nb","🇳🇴","Norsk"],["da","🇩🇰","Dansk"],["fi","🇫🇮","Suomi"]];
+const TRADUITES=["en"]; // à compléter quand un fichier lang/xx.js est ajouté
+const UI={titreDoc:document.title,guide:"le guide",titre:"Tout savoir sur TARAN+",intro:"Choisissez une rubrique, comme dans le sommaire de l'appli. Chaque page explique pas à pas, avec une animation.",vue:"Vue d'ensemble de l'appli sur une seule image : {0}.",dia:"diagramme fonctionnel",som:"Sommaire",prec:"Précédent",suiv:"Suivant",rec:"Recommencer",etape:"Étape",version:"version de l'appli : 1.2",choix:"Choisir la langue",calib:"Voir le calibrage en détail →",capture:"Capture de l'appli",decimale:","};
+const TRAD={};
+let LG="fr";
+/* Langues à essayer, dans l'ordre, avant le français. */
+const secours=()=>LG==="fr"?[]:[LG,"en"].filter((l,i,t)=>TRAD[l]&&t.indexOf(l)===i);
+const remplir=(s,a)=>s.replace(/\{(\d)\}/g,(_,i)=>a[i]);
+function T(s,...a){for(const l of secours()){const v=TRAD[l].textes[s];if(v!==undefined)return remplir(v,a)}return remplir(s,a)}
+const u=()=>Object.assign({},UI,...secours().reverse().map(l=>TRAD[l].ui));
+const nb=s=>s.replace(".",u().decimale);
+function contenu(k){
+ const f=PAGES[k],d={...f,etapes:f.etapes.map(e=>({...e}))};
+ secours().reverse().forEach(l=>{const p=TRAD[l].pages[k];if(!p)return;const {etapes,...reste}=p;Object.assign(d,reste);(etapes||[]).forEach((e,i)=>Object.assign(d.etapes[i],e))});
+ return d;
+}
+/* Étapes « France » : captures en français, comme les documents qu'elles montrent. */
+function image(n,france){if(!france)for(const l of secours())if(TRAD[l].images.includes(n))return `img/${l}/${n}.jpg`;return `img/${n}.jpg`}
+function charger(l){
+ return l==="fr"||TRAD[l]||!TRADUITES.includes(l)?Promise.resolve():new Promise(fin=>{const s=document.createElement("script");s.src=`lang/${l}.js`;s.onload=s.onerror=fin;document.head.append(s)});
+}
+/* ?lang=xx (ouverture depuis l'appli), sinon le dernier choix, sinon la langue du téléphone, sinon l'anglais. */
+function langueDepart(){
+ const connue=l=>{l=(l||"").slice(0,2).toLowerCase();if(l==="no"||l==="nn")l="nb";return LANGUES.some(x=>x[0]===l)?l:null};
+ let garde=null;try{garde=localStorage.getItem("guide-langue")}catch(e){}
+ return [new URLSearchParams(location.search).get("lang"),garde,...(navigator.languages||[navigator.language])].map(connue).find(Boolean)||"en";
+}
+const lgBtn=document.getElementById("lgBtn"),lgMenu=document.getElementById("lgMenu");
+function fermerMenu(){lgMenu.hidden=true;lgBtn.setAttribute("aria-expanded","false")}
+let demande=0;
+async function choisirLangue(l){
+ const n=++demande;await Promise.all([charger(l),l==="fr"?null:charger("en")]);if(n!==demande)return;
+ LG=l;const t=u(),[c,d,nom]=LANGUES.find(x=>x[0]===l);
+ document.documentElement.lang=TRAD[c]||c==="fr"?c:TRAD.en?"en":"fr";document.title=t.titreDoc;
+ document.getElementById("lgDrap").textContent=d;document.getElementById("lgNom").textContent=nom;
+ document.getElementById("sousLogo").textContent=t.guide;lgBtn.title=t.choix;
+ document.getElementById("pied").innerHTML=`${t.pied||"Guide TARAN+"} · ${t.version} · <a href="#/" style="color:inherit">${t.som}</a>`;
+ lgMenu.innerHTML=LANGUES.map(([c,d,n])=>`<button role="menuitemradio" aria-checked="${c===LG}" data-l="${c}" lang="${c}"><span>${d}</span><span>${n}</span></button>`).join("");
+ lgMenu.querySelectorAll("button").forEach(b=>b.onclick=()=>{fermerMenu();lgBtn.focus();try{localStorage.setItem("guide-langue",b.dataset.l)}catch(e){}choisirLangue(b.dataset.l)});
+ route();
+}
+lgBtn.onclick=()=>{const o=lgMenu.hidden;lgMenu.hidden=!o;lgBtn.setAttribute("aria-expanded",o);if(o)lgMenu.querySelector('[aria-checked="true"]').focus()};
+document.addEventListener("click",e=>{if(!e.target.closest(".langue"))fermerMenu()});
+document.addEventListener("keydown",e=>{
+ if(lgMenu.hidden)return;
+ if(e.key==="Escape"){fermerMenu();lgBtn.focus()}
+ const pas={ArrowRight:1,ArrowLeft:-1,ArrowDown:2,ArrowUp:-2}[e.key];
+ if(pas){e.preventDefault();const b=[...lgMenu.children],i=b.indexOf(document.activeElement);b[Math.max(0,Math.min(b.length-1,i+pas))].focus()}
+});
+
 /* ---------- Rendu ---------- */
 const app=document.getElementById("app");
 let timerHandle=null;
 function accueil(){
- app.innerHTML=`<h1>Tout savoir sur TARAN+</h1><p class="chapo">Choisissez une rubrique, comme dans le sommaire de l'appli. Chaque page explique pas à pas, avec une animation.</p>
- <div class="grille">${ORDRE.map(k=>`<a class="tuile" href="#/${k}"><span class="ico">${PAGES[k].ico}</span><b>${PAGES[k].nom}</b><small>${PAGES[k].court}</small></a>`).join("")}</div>
- <p class="chapo" style="margin-top:20px">Vue d'ensemble de l'appli sur une seule image : <a href="doc/diagramme-fonctionnel.html" target="_blank" rel="noopener" style="color:var(--vert)">diagramme fonctionnel</a>.</p>`;
+ const t=u(),nom=LANGUES.find(l=>l[0]===LG)[2];
+ app.innerHTML=`${LG!=="fr"&&!TRAD[LG]&&TRAD.en?`<p class="bandeau">${t.absente.replace("{0}",nom)}</p>`:""}<h1>${t.titre}</h1><p class="chapo">${t.intro}</p>
+ <div class="grille">${ORDRE.map(k=>{const d=contenu(k);return `<a class="tuile" href="#/${k}"><span class="ico">${d.ico}</span><b>${d.nom}</b><small>${d.court}</small></a>`}).join("")}</div>
+ <p class="chapo" style="margin-top:20px">${t.vue.replace("{0}",`<a href="doc/diagramme-fonctionnel.html" target="_blank" rel="noopener" style="color:var(--vert)">${t.dia}</a>`)}</p>`;
 }
-function page(k){
- const d=PAGES[k]; if(!d) return accueil();
- if(d.custom) return pageDiy();
+function page(k,france){
+ if(!PAGES[k]) return accueil();
+ if(PAGES[k].custom) return pageDiy();
+ const t=u(),d=contenu(k),nFr=!secours().length?0:d.etapes.filter(e=>e.fr).length;
+ if(nFr&&!france) d.etapes=d.etapes.filter(e=>!e.fr);
  let i=0;
- app.innerHTML=`<a class="retour" href="#/">← Sommaire</a><h1>${d.ico} ${d.nom}</h1><p class="chapo">${d.chapo}</p>
+ app.innerHTML=`<a class="retour" href="#/">← ${t.som}</a><h1>${d.ico} ${d.nom}</h1><p class="chapo">${d.chapo}</p>
  <div class="scene"><div id="sc"></div><div class="etapes" id="pts"></div><h2 id="et" style="margin-top:10px"></h2><p class="legende" id="ex" style="font-size:15px;color:var(--texte);margin:0 0 4px"></p>
- <div class="nav"><button class="btn" id="pr">Précédent</button><button class="btn pri" id="su">Suivant</button></div></div>
- ${d.etapes.some(e=>e.lien)?`<p><a class="retour" href="#/calibrage">Voir le calibrage en détail →</a></p>`:""}
+ <div class="nav"><button class="btn" id="pr">${t.prec}</button><button class="btn pri" id="su">${t.suiv}</button></div></div>
+ ${d.etapes.some(e=>e.lien)?`<p><a class="retour" href="#/calibrage">${t.calib}</a></p>`:""}
+ ${nFr?`<button class="lien" id="frEt" aria-expanded="${!!france}">${(france?t.masquerFr:t.voirFr).replace("{0}",nFr)}</button>`:""}
  ${d.note?`<div class="encart">${d.note}</div>`:""}`;
  const $=id=>document.getElementById(id);
  function montrer(){
   clearInterval(timerHandle);
   const e=d.etapes[i];
-  $("sc").innerHTML=scene(e.s,e.p);
-  $("pts").innerHTML=d.etapes.map((_,j)=>`<button class="${j===i?"on":""}" aria-label="Étape ${j+1}" data-j="${j}"></button>`).join("");
+  $("sc").innerHTML=scene(e.s,e.p,e.fr);
+  $("pts").innerHTML=d.etapes.map((_,j)=>`<button class="${j===i?"on":""}" aria-label="${t.etape} ${j+1}" data-j="${j}"></button>`).join("");
   $("et").textContent=(i+1)+". "+e.t; $("ex").textContent=e.x;
-  $("pr").disabled=i===0; $("su").textContent=i===d.etapes.length-1?"Recommencer":"Suivant";
+  $("pr").disabled=i===0; $("su").textContent=i===d.etapes.length-1?t.rec:t.suiv;
   $("pts").querySelectorAll("button").forEach(b=>b.onclick=()=>{i=+b.dataset.j;montrer()});
   if(e.s==="timer") lancerTimer(i);
  }
+ if($("frEt"))$("frEt").onclick=()=>page(k,!france);
  $("pr").onclick=()=>{if(i>0){i--;montrer()}};
  $("su").onclick=()=>{i=(i+1)%d.etapes.length;montrer()};
  montrer();
@@ -588,19 +661,19 @@ function page(k){
 function lancerTimer(etape){
  const lcd=document.getElementById("lcd"),etat=document.getElementById("lcdEtat"),g=document.getElementById("coups");
  const tirs=[1.12,1.38,1.31,1.47,1.29]; let t=0,n=0;
- etat.textContent=etape===0?"Mode : 3 s / 7 s":etape===1?"Attention…":"Série en cours";
- if(etape===0){lcd.textContent="3,00";return}
- if(etape===1){let c=0;timerHandle=setInterval(()=>{c=(c+1)%4;etat.textContent=c<3?"Attention…":"BIP !";lcd.textContent=c<3?"0,00":"BIP"},700);return}
+ etat.textContent=T(etape===0?"Mode : 3 s / 7 s":etape===1?"Attention…":"Série en cours");
+ if(etape===0){lcd.textContent=nb("3.00");return}
+ if(etape===1){let c=0;timerHandle=setInterval(()=>{c=(c+1)%4;etat.textContent=T(c<3?"Attention…":"BIP !");lcd.textContent=c<3?nb("0.00"):T("BIP")},700);return}
  g.innerHTML="";
  timerHandle=setInterval(()=>{
-  if(n>=tirs.length){ if(etape===3){etat.textContent="Moyenne 1,31 s · meilleur 1,12 s"} return}
-  t+=tirs[n]; lcd.textContent=t.toFixed(2).replace(".",",");
+  if(n>=tirs.length){ if(etape===3){etat.textContent=T("Moyenne 1,31 s · meilleur 1,12 s")} return}
+  t+=tirs[n]; lcd.textContent=nb(t.toFixed(2));
   g.insertAdjacentHTML("beforeend",`<circle cx="${60+n*50}" cy="136" r="5" fill="var(--vert)"/>`);
-  etat.textContent="Coup "+(n+1)+" : "+tirs[n].toFixed(2).replace(".",",")+" s"; n++;
+  etat.textContent=T("Coup {0} : {1} s",n+1,nb(tirs[n].toFixed(2))); n++;
  },900);
 }
 function route(){const k=location.hash.replace(/^#\/?/,"");clearInterval(timerHandle);k?page(k):accueil();window.scrollTo(0,0)}
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",route);choisirLangue(langueDepart());
 </script>
 </body>
 </html>
