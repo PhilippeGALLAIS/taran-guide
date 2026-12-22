@@ -526,7 +526,7 @@ function accueil(){
  const t=u(),nom=LANGUES.find(l=>l[0]===LG)[2];
  app.innerHTML=`${LG!=="fr"&&!TRAD[LG]&&TRAD.en?`<p class="bandeau">${t.absente.replace("{0}",nom)}</p>`:""}<h1>${t.titre}</h1><p class="chapo">${t.intro}</p>
  <div class="grille">${ORDRE.map(k=>{const d=contenu(k);return `<a class="tuile" href="#/${k}"><span class="ico">${d.ico}</span><b>${d.nom}</b><small>${d.court}</small></a>`}).join("")}</div>
- <p class="chapo" style="margin-top:20px">${t.vue.replace("{0}",`<a href="${RACINE}doc/diagramme-fonctionnel.html" target="_blank" rel="noopener" style="color:var(--vert)">${t.dia}</a>`)}</p>`;
+ <p class="chapo" style="margin-top:20px">${t.vue.replace("{0}",`<a href="${RACINE}doc/${LG==="fr"?"diagramme-fonctionnel":"functional-diagram"}.html" target="_blank" rel="noopener" style="color:var(--vert)">${t.dia}</a>`)}</p>`;
 }
 function page(k,france){
  if(!PAGES[k]) return accueil();

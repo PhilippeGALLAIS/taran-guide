@@ -2,7 +2,7 @@
 TRAD.cs={
 ui:{pied:"Průvodce TARAN+",titreDoc:"Průvodce TARAN+: aplikace pro Android pro sportovní střelbu",desc:"Průvodce aplikací TARAN+: analýza terče, C50 Live, časovač střelby, zápas TAR, drilly, stojan na zbraně, údržba, historie, export do PDF, připojené hodinky, licence a lékařské potvrzení, krok za krokem s obrázky.",guide:"průvodce",titre:"Vše o TARAN+",
  intro:"Vyberte téma, stejně jako na úvodní obrazovce aplikace. Každá stránka vše vysvětluje krok za krokem, s animací.",
- vue:"Celá aplikace na jediném obrázku: {0} (zatím francouzsky).",dia:"funkční schéma",som:"Obsah",prec:"Zpět",suiv:"Další",rec:"Znovu",etape:"Krok",
+ vue:"Celá aplikace na jediném obrázku: {0} (anglicky).",dia:"funkční schéma",som:"Obsah",prec:"Zpět",suiv:"Další",rec:"Znovu",etape:"Krok",
  version:"verze aplikace: 1.2",choix:"Vyberte jazyk",calib:"Zobrazit kalibraci podrobně →",capture:"Snímek obrazovky aplikace",decimale:",",
  voirFr:"Zobrazit kroky pro Francii ({0})",masquerFr:"Skrýt kroky pro Francii ({0})",absente:"{0}: zatím nepřeloženo, průvodce se zobrazuje anglicky."},
 pages:{

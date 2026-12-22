@@ -2,7 +2,7 @@
 TRAD.fi={
 ui:{pied:"TARAN+-opas",titreDoc:"TARAN+-opas: Android-sovellus urheiluammuntaan",desc:"TARAN+-sovelluksen opas: taulun analyysi, C50 Live, ampuma-ajastin, TAR-kilpailu, drillit, asekaappi, huolto, historia, PDF-vienti, tulosten jakaminen, yhdistetty kello, lisenssi ja lääkärintodistus, vaihe vaiheelta kuvien kanssa.",guide:"opas",titre:"Kaikki TARAN+:sta",
  intro:"Valitse aihe, aivan kuten sovelluksen aloitusnäytössä. Jokainen sivu neuvoo vaihe vaiheelta animaation avulla.",
- vue:"Koko sovellus yhdessä kuvassa: {0} (toistaiseksi ranskaksi).",dia:"toimintakaavio",som:"Sisältö",prec:"Takaisin",suiv:"Seuraava",rec:"Alusta",etape:"Vaihe",
+ vue:"Koko sovellus yhdessä kuvassa: {0} (englanniksi).",dia:"toimintakaavio",som:"Sisältö",prec:"Takaisin",suiv:"Seuraava",rec:"Alusta",etape:"Vaihe",
  version:"sovellusversio: 1.2",choix:"Valitse kieli",calib:"Katso kalibrointi tarkemmin →",capture:"Kuvakaappaus sovelluksesta",decimale:",",
  voirFr:"Näytä Ranskaa koskevat vaiheet ({0})",masquerFr:"Piilota Ranskaa koskevat vaiheet ({0})",absente:"{0}: ei vielä käännetty, opas näytetään englanniksi."},
 pages:{
