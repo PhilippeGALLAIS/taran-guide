@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Guide de l'application TARAN+ : analyse de cible, C50 Live, shot timer, Match TAR, drills, râtelier, entretien, historique, export PDF, partage des bilans et montre connectée.">
+<meta name="description" content="Guide de l'application TARAN+ : analyse de cible, C50 Live, shot timer, Match TAR, drills, râtelier, entretien, historique, export PDF, partage des bilans, montre connectée, licence et rappels d'échéance.">
 <title>Guide TARAN+ : application Android de tir sportif</title>
 <link rel="canonical" href="https://philippegallais.github.io/taran-guide/">
 <style>
@@ -213,6 +213,9 @@ const PAGES = {
   etapes:[
    {t:"Vos armes",x:"Chaque arme affiche son type, son calibre et son nombre de coups au total.",s:"img:ratelier"},
    {t:"Ajouter une arme",x:"Nom, calibre, type d'arme et date d'achat. Le calibre règle la détection des impacts. Avec une montre connectée, la case « ⌚ Arme sans recul » s'affiche aussi.",s:"img:arme"},
+   {t:"France : trouver la fiche SIA",x:"Dans votre compte SIA (sia.detenteurs.interieur.gouv.fr), ouvrez le râtelier, cliquez sur l'arme, puis sur « Générer la fiche situation de l'arme ». Un PDF est téléchargé. Dans TARAN+, le lien « Où trouver ce PDF ? » rappelle ce chemin et ouvre le site.",s:"img:arme"},
+   {t:"France : importer la fiche SIA",x:"Dans la fiche de l'arme, touchez « Importer la fiche SIA (PDF) » et choisissez le PDF. Vérifiez ce qui a été lu, puis « Remplir la fiche ». Le PDF est lu sur le téléphone puis oublié : votre nom et votre adresse ne sont pas repris.",s:"img:siaimport"},
+   {t:"France : la fiche complète",x:"Identité, caractéristiques et canon sont rangés en blocs repliables, comme sur la fiche du SIA. Vous pouvez aussi tout remplir à la main. Le numéro de série est chiffré et reste masqué. Avec un autre pays d'usage, la fiche reste courte.",s:"img:siafiche"},
    {t:"Vos records 🏆",x:"Sous chaque arme, votre meilleure moyenne de points par coup, une ligne par type de cible (les barèmes ne se comparent pas). Seules les séances de 10 coups ou plus liées à l'arme comptent.",s:"record"}],
   note:""},
  entretien:{ico:"🧽",nom:"Entretien",court:"Suivre le nettoyage et le nombre de coups tirés.",
@@ -236,24 +239,39 @@ const PAGES = {
    {t:"Les temps du Shot timer",x:"L'onglet Timer suit, par mode, le temps moyen par coup, la tendance et le classement des séries de la dernière passe. Vos matchs TAR et vos drills y sont aussi rangés. Les modes sans donnée se masquent seuls.",s:"img:timerhisto"},
    {t:"Les temps par arme",x:"Sous les modes, la section « Par arme » rappelle le profil audio appris de chaque arme. Dès que vous tirez avec, elle donne l'écart des doublettes et l'écart entre deux coups au C50 Live, avec leur évolution.",s:"img:timerarme"}],
   note:""},
- reglages:{ico:"⚙️",nom:"Réglages",court:"Langue, pays, cibles, thème, montre, sauvegarde.",
+ profil:{ico:"🪪",nom:"Mon profil",court:"Licence, certificat médical, autorisation et rappels.",
+  chapo:"Vos documents de tireur au même endroit, et un rappel avant chaque date de fin.",
+  etapes:[
+   {t:"Ouvrir Mon profil",x:"Dans Réglages, touchez la tuile « Mon profil ». Votre empreinte ou le code du téléphone est demandé à chaque ouverture.",s:"img:regcat"},
+   {t:"Votre fiche",x:"« Modifier » permet de saisir nom, prénom, alias et date de naissance. Ajoutez une photo ou un avatar si vous le souhaitez. Vos documents et leur durée restante s'affichent en dessous.",s:"img:pffiche"},
+   {t:"La licence de tir",x:"Ajoutez-la avec Scanner, Photo ou Fichier (image ou PDF). En France, le PDF se télécharge dans votre compte EDEN (eden.fftir.org), page Licence. Saisissez aussi sa date de fin, puis « Enregistrer ».",s:"img:pflicence"},
+   {t:"Présenter un document",x:"Licence oubliée ? Ouvrez « Licence de tir » et touchez l'image : elle s'affiche en plein écran, même sans réseau. Le certificat médical fonctionne de la même façon.",s:"img:pflicence"},
+   {t:"Le certificat médical",x:"En France, saisissez la date écrite par le médecin : TARAN+ calcule la fin, un an plus tard. S'il est enregistré dans EDEN, vous le retrouvez dans « Mes informations ». Avec un autre pays d'usage, saisissez directement la date de fin.",s:"img:pfcertif"},
+   {t:"Être prévenu à temps",x:"« M'alerter avant la fin » envoie une notification 30 jours avant. Changez ce délai avec − et +, ou coupez l'alerte. Autorisez les notifications quand le téléphone le demande.",s:"img:pfcertif"},
+   {t:"France : l'autorisation de détention",x:"Une seule autorisation couvre vos armes de catégorie B : sa date de fin se saisit ici, une seule fois. TARAN+ affiche les rappels à 6, 4, 3 et 1 mois, dont la date limite de dépôt du dossier (3 mois avant la fin).",s:"img:pfautor"},
+   {t:"France : trouver le PDF",x:"Dans votre compte SIA (sia.detenteurs.interieur.gouv.fr), ouvrez « Mes titres de détention », puis téléchargez le PDF de l'autorisation. Le lien « Où trouver ce PDF ? » vous y emmène.",s:"img:pfou"},
+   {t:"France : importer l'autorisation",x:"Touchez « Importer mon autorisation (PDF) » et vérifiez les dates lues avant d'enregistrer. Nom, naissance, adresse et numéro de l'autorisation ne sont pas repris, et le PDF n'est pas gardé.",s:"img:pfimport"},
+   {t:"France : le bandeau d'accueil",x:"Dès 6 mois avant la fin, un bandeau orange apparaît sur l'accueil avec le nombre de jours restants. Il devient rouge une fois la date limite de dépôt passée. Il ne nomme ni arme ni autorisation.",s:"img:pfbandeau"},
+   {t:"France : dossier déposé",x:"Une fois le dossier envoyé, touchez « Dossier déposé » : le bandeau et les rappels s'arrêtent. Ils reprennent à la date de fin si vous n'avez pas saisi la nouvelle date.",s:"img:pfautor"}],
+  note:"Tout est chiffré et reste sur votre téléphone. Mon profil fait partie de la sauvegarde protégée par mot de passe. Les rappels sont une aide : vérifiez toujours vos dates sur vos documents officiels."},
+ reglages:{ico:"⚙️",nom:"Réglages",court:"Mon profil, langue, pays, cibles, thème, montre, sauvegarde.",
   chapo:"Les réglages généraux de l'application.",
   etapes:[
-   {t:"Des catégories repliables",x:"Les réglages sont rangés en catégories : Au quotidien, Mes données et Avancé. Chacune se déplie d'un toucher et affiche un résumé de ses choix.",s:"img:regcat"},
+   {t:"Des catégories repliables",x:"Les réglages sont rangés en catégories : Au quotidien, Mes données et Avancé. Chacune se déplie d'un toucher et affiche un résumé de ses choix. Tout en haut, la tuile « Mon profil » a sa propre page dans ce guide.",s:"img:regcat"},
    {t:"Choisir la langue",x:"13 langues : français, anglais, allemand, espagnol, italien, portugais, néerlandais, polonais, tchèque, suédois, norvégien, danois et finnois. La langue s'applique tout de suite, sans redémarrer.",s:"img:langue"},
-   {t:"Le pays d'usage",x:"Il sert seulement à proposer les cibles de vos fédérations (France : FFTir, UFOLEP et ISSF). Il ne change ni la langue, ni les unités, ni vos séances.",s:"img:pays"},
+   {t:"Le pays d'usage",x:"Il propose les cibles de vos fédérations (France : FFTir, UFOLEP et ISSF). Avec la France, il ajoute aussi l'import des PDF du SIA et le suivi de l'autorisation de détention. Il ne change ni la langue, ni les unités, ni vos séances.",s:"img:pays"},
    {t:"Ma liste de cibles",x:"Touchez une cible pour l'ajouter à vos listes ou l'en retirer, ou le bouton d'une famille pour toutes ses cibles. « Rétablir » revient à la liste de votre pays.",s:"img:maliste"},
    {t:"Affichage et son",x:"Thème sombre, clair ou celui du système, trois tailles de texte, et le son de l'animation de lancement.",s:"img:reg1"},
    {t:"Munitions",x:"Le seuil d'alerte par défaut, utilisé tant qu'un calibre suivi n'a pas le sien. Un point rouge apparaît sur la tuile Râtelier dès qu'un calibre passe sous son seuil.",s:"img:regmun"},
    {t:"Montre connectée",x:"Activez la confirmation de vos tirs par une montre Wear OS, vérifiez son état et testez-la. Tout est expliqué dans la page Montre connectée. Version Pro.",s:"img:montrereglage"},
    {t:"Détection IA",x:"Le processeur (CPU) est utilisé par défaut, c'est le plus fiable. « Lancer le test » mesure la vitesse du CPU et de l'accélération matérielle (NNAPI) sur votre téléphone : vous choisissez ensuite.",s:"img:reg2"},
    {t:"Réinitialisation",x:"Râtelier, munitions, séances et historique, ou tout : chaque catégorie de données se remet à zéro séparément, avec une confirmation. Ces actions sont irréversibles.",s:"img:regreinit"},
-   {t:"Sauvegarder et restaurer",x:"Un seul fichier chiffré par mot de passe contient armes, séances, munitions, réglages et photos. Idéal avant de changer de téléphone.",s:"img:reg3"},
+   {t:"Sauvegarder et restaurer",x:"Un seul fichier chiffré par mot de passe contient armes, séances, munitions, réglages, photos et Mon profil. Idéal avant de changer de téléphone.",s:"img:reg3"},
    {t:"Place libérée tout seul",x:"À chaque ouverture, l'appli efface les PDF exportés et les photos non rattachées à une cible de plus de 7 jours, et les images de partage de plus d'un jour. Vos séances, cibles et bilans ne sont jamais touchés.",s:"purge"},
    {t:"Assistance",x:"Rien n'est envoyé sans votre action : un e-mail est préparé et vous le relisez avant l'envoi. La politique de confidentialité est accessible ici.",s:"img:reg4"}],
   note:""},
 };
-const ORDRE=["live","analyse","calibrage","timer","tar","drills","montre","ratelier","entretien","historique","reglages","diy"];
+const ORDRE=["live","analyse","calibrage","timer","tar","drills","montre","ratelier","entretien","historique","profil","reglages","diy"];
 
 /* ---------- Scènes SVG ---------- */
 function scene(type,p){
