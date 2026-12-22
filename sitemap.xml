@@ -208,5 +208,14 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
   </url>
-  <url><loc>https://philippegallais.github.io/taran-guide/doc/diagramme-fonctionnel.html</loc></url>
+  <url><loc>https://philippegallais.github.io/taran-guide/doc/diagramme-fonctionnel.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/doc/diagramme-fonctionnel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/doc/functional-diagram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/doc/functional-diagram.html"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/doc/functional-diagram.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/doc/diagramme-fonctionnel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/doc/functional-diagram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/doc/functional-diagram.html"/>
+  </url>
 </urlset>

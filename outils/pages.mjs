@@ -28,7 +28,8 @@ for(const l of codes){
 ecrire("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${toutes.map(l=>`  <url><loc>${adresse(l)}</loc>\n${liens("    <xhtml:link","/>")}\n  </url>`).join("\n")}
-  <url><loc>${SITE}doc/diagramme-fonctionnel.html</loc></url>
+${["diagramme-fonctionnel","functional-diagram"].map(p=>`  <url><loc>${SITE}doc/${p}.html</loc>\n${[["fr","diagramme-fonctionnel"],["en","functional-diagram"],["x-default","functional-diagram"]].map(([l,q])=>`    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}doc/${q}.html"/>`).join("\n")}
+  </url>`).join("\n")}
 </urlset>
 `);
 console.log(toutes.length+" langues");

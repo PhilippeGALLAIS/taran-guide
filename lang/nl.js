@@ -2,7 +2,7 @@
 TRAD.nl={
 ui:{pied:"Handleiding TARAN+",titreDoc:"Handleiding TARAN+: Android-app voor de schietsport",desc:"Gids voor de app TARAN+: schijfanalyse, C50 Live, schiettimer, TAR-match, drills, wapenrek, onderhoud, geschiedenis, pdf-export, resultaten delen, verbonden horloge, licentie en medisch attest, stap voor stap met beelden.",guide:"de handleiding",titre:"Alles over TARAN+",
  intro:"Kies een onderwerp, net als op het startscherm van de app. Elke pagina legt alles stap voor stap uit, met een animatie.",
- vue:"De hele app in één afbeelding: {0} (voorlopig in het Frans).",dia:"functioneel schema",som:"Inhoud",prec:"Vorige",suiv:"Volgende",rec:"Opnieuw",etape:"Stap",
+ vue:"De hele app in één afbeelding: {0} (in het Engels).",dia:"functioneel schema",som:"Inhoud",prec:"Vorige",suiv:"Volgende",rec:"Opnieuw",etape:"Stap",
  version:"versie van de app: 1.2",choix:"Kies een taal",calib:"De kalibratie in detail bekijken →",capture:"Schermafbeelding van de app",decimale:",",
  voirFr:"De {0} stappen voor Frankrijk tonen",masquerFr:"De {0} stappen voor Frankrijk verbergen",absente:"{0}: nog niet vertaald, de handleiding wordt in het Engels getoond."},
 pages:{

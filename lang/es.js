@@ -2,7 +2,7 @@
 TRAD.es={
 ui:{pied:"Guía de TARAN+",titreDoc:"Guía de TARAN+: aplicación Android de tiro deportivo",desc:"Guía de la aplicación TARAN+: análisis de blanco, C50 Live, cronómetro de tiro, match TAR, drills, armero, mantenimiento, historial, exportación en PDF, reloj conectado, licencia y certificado médico, paso a paso y con imágenes.",guide:"la guía",titre:"Todo sobre TARAN+",
  intro:"Elija un tema, como en la pantalla de inicio de la app. Cada página lo explica paso a paso, con una animación.",
- vue:"Toda la app en una sola imagen: {0} (de momento en francés).",dia:"diagrama funcional",som:"Índice",prec:"Anterior",suiv:"Siguiente",rec:"Volver a empezar",etape:"Paso",
+ vue:"Toda la app en una sola imagen: {0} (en inglés).",dia:"diagrama funcional",som:"Índice",prec:"Anterior",suiv:"Siguiente",rec:"Volver a empezar",etape:"Paso",
  version:"versión de la app: 1.2",choix:"Elegir un idioma",calib:"Ver la calibración en detalle →",capture:"Captura de la app",decimale:",",
  voirFr:"Mostrar los {0} pasos para Francia",masquerFr:"Ocultar los {0} pasos para Francia",absente:"{0}: aún sin traducir, la guía se muestra en inglés."},
 pages:{

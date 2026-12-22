@@ -2,7 +2,7 @@
 TRAD.de={
 ui:{pied:"TARAN+ Anleitung",titreDoc:"TARAN+ Anleitung: Android-App für den Schießsport",desc:"Anleitung zur App TARAN+: Scheibenanalyse, C50 Live, Shot Timer, TAR-Match, Drills, Waffenschrank, Pflege, Verlauf, PDF-Export, Ergebnisse teilen, verbundene Uhr, Lizenz und Attest, in bebilderten Schritten.",guide:"die Anleitung",titre:"Alles über TARAN+",
  intro:"Wählen Sie ein Thema, wie auf dem Startbildschirm der App. Jede Seite erklärt alles Schritt für Schritt, mit einer Animation.",
- vue:"Die ganze App auf einem Bild: {0} (vorerst auf Französisch).",dia:"Funktionsdiagramm",som:"Inhalt",prec:"Zurück",suiv:"Weiter",rec:"Von vorn",etape:"Schritt",
+ vue:"Die ganze App auf einem Bild: {0} (auf Englisch).",dia:"Funktionsdiagramm",som:"Inhalt",prec:"Zurück",suiv:"Weiter",rec:"Von vorn",etape:"Schritt",
  version:"App-Version: 1.2",choix:"Sprache wählen",calib:"Kalibrierung im Detail ansehen →",capture:"Screenshot der App",decimale:",",
  voirFr:"Die {0} Schritte für Frankreich anzeigen",masquerFr:"Die {0} Schritte für Frankreich ausblenden",absente:"{0}: noch nicht übersetzt, die Anleitung wird auf Englisch angezeigt."},
 pages:{

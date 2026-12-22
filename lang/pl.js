@@ -2,7 +2,7 @@
 TRAD.pl={
 ui:{pied:"Przewodnik TARAN+",titreDoc:"Przewodnik TARAN+: aplikacja na Androida do strzelectwa sportowego",desc:"Przewodnik po aplikacji TARAN+: analiza tarczy, C50 Live, timer strzelecki, mecz TAR, drille, szafa na broń, konserwacja, historia, eksport do PDF, połączony zegarek, licencja i zaświadczenie lekarskie, krok po kroku z ilustracjami.",guide:"przewodnik",titre:"Wszystko o TARAN+",
  intro:"Wybierz temat, tak jak na ekranie głównym aplikacji. Każda strona wyjaśnia wszystko krok po kroku, z animacją.",
- vue:"Cała aplikacja na jednym obrazku: {0} (na razie po francusku).",dia:"schemat działania",som:"Spis treści",prec:"Wstecz",suiv:"Dalej",rec:"Od początku",etape:"Krok",
+ vue:"Cała aplikacja na jednym obrazku: {0} (po angielsku).",dia:"schemat działania",som:"Spis treści",prec:"Wstecz",suiv:"Dalej",rec:"Od początku",etape:"Krok",
  version:"wersja aplikacji: 1.2",choix:"Wybierz język",calib:"Zobacz kalibrację w szczegółach →",capture:"Zrzut ekranu aplikacji",decimale:",",
  voirFr:"Pokaż kroki dla Francji ({0})",masquerFr:"Ukryj kroki dla Francji ({0})",absente:"{0}: jeszcze nie przetłumaczono, przewodnik jest wyświetlany po angielsku."},
 pages:{

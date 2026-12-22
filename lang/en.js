@@ -2,7 +2,7 @@
 TRAD.en={
 ui:{pied:"TARAN+ guide",titreDoc:"TARAN+ guide: Android app for sport shooting",desc:"Guide to the TARAN+ app: target analysis, C50 Live, shot timer, TAR match, drills, gun rack, maintenance, history, PDF export, result sharing, connected watch, licence and medical certificate, in illustrated steps.",guide:"the guide",titre:"All about TARAN+",
  intro:"Pick a topic, just like on the app's home screen. Each page explains things step by step, with an animation.",
- vue:"The whole app in a single picture: {0} (in French for now).",dia:"functional diagram",som:"Contents",prec:"Back",suiv:"Next",rec:"Start again",etape:"Step",
+ vue:"The whole app in a single picture: {0}.",dia:"functional diagram",som:"Contents",prec:"Back",suiv:"Next",rec:"Start again",etape:"Step",
  version:"app version: 1.2",choix:"Choose a language",calib:"See calibration in detail →",capture:"App screenshot",decimale:".",
  voirFr:"Show the {0} steps for France",masquerFr:"Hide the {0} steps for France",absente:"{0}: not translated yet, the guide is shown in English."},
 pages:{

@@ -2,7 +2,7 @@
 TRAD.da={
 ui:{pied:"Guide til TARAN+",titreDoc:"Guide til TARAN+: Android-app til sportsskydning",desc:"Guide til appen TARAN+: skiveanalyse, C50 Live, skydetimer, TAR-match, drills, våbenskab, vedligeholdelse, historik, PDF-eksport, deling af resultater, tilsluttet ur, licens og lægeattest, trin for trin med billeder.",guide:"guiden",titre:"Alt om TARAN+",
  intro:"Vælg et emne, ligesom på appens startskærm. Hver side forklarer trin for trin, med en animation.",
- vue:"Hele appen i ét billede: {0} (foreløbig på fransk).",dia:"funktionsdiagram",som:"Indhold",prec:"Tilbage",suiv:"Næste",rec:"Start forfra",etape:"Trin",
+ vue:"Hele appen i ét billede: {0} (på engelsk).",dia:"funktionsdiagram",som:"Indhold",prec:"Tilbage",suiv:"Næste",rec:"Start forfra",etape:"Trin",
  version:"appversion: 1.2",choix:"Vælg sprog",calib:"Se kalibreringen i detaljer →",capture:"Skærmbillede fra appen",decimale:",",
  voirFr:"Vis de {0} trin for Frankrig",masquerFr:"Skjul de {0} trin for Frankrig",absente:"{0}: ikke oversat endnu, guiden vises på engelsk."},
 pages:{
