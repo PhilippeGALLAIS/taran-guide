@@ -1,5 +1,212 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://philippegallais.github.io/taran-guide/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://philippegallais.github.io/taran-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/de/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/es/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/it/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/cs/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/sv/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/nb/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/da/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
+  <url><loc>https://philippegallais.github.io/taran-guide/fi/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://philippegallais.github.io/taran-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://philippegallais.github.io/taran-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://philippegallais.github.io/taran-guide/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://philippegallais.github.io/taran-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://philippegallais.github.io/taran-guide/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://philippegallais.github.io/taran-guide/pt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://philippegallais.github.io/taran-guide/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://philippegallais.github.io/taran-guide/pl/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://philippegallais.github.io/taran-guide/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://philippegallais.github.io/taran-guide/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://philippegallais.github.io/taran-guide/nb/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://philippegallais.github.io/taran-guide/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://philippegallais.github.io/taran-guide/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://philippegallais.github.io/taran-guide/"/>
+  </url>
   <url><loc>https://philippegallais.github.io/taran-guide/doc/diagramme-fonctionnel.html</loc></url>
 </urlset>

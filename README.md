@@ -1,5 +1,9 @@
 # Guide TARAN+
 
-Site-guide de l'application Android TARAN+ (français et anglais). Pages statiques publiées avec GitHub Pages.
+Site-guide de l'application Android TARAN+ en 13 langues. Pages statiques publiées avec GitHub Pages.
 
-Langues : le français est dans `index.html`. Chaque autre langue a son fichier `lang/xx.js` et ses captures dans `img/xx/`. Un texte ou une image absents s'affichent en anglais. `?lang=xx` ouvre le guide dans une langue.
+- `index.html` : page française (adresse principale). `guide.js` : le contenu français et le fonctionnement. `guide.css` : l'apparence.
+- `lang/xx.js` : les textes d'une autre langue. `img/xx/` : ses captures. Un texte ou une image absents s'affichent en anglais.
+- `xx/index.html` et `sitemap.xml` : l'adresse de chaque langue et le plan du site pour les moteurs de recherche. Ces fichiers sont créés par `node outils/pages.mjs` : ne pas les modifier à la main, relancer la commande après un changement de titre, de description ou de langue.
+- `?lang=xx` ouvre le guide dans une langue.
+- Ne pas supprimer `google66dbcf5e70d064db.html` : c'est la preuve de propriété demandée par Google.
