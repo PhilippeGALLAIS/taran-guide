@@ -102,6 +102,21 @@ pages:{
    {t:"Mina kompassdrills",x:"Samma sak med filtret ”Kompass”: listan över dina kompassdrills, ditt rekord och ditt snitt."},
    {t:"Jämför 2 eller 3 drills",x:"Bocka i 2 eller 3 drills: poäng per runda, tapp mellan rundorna, tider och missade zoner, sedan detaljer per genomgång. Den genomgång som förbättras minst pekas ut."}],
   note:"Alla träffar stannar på samma C50 tills drillen är slut: du behöver inte lappa mellan genomgångarna."},
+ sequences:{nom:"IPSC-stationer",court:"Skapa stationer, ta tid och räkna ut Hit Factor.",
+  chapo:"Beskriv din station steg för steg: TARAN+ tar tiden, räknar ut din Hit Factor och visar var du vinner tid.",
+  etapes:[
+   {t:"Dina sekvenser",x:"Skyttetimer › Sekvenser (IPSC): en station räknas i poäng och tid (Hit Factor), en drill bara i tid. Tryck på en sekvens för att starta den."},
+   {t:"Skapa en station",x:"Ge den ett namn, välj vapnet i gevärshållaren och lägg till stegen: skjutning, förflyttning, omladdning, ner på knä, vapenbyte… Utan valt vapen används det på timerskärmen."},
+   {t:"Ställ in stegen",x:"Ange pappersmål (2 träffar var), stål och no-shoots för varje skjutsteg. Välj sedan Minor eller Major och typ av start."},
+   {t:"Skjut stationen",x:"Raden visar det aktuella steget. Antalet skott är fritt: timern stannar efter 10 s utan skott, eller med ”Stoppa”, och behåller tiden för sista skottet. En drill stannar vid planerat antal skott."},
+   {t:"Sammanfattningen",x:"Tid, reaktion och längd för varje steg, med skillnaden mot dina bästa tider. Togs ett ljud för ett skott på slutet? ”Ta bort sista skottet” rättar tiden."},
+   {t:"Poäng och Hit Factor",x:"Ange A, C, D, Miss, fällt stål, no-shoots och procedurfel. Hit Factor är totalpoängen delad med tiden."},
+   {t:"Din utveckling",x:"Diagrammet följer din Hit Factor eller din tid. Den idealiska genomgången summerar dina bästa tider för varje steg."},
+   {t:"Jämför 2 genomgångar",x:"Bocka för 2 genomgångar: tid för varje steg, poäng och Hit Factor visas sida vid sida."},
+   {t:"Klubbar och tävlingar",x:"Samla upp till 30 stationer i en klubb eller tävling, i den ordning du skjuter dem. Samma station kan finnas i flera listor."},
+   {t:"Skicka till klockan",x:"”Skicka till klockan” kopierar en station, en klubb eller en tävling. ”På klockan” visas när klockan har bekräftat."},
+   {t:"Dina stationer på handleden",x:"Öppna TARAN+ på klockan och sedan ”Mina stationer”: skott och steg läses utan telefon. Starta stationen på telefonen när du ska skjuta."}],
+  note:"IPSC-regler: Comstock-räkning, de 2 bästa träffarna räknas på varje pappersmål. Sidan gäller från version 1.2.35 av TARAN+."},
  montre:{nom:"Ansluten klocka",court:"En Wear OS-klocka känner rekylen vid handleden och fungerar som fjärrkontroll.",
   chapo:"Med TARAN+ på en Wear OS-klocka (till exempel en Galaxy Watch) räknas ett ljud som ditt skott bara om klockan känner rekylen i samma ögonblick. Grannarnas skott sorteras bort, och klockan visar dina skott och startar dina serier.",
   etapes:[
@@ -116,7 +131,8 @@ pages:{
    {t:"Starten vid handleden",x:"Vid pipet vibrerar klockan och visar ”Eld!”, exakt när telefonen piper."},
    {t:"Dina skott på klockan",x:"Varje skott visas: dess nummer, tiden sedan det förra och en ring som fylls. Vid 1:a skottet ger klockan din reaktionstid från pipet."},
    {t:"Seriens slut",x:"Sammanfattningen ligger kvar, med den bästa tiden mellan två skott och knappen ”Börja om”, som startar en ny serie på telefonen."},
-   {t:"Lär in mitt vapen",x:"Med klockan på handleden bekräftas dina 5 inlärningsskott av sig själva (ljud + rekyl). Därefter förfinar varje skott som klockan bekräftar vapnets profil. Om ingen rekyl känns finns knapparna för att bekräfta och förkasta kvar."}],
+   {t:"Lär in mitt vapen",x:"Med klockan på handleden bekräftas dina 5 inlärningsskott av sig själva (ljud + rekyl). Därefter förfinar varje skott som klockan bekräftar vapnets profil. Om ingen rekyl känns finns knapparna för att bekräfta och förkasta kvar."},
+   {t:"Dina stationer på handleden",x:"Öppna TARAN+ på klockan och sedan ”Mina stationer”: skott och steg läses utan telefon. Starta stationen på telefonen när du ska skjuta."}],
   note:"Bär klockan på den handled du vill: på stödhanden är rekylen svagare men känns ändå bra. Telefonen håller den exakta tiden för varje skott; klockan bekräftar bara."},
  diy:{nom:"DIY Five to Gogo",court:"Bonus: bygg en minibana med 4 mål och en stop plate, med simulator."},
  ratelier:{nom:"Gevärshållare",court:"Dina vapen, deras ammunitionspartier och kaliber.",
@@ -179,7 +195,7 @@ pages:{
    {t:"Utrymme frigörs automatiskt",x:"Varje gång appen öppnas raderar den exporterade PDF:er och foton utan mål som är äldre än 7 dagar, och delade bilder som är äldre än en dag. Dina pass, mål och sammanfattningar rörs aldrig."},
    {t:"Hjälp",x:"Inget skickas utan att du gör det: ett mejl förbereds och du läser det innan du skickar. Här finns också integritetspolicyn."}]},
 },
-textes:{
+textes:{"Mes stages":"Mina stationer","Club maison":"Hemmaklubben","3 stages":"3 stationer",
  "à gauche":"till vänster","à droite":"till höger"," %":" %","PDF":"PDF","photo":"foto","image":"bild",
  "Animation : on pose deux repères sur la cible, la distance s'affiche":"Animation: två markeringar sätts på målet och avståndet visas",
  "Repère 1 : bord gauche":"Markering 1: vänster kant","Repère 2 : bord droit":"Markering 2: höger kant","Échelle fixée":"Skalan är satt",
@@ -214,5 +230,5 @@ textes:{
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"I orange: den officiella banan, mätt från skyttens axel. I hel färg: din inomhusversion, som följer den officiella när du ändrar avståndet.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Mål {0}: siktavstånd {1} m, {2} cm i diameter.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: serien är klar, tiden stoppas.",
 },
-images:["apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };

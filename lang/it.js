@@ -102,6 +102,21 @@ pages:{
    {t:"I miei drill Bussola",x:"Stesso principio con il filtro «Bussola»: l'elenco dei tuoi drill Bussola, il record e la media."},
    {t:"Confrontare 2 o 3 drill",x:"Spunta 2 o 3 drill: punti di ogni giro, perdita tra i giri, tempi e zone mancate, poi il dettaglio per prova. La prova che migliora meno è segnalata."}],
   note:"Tutti gli impatti restano sullo stesso C50 fino alla fine del drill: non serve coprire i fori tra una prova e l'altra."},
+ sequences:{nom:"Stage IPSC",court:"Crea i tuoi stage, cronometrali e calcola l'Hit Factor.",
+  chapo:"Descrivi il tuo stage passo per passo: TARAN+ lo cronometra, calcola il tuo Hit Factor e mostra dove guadagni tempo.",
+  etapes:[
+   {t:"Le tue sequenze",x:"Timer di tiro › Sequenze (IPSC): uno stage si valuta a punti e tempo (Hit Factor), un drill solo a tempo. Tocca una sequenza per avviarla."},
+   {t:"Creare uno stage",x:"Dai un nome, scegli l'arma dalla rastrelliera, poi aggiungi i passi: tiro, spostamento, ricarica, in ginocchio, cambio arma… Se non scegli un'arma, vale quella della schermata del timer."},
+   {t:"Regolare i passi",x:"Per ogni tiro indica le sagome di carta (2 impatti ciascuna), il metallo e i no-shoot. Poi scegli Minor o Major e il tipo di partenza."},
+   {t:"Tirare lo stage",x:"La barra mostra il passo in corso. Il numero di colpi è libero: il cronometro si ferma dopo 10 s senza colpi, o con «Ferma», e tiene il tempo dell'ultimo colpo. Un drill si ferma al numero di colpi previsto."},
+   {t:"Il riepilogo",x:"Tempo, reazione e durata di ogni passo, con lo scarto dai tuoi tempi migliori. Un rumore è stato preso per un colpo alla fine? «Rimuovi l'ultimo colpo» corregge il tempo."},
+   {t:"Punti e Hit Factor",x:"Inserisci A, C, D, Miss, il metallo caduto, i no-shoot e le procedure. L'Hit Factor è il totale dei punti diviso per il tempo."},
+   {t:"I tuoi progressi",x:"Il grafico segue il tuo Hit Factor o il tuo tempo. La prova ideale somma i tuoi tempi migliori di ogni passo."},
+   {t:"Confrontare 2 prove",x:"Spunta 2 prove: tempo di ogni passo, punti e Hit Factor appaiono fianco a fianco."},
+   {t:"Club e gare",x:"Raggruppa fino a 30 stage in un club o una gara, nell'ordine in cui li tiri. Lo stesso stage può stare in più liste."},
+   {t:"Inviare all'orologio",x:"«Invia all'orologio» copia uno stage, un club o una gara. «Sull'orologio» appare quando l'orologio ha confermato."},
+   {t:"I tuoi stage al polso",x:"Apri TARAN+ sull'orologio, poi «I miei stage»: colpi e passi si leggono senza telefono. Per tirare, avvia lo stage sul telefono."}],
+  note:"Regole IPSC: punteggio Comstock, contano i 2 migliori impatti per ogni sagoma di carta. Pagina valida dalla versione 1.2.35 di TARAN+."},
  montre:{nom:"Orologio connesso",court:"Un orologio Wear OS sente il rinculo al polso e fa da telecomando.",
   chapo:"Con TARAN+ su un orologio Wear OS (un Galaxy Watch, per esempio), un suono conta come tuo colpo solo se l'orologio sente il rinculo nello stesso momento. I colpi dei vicini sono scartati, e l'orologio mostra i tuoi colpi e avvia le tue serie.",
   etapes:[
@@ -116,7 +131,8 @@ pages:{
    {t:"La partenza al polso",x:"Al bip, l'orologio vibra e mostra «Fuoco!», nello stesso istante del bip del telefono."},
    {t:"I tuoi colpi sull'orologio",x:"Ogni colpo viene mostrato: il numero, l'intervallo dal precedente e un anello che si riempie. Al 1° colpo, l'orologio dà il tuo tempo di reazione dal bip."},
    {t:"La fine della serie",x:"Il riepilogo resta sullo schermo, con l'intervallo migliore e il pulsante «Ricomincia», che avvia una nuova serie sul telefono."},
-   {t:"Impara la mia arma",x:"Con l'orologio al polso, i 5 colpi di apprendimento si confermano da soli (suono + rinculo). Poi ogni colpo confermato dall'orologio affina il profilo dell'arma. Se non viene rilevato rinculo, restano i pulsanti per confermare o scartare."}],
+   {t:"Impara la mia arma",x:"Con l'orologio al polso, i 5 colpi di apprendimento si confermano da soli (suono + rinculo). Poi ogni colpo confermato dall'orologio affina il profilo dell'arma. Se non viene rilevato rinculo, restano i pulsanti per confermare o scartare."},
+   {t:"I tuoi stage al polso",x:"Apri TARAN+ sull'orologio, poi «I miei stage»: colpi e passi si leggono senza telefono. Per tirare, avvia lo stage sul telefono."}],
   note:"Porta l'orologio al polso che preferisci: sulla mano di sostegno il rinculo è più debole, ma si sente bene. Il telefono conserva il tempo esatto di ogni colpo; l'orologio serve solo a confermare."},
  diy:{nom:"DIY Five to Gogo",court:"Extra: allestire un mini percorso con 4 bersagli e una stop plate, con simulatore."},
  ratelier:{nom:"Rastrelliera",court:"Le tue armi, i loro lotti di munizioni e il loro calibro.",
@@ -179,7 +195,7 @@ pages:{
    {t:"Spazio liberato da solo",x:"A ogni apertura, l'app cancella i PDF esportati e le foto non collegate a un bersaglio più vecchi di 7 giorni, e le immagini condivise più vecchie di un giorno. Sessioni, bersagli e riepiloghi non vengono mai toccati."},
    {t:"Assistenza",x:"Non viene inviato nulla senza una tua azione: viene preparata un'e-mail e la rileggi prima di inviarla. Qui trovi anche l'informativa sulla privacy."}]},
 },
-textes:{
+textes:{"Mes stages":"I miei stage","Club maison":"Il mio club","3 stages":"3 stage",
  "à gauche":"a sinistra","à droite":"a destra"," %":"%","PDF":"PDF","photo":"foto","image":"immagine",
  "Animation : on pose deux repères sur la cible, la distance s'affiche":"Animazione: si mettono due riferimenti sul bersaglio e compare la distanza",
  "Repère 1 : bord gauche":"Riferimento 1: bordo sinistro","Repère 2 : bord droit":"Riferimento 2: bordo destro","Échelle fixée":"Scala fissata",
@@ -214,5 +230,5 @@ textes:{
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"In arancione: il percorso ufficiale, misurato dall'asse del tiratore. In colore pieno: la tua versione in sala, che segue quella ufficiale quando cambi la distanza.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Bersaglio {0}: mira a {1} m, {2} cm di diametro.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: la serie è finita, il cronometro si ferma.",
 },
-images:["apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };

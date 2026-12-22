@@ -98,6 +98,21 @@ const PAGES = {
    {t:"Mes boussoles",x:"Même principe avec le filtre « La boussole » : la liste de vos boussoles, votre record et votre moyenne.",s:"img:drmesb"},
    {t:"Comparer 2 ou 3 drills",x:"Cochez 2 ou 3 drills : points de chaque tour, perte entre les tours, temps et zones manquées, puis le détail run par run. Le run qui progresse le moins est signalé.",s:"img:drcomparer"}],
   note:"Tous les impacts restent sur la même C50 jusqu'à la fin du drill : pas besoin de pastiller entre les runs."},
+ sequences:{ico:"🏃",nom:"Stages TSV / IPSC",court:"Créer ses stages, les chronométrer et calculer le Hit Factor.",
+  chapo:"Décrivez votre stage étape par étape : TARAN+ le chronomètre, calcule votre Hit Factor et montre où vous gagnez du temps.",
+  etapes:[
+   {t:"Vos séquences",x:"Shot timer › Séquences (TSV / IPSC) : un stage se compte en points et en temps (Hit Factor), un drill au temps seulement. Touchez une séquence pour la lancer.",s:"img:sqliste"},
+   {t:"Créer un stage",x:"Donnez un nom, choisissez l'arme dans le râtelier, puis ajoutez les étapes : tir, déplacement, rechargement, à genoux, changement d'arme… Sans arme choisie, c'est celle de l'écran du timer qui sert.",s:"img:sqedit"},
+   {t:"Régler les étapes",x:"Pour chaque tir, indiquez les cartons (2 impacts chacun), le métal et les no-shoots. Choisissez ensuite Minor ou Major, puis le type de départ.",s:"img:sqetapes"},
+   {t:"Tirer le stage",x:"Le bandeau montre l'étape en cours. Le nombre de coups est libre : le chrono s'arrête après 10 s sans tir, ou avec « Arrêter », et garde le temps du dernier tir. Un drill s'arrête au nombre de coups prévu.",s:"img:sqrun"},
+   {t:"Le bilan",x:"Temps, réaction et durée de chaque étape, avec l'écart sur vos meilleurs temps. Un bruit a été pris pour un tir à la fin ? « Retirer le dernier coup » corrige le temps.",s:"img:sqbilan"},
+   {t:"Points et Hit Factor",x:"Saisissez les A, C, D, Miss, le métal tombé, les no-shoots et les procédures. Le Hit Factor est le total des points divisé par le temps.",s:"img:sqpoints"},
+   {t:"Votre progression",x:"La courbe suit votre Hit Factor ou votre temps. Le run idéal additionne vos meilleurs temps de chaque étape.",s:"img:sqprog"},
+   {t:"Comparer 2 runs",x:"Cochez 2 runs : temps de chaque étape, points et Hit Factor s'affichent côte à côte.",s:"img:sqcomp"},
+   {t:"Clubs et matchs",x:"Rangez jusqu'à 30 stages dans un club ou un match, dans l'ordre où vous les tirez. Un même stage peut être dans plusieurs listes.",s:"img:sqclub"},
+   {t:"Envoyer à la montre",x:"« Envoyer à la montre » copie un stage, un club ou un match. « Sur la montre » s'affiche quand la montre a confirmé.",s:"img:sqmenu"},
+   {t:"Vos stages au poignet",x:"Ouvrez TARAN+ sur la montre, puis « Mes stages » : coups et étapes se lisent sans téléphone. Pour tirer, lancez le stage sur le téléphone.",s:"montre",p:5}],
+  note:"Règles IPSC (TSV en France) : comptage Comstock, les 2 meilleurs impacts comptent par carton. Page valable à partir de la version 1.2.35 de TARAN+."},
  montre:{ico:"⌚",nom:"Montre connectée",court:"Une montre Wear OS sent le recul au poignet et sert de télécommande.",
   chapo:"Avec TARAN+ sur une montre Wear OS (par exemple une Galaxy Watch), un son n'est compté comme votre tir que si la montre sent le recul au même moment. Les tirs des voisins sont écartés, et la montre affiche vos coups et lance vos séries. Réservé à la version Pro.",
   etapes:[
@@ -112,7 +127,8 @@ const PAGES = {
    {t:"Le départ au poignet",x:"Au bip, la montre vibre et affiche « Tirez ! », à l'heure exacte du bip du téléphone.",s:"img:montretirez"},
    {t:"Vos coups sur la montre",x:"Chaque coup s'affiche : son numéro, l'écart avec le précédent et un anneau qui se remplit. Au 1er coup, la montre donne votre temps de réaction depuis le bip.",s:"montre",p:2},
    {t:"La fin de série",x:"La synthèse reste affichée, avec le meilleur écart et le bouton « Recommencer » qui relance une série sur le téléphone.",s:"montre",p:4},
-   {t:"Apprendre mon arme",x:"Montre au poignet, vos 5 tirs d'apprentissage sont validés tout seuls (son + recul). Ensuite, chaque tir confirmé par la montre affine le profil de votre arme. Sans recul détecté, les boutons Valider / Écarter restent là.",s:"img:apprendre"}],
+   {t:"Apprendre mon arme",x:"Montre au poignet, vos 5 tirs d'apprentissage sont validés tout seuls (son + recul). Ensuite, chaque tir confirmé par la montre affine le profil de votre arme. Sans recul détecté, les boutons Valider / Écarter restent là.",s:"img:apprendre"},
+   {t:"Vos stages au poignet",x:"Ouvrez TARAN+ sur la montre, puis « Mes stages » : coups et étapes se lisent sans téléphone. Pour tirer, lancez le stage sur le téléphone.",s:"montre",p:5}],
   note:"Portez la montre au poignet de votre choix : le recul est plus faible au poignet de soutien, mais il reste bien senti. Le téléphone garde le temps exact de chaque coup, la montre ne fait que confirmer."},
  diy:{ico:"🏁",nom:"DIY Five to Gogo",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
   chapo:"",etapes:[],note:""},
@@ -180,7 +196,7 @@ const PAGES = {
    {t:"Assistance",x:"Rien n'est envoyé sans votre action : un e-mail est préparé et vous le relisez avant l'envoi. La politique de confidentialité est accessible ici.",s:"img:reg4"}],
   note:""},
 };
-const ORDRE=["live","analyse","calibrage","timer","tar","drills","montre","ratelier","entretien","historique","profil","reglages","diy"];
+const ORDRE=["live","analyse","calibrage","timer","tar","drills","sequences","montre","ratelier","entretien","historique","profil","reglages","diy"];
 
 /* ---------- Scènes SVG ---------- */
 function scene(type,p,france){
@@ -272,6 +288,7 @@ function scene(type,p,france){
   const ecran=p===1?`<image href="" /><text x="160" y="78" text-anchor="middle" class="t-fort" style="font-size:15px">TARAN+</text><text x="160" y="96" text-anchor="middle">${T("Prêt")}</text><rect x="122" y="106" width="76" height="22" rx="11" fill="var(--vert)"/><text x="160" y="121" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">${T("Départ")}</text>`
    :p===3?`<text x="160" y="92" text-anchor="middle" class="t-fort" style="font-size:22px">${T("Tirez !")}</text><text x="160" y="112" text-anchor="middle">bzz · bzz</text>`
    :p===4?`<text x="160" y="70" text-anchor="middle" class="t-fort">${T("5 coups")}</text><text x="160" y="88" text-anchor="middle">${T("meilleur écart 0,31 s")}</text><text x="160" y="103" text-anchor="middle">${T("réaction 0,82 s")}</text><rect x="114" y="110" width="92" height="22" rx="11" fill="var(--vert)"/><text x="160" y="125" text-anchor="middle" style="fill:var(--sur-accent);font-weight:700">${T("Recommencer")}</text>`
+   :p===5?`<text x="160" y="60" text-anchor="middle" class="t-fort">${T("Mes stages")}</text><rect x="104" y="70" width="112" height="40" rx="20" fill="var(--trait)"/><text x="160" y="88" text-anchor="middle" class="t-fort">${T("Club maison")}</text><text x="160" y="102" text-anchor="middle">${T("3 stages")}</text>`
    :`<text x="160" y="70" text-anchor="middle">${T("coup")}</text><text x="160" y="98" text-anchor="middle" class="t-fort" style="font-size:28px">3</text><text x="160" y="118" text-anchor="middle">${T("écart 0,42 s")}</text>`;
   const anneau=p===2?`<circle cx="160" cy="88" r="58" fill="none" stroke="var(--vert)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 160 88)" stroke-dasharray="${R*0.6} ${R}"><animate attributeName="stroke-dasharray" from="0 ${R}" to="${R*0.6} ${R}" dur=".8s"/></circle>`:"";
   return `<svg viewBox="0 0 320 176" role="img" aria-label="${T("Écran de TARAN+ sur la montre")}">

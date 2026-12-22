@@ -102,6 +102,21 @@ pages:{
    {t:"Mine kompassdrills",x:"Det samme med filteret «Kompass»: listen over kompassdrillene dine, rekorden og snittet ditt."},
    {t:"Sammenlign 2 eller 3 drills",x:"Kryss av for 2 eller 3 drills: poeng per runde, tap mellom rundene, tider og bommede soner, deretter detaljer per gjennomløp. Gjennomløpet med minst fremgang pekes ut."}],
   note:"Alle treffene blir på samme C50 til drillen er ferdig: du trenger ikke å lappe mellom gjennomløpene."},
+ sequences:{nom:"IPSC-stages",court:"Lag stagene dine, ta tiden og regn ut Hit Factor.",
+  chapo:"Beskriv stagen steg for steg: TARAN+ tar tiden, regner ut din Hit Factor og viser hvor du vinner tid.",
+  etapes:[
+   {t:"Sekvensene dine",x:"Skyttertimer › Sekvenser (IPSC): en stage telles i poeng og tid (Hit Factor), en drill bare i tid. Trykk på en sekvens for å starte den."},
+   {t:"Lag en stage",x:"Gi den et navn, velg våpenet fra våpenskapet og legg til stegene: skyting, forflytning, omlading, ned på kne, våpenbytte… Uten valgt våpen brukes det på timerskjermen."},
+   {t:"Still inn stegene",x:"Oppgi papirblinker (2 treff hver), stål og no-shoots for hvert skytesteg. Velg så Minor eller Major og type start."},
+   {t:"Skyt stagen",x:"Linjen viser steget du er på. Antall skudd er fritt: timeren stopper etter 10 s uten skudd, eller med «Stopp», og beholder tiden for siste skudd. En drill stopper ved planlagt antall skudd."},
+   {t:"Oppsummeringen",x:"Tid, reaksjon og varighet for hvert steg, med avstanden til dine beste tider. Ble en lyd tatt for et skudd på slutten? «Fjern siste skudd» retter tiden."},
+   {t:"Poeng og Hit Factor",x:"Skriv inn A, C, D, Miss, falt stål, no-shoots og prosedyrefeil. Hit Factor er poengsummen delt på tiden."},
+   {t:"Fremgangen din",x:"Diagrammet følger din Hit Factor eller tiden din. Det ideelle gjennomløpet legger sammen dine beste tider for hvert steg."},
+   {t:"Sammenlign 2 gjennomløp",x:"Kryss av 2 gjennomløp: tid for hvert steg, poeng og Hit Factor vises side om side."},
+   {t:"Klubber og konkurranser",x:"Samle opptil 30 stages i en klubb eller konkurranse, i den rekkefølgen du skyter dem. Samme stage kan være i flere lister."},
+   {t:"Send til klokken",x:"«Send til klokken» kopierer en stage, en klubb eller en konkurranse. «På klokken» vises når klokken har bekreftet."},
+   {t:"Stagene dine på håndleddet",x:"Åpne TARAN+ på klokken og så «Mine stages»: skudd og steg leses uten telefon. Start stagen på telefonen når du skal skyte."}],
+  note:"IPSC-regler: Comstock-telling, de 2 beste treffene teller på hver papirblink. Siden gjelder fra versjon 1.2.35 av TARAN+."},
  montre:{nom:"Tilkoblet klokke",court:"En Wear OS-klokke kjenner rekylen i håndleddet og fungerer som fjernkontroll.",
   chapo:"Med TARAN+ på en Wear OS-klokke (for eksempel en Galaxy Watch) telles en lyd som ditt skudd bare hvis klokken kjenner rekylen i samme øyeblikk. Naboenes skudd siles bort, og klokken viser skuddene dine og starter seriene.",
   etapes:[
@@ -116,7 +131,8 @@ pages:{
    {t:"Starten i håndleddet",x:"Ved pipet vibrerer klokken og viser «Ild!», nøyaktig når telefonen piper."},
    {t:"Skuddene dine på klokken",x:"Hvert skudd vises: nummeret, tiden siden det forrige og en ring som fylles. Ved 1. skudd gir klokken deg reaksjonstiden fra pipet."},
    {t:"Slutt på serien",x:"Oppsummeringen blir stående, med det beste mellomrommet og knappen «Start på nytt», som starter en ny serie på telefonen."},
-   {t:"Lær våpenet mitt",x:"Med klokken på håndleddet bekreftes de 5 innlæringsskuddene av seg selv (lyd + rekyl). Deretter forbedrer hvert skudd klokken bekrefter, våpenets profil. Kjennes ingen rekyl, er knappene for å bekrefte og forkaste fortsatt der."}],
+   {t:"Lær våpenet mitt",x:"Med klokken på håndleddet bekreftes de 5 innlæringsskuddene av seg selv (lyd + rekyl). Deretter forbedrer hvert skudd klokken bekrefter, våpenets profil. Kjennes ingen rekyl, er knappene for å bekrefte og forkaste fortsatt der."},
+   {t:"Stagene dine på håndleddet",x:"Åpne TARAN+ på klokken og så «Mine stages»: skudd og steg leses uten telefon. Start stagen på telefonen når du skal skyte."}],
   note:"Bruk klokken på det håndleddet du vil: på støttehånden er rekylen svakere, men den kjennes fortsatt godt. Telefonen har den nøyaktige tiden for hvert skudd; klokken bekrefter bare."},
  diy:{nom:"DIY Five to Gogo",court:"Bonus: bygg en minibane med 4 blinker og en stop plate, med simulator."},
  ratelier:{nom:"Våpenskap",court:"Våpnene dine, ammunisjonspartiene og kaliberet.",
@@ -179,7 +195,7 @@ pages:{
    {t:"Plass frigjøres av seg selv",x:"Hver gang appen åpnes, sletter den eksporterte PDF-er og bilder uten blink som er eldre enn 7 dager, og delte bilder som er eldre enn én dag. Øktene, blinkene og oppsummeringene dine røres aldri."},
    {t:"Støtte",x:"Ingenting sendes uten at du gjør det: en e-post gjøres klar, og du leser den før du sender. Personvernerklæringen ligger også her."}]},
 },
-textes:{
+textes:{"Mes stages":"Mine stages","Club maison":"Hjemmeklubb","3 stages":"3 stages",
  "à gauche":"til venstre","à droite":"til høyre"," %":" %","PDF":"PDF","photo":"bilde","image":"bilde",
  "Animation : on pose deux repères sur la cible, la distance s'affiche":"Animasjon: to merker settes på blinken, og avstanden vises",
  "Repère 1 : bord gauche":"Merke 1: venstre kant","Repère 2 : bord droit":"Merke 2: høyre kant","Échelle fixée":"Skalaen er satt",
@@ -214,5 +230,5 @@ textes:{
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"I oransje: den offisielle banen, målt fra skytterens akse. I hel farge: innendørsversjonen din, som følger den offisielle når du endrer avstanden.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Blink {0}: sikteavstand {1} m, {2} cm i diameter.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: serien er ferdig, tiden stopper.",
 },
-images:["apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };
