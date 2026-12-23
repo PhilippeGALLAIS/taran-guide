@@ -81,3 +81,26 @@ tr.stop td:first-child{color:var(--orange);font-weight:700}
 .menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;color:var(--vert)}
 .lien{border:0;background:none;padding:10px 0;font:inherit;font-weight:600;font-size:14px;color:var(--vert);cursor:pointer;text-align:left}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.demarrer{display:flex;gap:14px;align-items:center;background:var(--vert);color:var(--sur-accent);border-radius:18px;padding:18px;margin:0 0 16px;text-decoration:none}
+.demarrer .ico{font-size:32px}
+.demarrer b{display:block;font-size:18px}
+.demarrer small{opacity:.9;font-size:14px}
+.demarrer .fl{margin-left:auto;font-size:24px}
+.demarrer:focus-visible{outline:2px solid var(--texte);outline-offset:2px}
+.qs{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.qs>li{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;display:grid;grid-template-columns:110px 1fr;gap:14px}
+.qs img{width:110px;height:auto;border-radius:10px;border:1px solid var(--trait)}
+.qs .n{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--vert);color:var(--sur-accent);font-weight:800;font-size:14px;margin-right:8px}
+.qs h2{display:flex;align-items:center;font-size:17px;margin:0 0 4px}
+.qs p{margin:0 0 6px;font-size:14.5px}
+.qs a.plus{color:var(--vert);font-weight:600;font-size:14px;text-decoration:none}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.choix a{display:block;border:1px solid var(--trait);border-radius:12px;padding:10px;text-decoration:none;color:inherit;background:var(--bg)}
+.choix a:hover,.choix a:focus-visible{border-color:var(--vert);outline:none}
+.choix b{display:block;font-size:14px}.choix small{color:var(--discret);font-size:12.5px}
+.duree{display:inline-block;font-size:12px;color:var(--discret);background:var(--voile);border-radius:20px;padding:2px 10px;margin-left:8px;font-weight:600;vertical-align:middle}
+.suite{margin-top:22px}
+.suite .grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.suite .tuile{padding:12px}
+@media(max-width:420px){.qs>li{grid-template-columns:84px 1fr;gap:10px;padding:12px}.qs img{width:84px}.choix{grid-template-columns:1fr}}
