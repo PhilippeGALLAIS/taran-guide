@@ -105,18 +105,23 @@ pages:{
  sequences:{nom:"Situace IPSC",court:"Vytvořte si situace, změřte čas a spočítejte Hit Factor.",
   chapo:"Popište situaci krok za krokem: TARAN+ změří čas, spočítá váš Hit Factor a ukáže, kde získáváte čas.",
   etapes:[
-   {t:"Vaše sekvence",x:"Časovač střelby › Sekvence (IPSC): situace se hodnotí body a časem (Hit Factor), drill jen časem. Klepnutím sekvenci spustíte."},
+   {t:"Vaše sekvence",x:"Časovač střelby › IPSC: situace se hodnotí body a časem (Hit Factor), drill jen časem. Klepnutím sekvenci spustíte."},
    {t:"Vytvořit situaci",x:"Zadejte název, vyberte zbraň ze stojanu a přidejte kroky: střelba, přesun, přebití, pokleknutí, výměna zbraně… Bez vybrané zbraně platí ta z obrazovky časovače."},
    {t:"Nastavit kroky",x:"U každé střelby zadejte papírové terče (po 2 zásazích), kov a no-shoot. Pak zvolte Minor nebo Major a typ startu."},
+   {t:"Známé drilly",x:"„Knihovna drillů“: Bill Drill, Blake Drill, El Presidente, Mozambique… s terči, průběhem a výchozí polohou. „Přidat do mých sekvencí“ z něj vytvoří sekvenci, kterou můžete upravit."},
+   {t:"Povely IPSC",x:"V sekvenci, „Povely IPSC“: „Krátké“ ohlásí „Are you ready?“, „Standby“ a za 1 až 4 s zazní signál. „Úplné“ obsahuje všechny povely, od nabití po zajištění zbraně. Slouží k tréninku: v klubu i na závodě velí rozhodčí."},
    {t:"Střílet situaci",x:"Pruh ukazuje aktuální krok. Počet ran je volný: časovač se zastaví po 10 s bez výstřelu nebo tlačítkem „Zastavit“ a uchová čas poslední rány. Drill skončí po plánovaném počtu ran."},
    {t:"Souhrn",x:"Čas, reakce a délka každého kroku s rozdílem proti vašim nejlepším časům. Byl na konci hluk započítán jako rána? „Odebrat poslední ránu“ čas opraví."},
+   {t:"Vaše úroveň",x:"U známých drillů s referenčními časy souhrn uvede vaši úroveň a čas, který chybí k další. Ztracené body se počítají jako čas navíc."},
    {t:"Body a Hit Factor",x:"Zadejte A, C, D, Miss, spadlý kov, no-shoot a procedury. Hit Factor je součet bodů dělený časem."},
    {t:"Váš pokrok",x:"Graf sleduje váš Hit Factor nebo čas. Ideální průběh sčítá vaše nejlepší časy jednotlivých kroků."},
    {t:"Porovnat 2 průběhy",x:"Zaškrtněte 2 průběhy: čas každého kroku, body a Hit Factor uvidíte vedle sebe."},
    {t:"Kluby a závody",x:"Seřaďte až 30 situací do klubu nebo závodu v pořadí, v jakém je střílíte. Stejná situace může být ve více seznamech."},
+   {t:"Výsledek závodu",x:"Klepněte na závod: situace, které zbývají, chybějící body a celkový čas. Počítá se první pokus od vytvoření závodu; klepnutím na situaci vyberete jiný."},
+   {t:"Celkový součet závodu",x:"„Zadat HF prvních“: opište z výsledků klubu nejlepší Hit Factor každé situace ve své divizi. TARAN+ spočítá vaše body a součet a ukáže, kde ztrácíte nejvíc."},
    {t:"Odeslat do hodinek",x:"„Odeslat do hodinek“ zkopíruje situaci, klub nebo závod. „V hodinkách“ se zobrazí, jakmile hodinky potvrdí příjem."},
-   {t:"Vaše situace na zápěstí",x:"Otevřete TARAN+ v hodinkách a pak „Moje situace“: rány a kroky si přečtete bez telefonu. Ke střelbě spusťte situaci v telefonu."}],
-  note:"Pravidla IPSC: hodnocení Comstock, na každém papírovém terči se počítají 2 nejlepší zásahy. Stránka platí od verze 1.2.35 aplikace TARAN+."},
+   {t:"Střelba jen s hodinkami",x:"V hodinkách otevřete „Moje situace“, vyberte situaci a pak „START“: měří čas bez telefonu. „Zadat body“ zapíše zásahy na zápěstí. Pokus se přenese do telefonu, když otevřete Časovač střelby › IPSC."}],
+  note:"Pravidla IPSC: hodnocení Comstock, na každém papírovém terči se počítají 2 nejlepší zásahy. Stránka platí od verze 1.2.40 aplikace TARAN+."},
  montre:{nom:"Připojené hodinky",court:"Hodinky Wear OS cítí zpětný ráz na zápěstí a slouží jako dálkové ovládání.",
   chapo:"S TARAN+ na hodinkách Wear OS (například Galaxy Watch) se zvuk počítá jako vaše rána jen tehdy, když hodinky ve stejném okamžiku ucítí zpětný ráz. Rány sousedů odpadnou a hodinky ukazují vaše rány a spouštějí série.",
   etapes:[
@@ -132,7 +137,7 @@ pages:{
    {t:"Vaše rány na hodinkách",x:"Zobrazí se každá rána: její číslo, odstup od předchozí a kruh, který se plní. U 1. rány hodinky ukážou váš reakční čas od pípnutí."},
    {t:"Konec série",x:"Přehled zůstane na displeji, s nejlepším odstupem a tlačítkem „Znovu“, které na telefonu spustí novou sérii."},
    {t:"Naučit mou zbraň",x:"S hodinkami na zápěstí se 5 učebních ran potvrdí samo (zvuk + zpětný ráz). Potom každá rána potvrzená hodinkami zpřesní profil zbraně. Není-li ráz rozpoznán, zůstávají tlačítka pro potvrzení a vyřazení."},
-   {t:"Vaše situace na zápěstí",x:"Otevřete TARAN+ v hodinkách a pak „Moje situace“: rány a kroky si přečtete bez telefonu. Ke střelbě spusťte situaci v telefonu."}],
+   {t:"Střelba jen s hodinkami",x:"V hodinkách otevřete „Moje situace“, vyberte situaci a pak „START“: měří čas bez telefonu. „Zadat body“ zapíše zásahy na zápěstí. Pokus se přenese do telefonu, když otevřete Časovač střelby › IPSC."}],
   note:"Noste hodinky na kterémkoli zápěstí: na podpůrné ruce je zpětný ráz slabší, ale dobře znatelný. Přesný čas každé rány uchovává telefon; hodinky jen potvrzují."},
  diy:{nom:"DIY Five to Gogo",court:"Bonus: postavte si mini parkur se 4 terči a stop plate, se simulátorem."},
  ratelier:{nom:"Stojan na zbraně",court:"Vaše zbraně, jejich šarže střeliva a ráže.",
@@ -230,5 +235,5 @@ textes:{"Mes stages":"Moje situace","Club maison":"Domácí klub","3 stages":"3 
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"Oranžově: oficiální parkur, měřený od osy střelce. Plnou barvou: vaše halová verze, která při změně vzdálenosti sleduje oficiální.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Terč {0}: záměr na {1} m, průměr {2} cm.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: série skončila, čas se zastaví.",
 },
-images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqbiblio","sqordres","sqniveau","sqmatch","sqhf","sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };
