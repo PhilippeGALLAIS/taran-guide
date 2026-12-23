@@ -548,10 +548,12 @@ let timerHandle=null;
 function accueil(){
  const t=u(),nom=LANGUES.find(l=>l[0]===LG)[2];
  app.innerHTML=`${LG!=="fr"&&!TRAD[LG]&&TRAD.en?`<p class="bandeau">${t.absente.replace("{0}",nom)}</p>`:""}<h1>${t.titre}</h1><p class="chapo">${t.intro}</p>
+ <a class="demarrer" href="#/demarrage"><span class="ico">🚀</span><span><b>${T("Démarrage rapide")}</b><small>${T("Votre premier tir analysé en 5 étapes, environ 3 minutes")}</small></span><span class="fl" aria-hidden="true">→</span></a>
  <div class="grille">${ORDRE.map(k=>{const d=contenu(k);return `<a class="tuile" href="#/${k}"><span class="ico">${d.ico}</span><b>${d.nom}</b><small>${d.court}</small></a>`}).join("")}</div>
  <p class="chapo" style="margin-top:20px">${t.vue.replace("{0}",`<a href="${RACINE}doc/${LG==="fr"?"diagramme-fonctionnel":"functional-diagram"}.html" target="_blank" rel="noopener" style="color:var(--vert)">${t.dia}</a>`)}</p>`;
 }
 function page(k,france){
+ if(k==="demarrage") return pageDemarrage();
  if(!PAGES[k]) return accueil();
  if(PAGES[k].custom) return pageDiy();
  const t=u(),d=contenu(k),nFr=!secours().length?0:d.etapes.filter(e=>e.fr).length;
@@ -578,6 +580,21 @@ function page(k,france){
  $("pr").onclick=()=>{if(i>0){i--;montrer()}};
  $("su").onclick=()=>{i=(i+1)%d.etapes.length;montrer()};
  montrer();
+}
+function pageDemarrage(){
+ const img=n=>`<img src="${image(n)}" alt="${u().capture}" loading="lazy">`;
+ const plus=(k,txt)=>`<a class="plus" href="#/${k}">${txt} →</a>`;
+ const etapes=[
+  ["pays",T("Choisir votre pays et votre langue"),`<p>${T("Réglages › Pays. Le pays donne les bonnes cibles et les bonnes règles ; la langue suit celle du téléphone.")}</p>${plus("reglages",T("Détails : Réglages"))}`],
+  ["ratelier",T("Ajouter votre arme"),`<p>${T("Râtelier › bouton +. Un nom et un calibre suffisent : le calibre règle la détection des impacts.")}</p>${plus("ratelier",T("Détails : Râtelier"))}`],
+  ["seance",T("Choisir comment tirer"),`<p>${T("Deux chemins, selon votre situation :")}</p><div class="choix"><a href="#/live"><b>🎯 ${T("En direct")}</b><small>${T("Le téléphone compte les coups pendant que vous tirez (C50 Live)")}</small></a><a href="#/analyse"><b>🔍 ${T("Photo déjà tirée")}</b><small>${T("Photographiez la cible après la série (Analyse de cible)")}</small></a></div>`],
+  ["detect",T("Vérifier les impacts"),`<p>${T("Les impacts détectés sont cerclés. Touchez-en un pour le retirer, une zone vide pour en ajouter. Les moins sûrs sont en rouge.")}</p>${plus("analyse",T("Détails : Analyse de cible"))}`],
+  ["score",T("Lire le score et garder la séance"),`<p>${T("Score, groupement et progression sont enregistrés dans l'Historique : vous retrouvez vos séances et vos courbes quand vous voulez.")}</p>${plus("historique",T("Détails : Historique"))}`]];
+ const suite=["live","analyse","timer","ratelier","historique","profil"].map(k=>{const d=contenu(k);return `<a class="tuile" href="#/${k}"><span class="ico">${d.ico}</span><b>${d.nom}</b><small>${d.court}</small></a>`}).join("");
+ app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>🚀 ${T("Démarrage rapide")} <span class="duree">${T("≈ 3 min")}</span></h1><p class="chapo">${T("De l'installation à votre premier score. Chaque étape renvoie vers la page détaillée si vous voulez aller plus loin.")}</p>
+ <ol class="qs">${etapes.map(([n,t,h],i)=>`<li>${img(n)}<div><h2><span class="n">${i+1}</span>${t}</h2>${h}</div></li>`).join("")}</ol>
+ <div class="encart">${T("Pas de cible sous la main ? Essayez le <b>Shot timer</b> : il fonctionne sans photo, juste avec le micro.")}</div>
+ <div class="suite"><h2>${T("Et ensuite")}</h2><div class="grille">${suite}</div></div>`;
 }
 function lancerTimer(etape){
  const lcd=document.getElementById("lcd"),etat=document.getElementById("lcdEtat"),g=document.getElementById("coups");
