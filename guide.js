@@ -549,11 +549,13 @@ function accueil(){
  const t=u(),nom=LANGUES.find(l=>l[0]===LG)[2];
  app.innerHTML=`${LG!=="fr"&&!TRAD[LG]&&TRAD.en?`<p class="bandeau">${t.absente.replace("{0}",nom)}</p>`:""}<h1>${t.titre}</h1><p class="chapo">${t.intro}</p>
  <a class="demarrer" href="#/demarrage"><span class="ico">🚀</span><span><b>${T("Démarrage rapide")}</b><small>${T("Votre premier tir analysé en 5 étapes, environ 3 minutes")}</small></span><span class="fl" aria-hidden="true">→</span></a>
+ <a class="demarrer sec" href="#/apercu"><span class="ico">🗺️</span><span><b>${T("TARAN+ en un coup d'œil")}</b><small>${T("Le parcours d'un tireur dans l'appli, en 4 étapes, avec le gratuit et le Pro")}</small></span><span class="fl" aria-hidden="true">→</span></a>
  <div class="grille">${ORDRE.map(k=>{const d=contenu(k);return `<a class="tuile" href="#/${k}"><span class="ico">${d.ico}</span><b>${d.nom}</b><small>${d.court}</small></a>`}).join("")}</div>
  <p class="chapo" style="margin-top:20px">${t.vue.replace("{0}",`<a href="${RACINE}doc/${LG==="fr"?"diagramme-fonctionnel":"functional-diagram"}.html" target="_blank" rel="noopener" style="color:var(--vert)">${t.dia}</a>`)}</p>`;
 }
 function page(k,france){
  if(k==="demarrage") return pageDemarrage();
+ if(k==="apercu") return pageApercu();
  if(!PAGES[k]) return accueil();
  if(PAGES[k].custom) return pageDiy();
  const t=u(),d=contenu(k),nFr=!secours().length?0:d.etapes.filter(e=>e.fr).length;
@@ -595,6 +597,24 @@ function pageDemarrage(){
  <ol class="qs">${etapes.map(([n,t,h],i)=>`<li>${img(n)}<div><h2><span class="n">${i+1}</span>${t}</h2>${h}</div></li>`).join("")}</ol>
  <div class="encart">${T("Pas de cible sous la main ? Essayez le <b>Shot timer</b> : il fonctionne sans photo, juste avec le micro.")}</div>
  <div class="suite"><h2>${T("Et ensuite")}</h2><div class="grille">${suite}</div></div>`;
+}
+function pageApercu(){
+ const G=`<span class="badge b-g">${T("Gratuit")}</span>`,L=x=>`<span class="badge b-l">${T(x)}</span>`,P='<span class="badge b-p">🔒 Pro</span>';
+ const pg=(k,b,pro)=>{const d=contenu(k);return {k,ico:d.ico,nom:d.nom,sub:d.court,b,pro}};
+ const lib=(k,ico,nom,sub,b,pro)=>({k,ico,nom:T(nom),sub:T(sub),b,pro});
+ const E=[
+  ["1",T("Je prépare"),T("Une seule fois"),[pg("profil",G+" "+L("image licence : Pro")),pg("ratelier",L("1 arme en gratuit")),pg("reglages",G)]],
+  ["2",T("Je tire"),T("Au stand, avec le téléphone"),[pg("live",L("1 session/jour")),pg("timer",L("limité par jour")),pg("tar",L("1 match/jour")),pg("drills",L("1 drill/jour")),pg("sequences",L("2 stages en gratuit")),pg("montre",P,1)]],
+  ["3",T("Je regarde ma cible"),T("Après la série"),[pg("analyse",L("2 séances/jour")),pg("calibrage",G),lib("analyse","🧭","Réglage optique","Combien de clics corriger",P,1)]],
+  ["4",T("Je garde et je progresse"),T("Tout est enregistré"),[pg("historique",L("2 dernières séances")),lib("historique","📄","Export PDF","Un rapport complet de la séance",P,1),lib("analyse","📲","Partager","Une image de mon bilan",G),lib("reglages","💾","Sauvegarde","Un fichier pour changer de téléphone",G)]]];
+ const jeton=x=>`<a class="jeton${x.pro?" p":""}" href="#/${x.k}"><span class="ico">${x.ico}</span><span><b>${x.nom}</b><small>${x.sub}</small>${x.b}</span></a>`;
+ const dia=`${RACINE}doc/${LG==="fr"?"diagramme-fonctionnel":"functional-diagram"}.html`;
+ app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>${T("TARAN+ en un coup d'œil")}</h1><p class="chapo">${T("Le parcours d'un tireur dans l'appli, en 4 étapes. Touchez une fonction pour ouvrir sa page.")}</p>
+ <div class="legende-fp"><b>${T("Gratuit ou Pro ?")}</b>${G}${L("Gratuit avec limites")}${P}</div>
+ <div class="flux">${E.map(([n,t,q,js],i)=>`<section class="etape"><header><span class="num">${n}</span><div><h2>${t}</h2><div class="q">${q}</div></div></header><div class="jetons">${js.map(jeton).join("")}</div></section>${i<3?'<div class="fleche" aria-hidden="true">↓</div>':""}`).join("")}</div>
+ <div class="pro-encart"><h2>🔒 ${T("Passer à Pro")}</h2><p>${T("Un achat unique, sans abonnement : plus aucune limite, et le réglage optique, l'export PDF et la montre connectée. Rien n'est jamais effacé en version gratuite.")}</p></div>
+ <div class="tel"><span class="ico">🔒</span><p><b>${T("Tout reste sur votre téléphone.")}</b> ${T("Vos photos, séances et armes ne sont envoyées nulle part. Seule votre sauvegarde ou un PDF quitte l'appli, quand vous le décidez.")}</p></div>
+ <div class="liens"><a href="#/demarrage">${T("Démarrage rapide")} →</a><a href="${dia}" target="_blank" rel="noopener">${T("Diagramme fonctionnel détaillé (pour les curieux)")} →</a></div>`;
 }
 function lancerTimer(etape){
  const lcd=document.getElementById("lcd"),etat=document.getElementById("lcdEtat"),g=document.getElementById("coups");
