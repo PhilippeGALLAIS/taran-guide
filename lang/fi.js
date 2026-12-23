@@ -105,18 +105,23 @@ pages:{
  sequences:{nom:"IPSC-rastit",court:"Luo rasteja, ota aika ja laske Hit Factor.",
   chapo:"Kuvaa rasti vaihe vaiheelta: TARAN+ ottaa ajan, laskee Hit Factorisi ja näyttää, missä voitat aikaa.",
   etapes:[
-   {t:"Sekvenssisi",x:"Ampuma-ajastin › Sekvenssit (IPSC): rastissa lasketaan pisteet ja aika (Hit Factor), drillissä vain aika. Käynnistä sekvenssi napauttamalla sitä."},
+   {t:"Sekvenssisi",x:"Ampuma-ajastin › IPSC: rastissa lasketaan pisteet ja aika (Hit Factor), drillissä vain aika. Käynnistä sekvenssi napauttamalla sitä."},
    {t:"Luo rasti",x:"Anna nimi, valitse ase asekaapista ja lisää vaiheet: ammunta, liikkuminen, lataus, polvistuminen, aseen vaihto… Jos et valitse asetta, käytetään ajastimen näytöllä valittua."},
    {t:"Säädä vaiheet",x:"Merkitse jokaiseen ammuntavaiheeseen pahvitaulut (2 osumaa kuhunkin), metallit ja no-shootit. Valitse sitten Minor tai Major ja lähdön tyyppi."},
+   {t:"Tunnetut drillit",x:"”Drillikirjasto”: Bill Drill, Blake Drill, El Presidente, Mozambique… maalit, kulku ja lähtöasento. ”Lisää omiin sekvensseihin” tekee siitä sekvenssin, jota voit muokata."},
+   {t:"IPSC-komennot",x:"Sekvenssissä, ”IPSC-komennot”: ”Lyhyt” sanoo ”Are you ready?”, ”Standby” ja äänimerkki kuuluu 1–4 s myöhemmin. ”Täysi” käy läpi kaikki komennot lataamisesta aseen varmistamiseen. Tämä on harjoitteluun: seurassa tai kilpailussa komennot antaa tuomari."},
    {t:"Ammu rasti",x:"Palkki näyttää nykyisen vaiheen. Laukausmäärä on vapaa: ajastin pysähtyy, kun 10 sekuntiin ei ole ammuttu, tai painikkeella ”Pysäytä”, ja säilyttää viimeisen laukauksen ajan. Drilli pysähtyy suunniteltuun laukausmäärään."},
    {t:"Yhteenveto",x:"Aika, reaktio ja jokaisen vaiheen kesto sekä ero parhaisiin aikoihisi. Laskettiinko lopussa jokin ääni laukaukseksi? ”Poista viimeinen laukaus” korjaa ajan."},
+   {t:"Tasosi",x:"Tunnetuissa drilleissä, joilla on vertailuajat, yhteenveto kertoo tasosi ja seuraavaan puuttuvan ajan. Menetetyt pisteet lasketaan lisäajaksi."},
    {t:"Pisteet ja Hit Factor",x:"Syötä A, C, D, Miss, kaatuneet metallit, no-shootit ja menettelyvirheet. Hit Factor on pisteiden summa jaettuna ajalla."},
    {t:"Kehityksesi",x:"Käyrä seuraa Hit Factoriasi tai aikaasi. Ihannesuoritus laskee yhteen jokaisen vaiheen parhaat aikasi."},
    {t:"Vertaa 2 suoritusta",x:"Merkitse 2 suoritusta: vaiheiden ajat, pisteet ja Hit Factor näkyvät vierekkäin."},
    {t:"Seurat ja kilpailut",x:"Kokoa enintään 30 rastia seuraan tai kilpailuun ampumajärjestyksessä. Sama rasti voi olla useassa luettelossa."},
+   {t:"Kilpailun tulos",x:"Napauta kilpailua: ampumatta olevat rastit, puuttuvat pisteet ja kokonaisaika. Ensimmäinen suoritus kilpailun luomisen jälkeen lasketaan; valitse toinen napauttamalla rastia."},
+   {t:"Kilpailun kokonaispisteet",x:"”Syötä voittajien HF:t”: kopioi seuran tuloksista divisioonasi paras Hit Factor jokaiselta rastilta. TARAN+ laskee pisteesi ja summan ja näyttää, missä menetät eniten."},
    {t:"Lähetä kelloon",x:"”Lähetä kelloon” kopioi rastin, seuran tai kilpailun. ”Kellossa” näkyy, kun kello on vahvistanut."},
-   {t:"Rastisi ranteessa",x:"Avaa TARAN+ kellossa ja sitten ”Omat rastit”: laukaukset ja vaiheet näkyvät ilman puhelinta. Käynnistä rasti puhelimessa, kun ammut."}],
-  note:"IPSC-säännöt: Comstock-pisteytys, jokaisesta pahvitaulusta lasketaan 2 parasta osumaa. Sivu koskee TARAN+-versiota 1.2.35 ja uudempia."},
+   {t:"Ammu pelkän kellon kanssa",x:"Avaa kellossa ”Omat rastit”, valitse rasti ja sitten ”ALOITA”: se mittaa ajan ilman puhelinta. ”Syötä pisteet” kirjaa osumat ranteessa. Suoritus siirtyy puhelimeen, kun avaat Ampuma-ajastin › IPSC."}],
+  note:"IPSC-säännöt: Comstock-pisteytys, jokaisesta pahvitaulusta lasketaan 2 parasta osumaa. Sivu koskee TARAN+-versiota 1.2.40 ja uudempia."},
  montre:{nom:"Yhdistetty kello",court:"Wear OS -kello tuntee rekyylin ranteessa ja toimii kaukosäätimenä.",
   chapo:"Kun TARAN+ on Wear OS -kellossa (esimerkiksi Galaxy Watch), ääni lasketaan laukaukseksesi vain, jos kello tuntee rekyylin samalla hetkellä. Naapurien laukaukset karsitaan, ja kello näyttää laukauksesi ja käynnistää sarjasi.",
   etapes:[
@@ -132,7 +137,7 @@ pages:{
    {t:"Laukauksesi kellossa",x:"Jokainen laukaus näytetään: numero, väli edelliseen ja täyttyvä rengas. 1. laukauksella kello kertoo reaktioaikasi piippauksesta."},
    {t:"Sarjan loppu",x:"Yhteenveto jää näkyviin: paras väli ja painike ”Aloita alusta”, joka käynnistää uuden sarjan puhelimessa."},
    {t:"Opeta aseeni",x:"Kun kello on ranteessa, 5 opetuslaukausta vahvistuvat itsestään (ääni + rekyyli). Sen jälkeen jokainen kellon vahvistama laukaus tarkentaa aseen profiilia. Jos rekyyliä ei tunneta, vahvistus- ja hylkäyspainikkeet ovat yhä käytettävissä."},
-   {t:"Rastisi ranteessa",x:"Avaa TARAN+ kellossa ja sitten ”Omat rastit”: laukaukset ja vaiheet näkyvät ilman puhelinta. Käynnistä rasti puhelimessa, kun ammut."}],
+   {t:"Ammu pelkän kellon kanssa",x:"Avaa kellossa ”Omat rastit”, valitse rasti ja sitten ”ALOITA”: se mittaa ajan ilman puhelinta. ”Syötä pisteet” kirjaa osumat ranteessa. Suoritus siirtyy puhelimeen, kun avaat Ampuma-ajastin › IPSC."}],
   note:"Pidä kelloa kummassa ranteessa haluat: tukikädessä rekyyli on heikompi mutta tuntuu silti hyvin. Puhelin säilyttää jokaisen laukauksen tarkan ajan; kello vain vahvistaa."},
  diy:{nom:"DIY Five to Gogo",court:"Bonus: rakenna minirata, jossa on 4 taulua ja stop plate, simulaattorin avulla."},
  ratelier:{nom:"Asekaappi",court:"Aseesi, niiden patruunaerät ja kaliiperit.",
@@ -230,5 +235,5 @@ textes:{"Mes stages":"Omat rastit","Club maison":"Kotiseura","3 stages":"3 rasti
  "En orange : le parcours officiel, mesuré depuis l'axe du tireur. En couleur pleine : votre version en salle, qui suit l'officiel quand vous changez la distance.":"Oranssilla: virallinen rata ampujan akselista mitattuna. Täysvärisenä: halliversiosi, joka seuraa virallista, kun muutat etäisyyttä.",
  "Cible {0} : visée à {1} m, {2} cm de diamètre.":"Taulu {0}: tähtäysetäisyys {1} m, halkaisija {2} cm.","Stop plate : la série est terminée, le chrono s'arrête.":"Stop plate: sarja on päättynyt, aika pysähtyy.",
 },
-images:["sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
+images:["sqbiblio","sqordres","sqniveau","sqmatch","sqhf","sqliste","sqedit","sqetapes","sqrun","sqbilan","sqpoints","sqprog","sqcomp","sqclub","sqmenu","apprendre","arme","bilan","cadre","calibdialog","calibpose","compare","compchoix","detect","dr5attention","dr5bilan","dr5bilan2","dr5install","dr5live","dr5live2","dr5options","dr5run","dr5saisie","drbbilan","drbinstall","drbrun","drcomparer","drmenu","drmes","drmesb","drtuiles","ellipse","entretien1","entretien2","estim1","estim2","glisserD","glisserG","groupement","grp1","grp2","histo","langue","libre","livechrono","maliste","modifseance","montrepret","montrereglage","montretirez","nbcoups","partagedrill","partageseance","partagetar","pays","pdfseance","pfcertif","pffiche","pflicence","progression","radar","ratelier","recadre","reg1","reg2","reg3","reg4","regcat","reglageopt","reglages","regmun","regreinit","rythme","score","seance","seancecible","seancevide","suppr","t37","tarassist","tarbilan","tarchoix","tarcomparer","tarcorr","tarepreuve","targongcorr","targongs","tarinstall","tarmatchs","tarmenu","taroptions","tarpays","tarprecision","tarprog","tarremplace","tarremplacer","tarresume","tarseries","timer","timerarme","timerhisto"]
 };
