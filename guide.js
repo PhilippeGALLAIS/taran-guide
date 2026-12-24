@@ -41,12 +41,12 @@ const PAGES = {
    {t:"L'échelle est fixée",x:"TARAN+ affiche la distance (ici 200 mm). Tous les résultats en découlent.",s:"calibrage",p:3},
    {t:"Sur une vraie cible",x:"Glissez les repères pour ajuster, puis touchez Terminer. Vous pouvez recalibrer à tout moment.",s:"img:calibpose"}],
   note:"Astuce : plus les deux repères sont éloignés, plus le calibrage est précis."},
- timer:{ico:"⏱️",nom:"Shot timer",court:"Chronomètre de tir : libre, 3 s / 7 s, olympique, Match TAR, Five to Gogo, Drills.",
+ timer:{ico:"⏱️",nom:"Shot timer",court:"Chronomètre de tir : libre, 3 s / 7 s, olympique, Match TAR, Five to Go, Drills.",
   chapo:"Un vrai timer de stand : bip de départ, temps de chaque coup, bilan de série.",
   etapes:[
-   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique, Match TAR, Five to Gogo ou Drills. Chaque tuile rappelle son principe. Plus bas, la tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
+   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique, Match TAR, Five to Go ou Drills. Chaque tuile rappelle son principe. Plus bas, la tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
    {t:"Régler l'entraînement",x:"Nombre de coups, départ immédiat, fixe ou aléatoire, par time et arrêt après silence : tout se règle avec des curseurs ou les boutons − / +. Les réglages sont rangés en blocs repliables (A Programme, B Assistance, C Arme et suivi) et « + Enregistrer » garde jusqu'à 3 profils.",s:"img:libre"},
-   {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Gogo ont leurs propres réglages, rangés dans les mêmes blocs, avec leurs profils. C50 Live peut compter les points entre les séries. En fin de passe 3 s / 7 s, « Partager mon bilan » crée une image du score.",s:"img:t37"},
+   {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Go ont leurs propres réglages, rangés dans les mêmes blocs, avec leurs profils. C50 Live peut compter les points entre les séries. En fin de passe 3 s / 7 s, « Partager mon bilan » crée une image du score.",s:"img:t37"},
    {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. En Shot timer libre, « Coup 1 » donne votre temps de réaction depuis le bip et « Coups entendus : n sur N » le compte. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"},
    {t:"Apprendre mon arme",x:"Choisissez l'arme, puis tirez 5 coups, un à la fois, en validant chacun. « Valider » prend le dernier son entendu ; si un voisin a tiré en même temps, écartez-le et tirez à nouveau. Ensuite, le Shot timer et le C50 Live ignorent les tirs qui ne ressemblent pas à votre arme, doublettes comprises. Les armes à air (plombs et airsoft) ont leur propre filtre : une arme à air apprise avant la version 1.2 s'affiche « à apprendre », il suffit de la réapprendre. Avec une montre connectée, les tirs sont validés tout seuls.",s:"img:apprendre"},
    {t:"Un profil qui s'affine seul",x:"Chaque série propre (le bon nombre de coups, tous reconnus, aucun parasite) affine le profil. Si vous changez de stand ou de munitions et que des coups sont ignorés à tort, utilisez « Réapprendre ».",s:"img:apprendre"}],
@@ -118,7 +118,7 @@ const PAGES = {
    {t:"Envoyer à la montre",x:"« Envoyer à la montre » copie un stage, un club ou un match. « Sur la montre » s'affiche quand la montre a confirmé.",s:"img:sqmenu"},
    {t:"Tirer avec la montre seule",x:"Sur la montre, ouvrez « Mes stages », choisissez un stage, puis « DÉMARRER » : elle chronomètre sans téléphone. « Saisir les points » note les impacts au poignet. Le run arrive sur le téléphone quand vous ouvrez Shot timer › TSV / IPSC.",s:"montre",p:5}],
   note:"Règles IPSC (TSV en France) : comptage Comstock, les 2 meilleurs impacts comptent par carton. Page valable à partir de la version 1.2.40 de TARAN+."},
- montre:{ico:"⌚",nom:"Montre connectée",court:"Une montre Wear OS sent le recul au poignet et sert de télécommande.",
+ montre:{ico:"⌚",nom:"Montre connectée",court:"Détecte automatiquement les tirs grâce aux mouvements de la montre.",
   chapo:"Avec TARAN+ sur une montre Wear OS (par exemple une Galaxy Watch), un son n'est compté comme votre tir que si la montre sent le recul au même moment. Les tirs des voisins sont écartés, et la montre affiche vos coups et lance vos séries. Réservé à la version Pro.",
   etapes:[
    {t:"Installer TARAN+ sur la montre",x:"TARAN+ doit être installé sur la montre, reliée à votre téléphone. La liaison est directe entre la montre et le téléphone : rien ne passe par Internet.",s:"montre",p:1},
@@ -135,7 +135,7 @@ const PAGES = {
    {t:"Apprendre mon arme",x:"Montre au poignet, vos 5 tirs d'apprentissage sont validés tout seuls (son + recul). Ensuite, chaque tir confirmé par la montre affine le profil de votre arme. Sans recul détecté, les boutons Valider / Écarter restent là.",s:"img:apprendre"},
    {t:"Tirer avec la montre seule",x:"Sur la montre, ouvrez « Mes stages », choisissez un stage, puis « DÉMARRER » : elle chronomètre sans téléphone. « Saisir les points » note les impacts au poignet. Le run arrive sur le téléphone quand vous ouvrez Shot timer › TSV / IPSC.",s:"montre",p:5}],
   note:"Portez la montre au poignet de votre choix : le recul est plus faible au poignet de soutien, mais il reste bien senti. Le téléphone garde le temps exact de chaque coup, la montre ne fait que confirmer."},
- diy:{ico:"🏁",nom:"DIY Five to Gogo",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
+ diy:{ico:"🏁",nom:"DIY Five to Go",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
   chapo:"",etapes:[],note:""},
  ratelier:{ico:"🔫",nom:"Râtelier",court:"Vos armes, leurs lots de munitions et leur calibre.",
   chapo:"Enregistrez vos armes une fois : elles se retrouvent dans toutes les fonctions.",
@@ -153,7 +153,7 @@ const PAGES = {
    {t:"Le suivi de toutes vos armes",x:"Pour chaque arme : coups tirés et jours écoulés depuis le dernier entretien, comparés aux seuils que vous choisissez.",s:"img:entretien1"},
    {t:"Régler les seuils d'une arme",x:"Fixez le nombre de coups et de jours avant entretien, puis activez la notification. « Marquer comme entretenue » remet les compteurs à zéro.",s:"img:entretien2"}],
   note:""},
- historique:{ico:"📈",nom:"Historique & progression",court:"Retrouver séances, courbes et classements.",
+ historique:{ico:"📈",nom:"Historique & progression",court:"Retrouver séances et courbes de progression, à comparer par arme et calibre.",
   chapo:"Trois onglets : Score, Groupement, Timer. Filtrez par arme et par période.",
   etapes:[
    {t:"Retrouver vos séances",x:"Les séances sont rangées par mois : le mois en cours et le précédent sont ouverts, les années passées regroupées. Chaque ligne montre le jour, l'heure, le calibre et l'arme.",s:"img:histo"},
@@ -168,7 +168,7 @@ const PAGES = {
    {t:"Les temps du Shot timer",x:"L'onglet Timer suit, par mode, le temps moyen par coup, la tendance et le classement des séries de la dernière passe. Vos matchs TAR et vos drills y sont aussi rangés. Les modes sans donnée se masquent seuls.",s:"img:timerhisto"},
    {t:"Les temps par arme",x:"Sous les modes, la section « Par arme » rappelle le profil audio appris de chaque arme. Dès que vous tirez avec, elle donne l'écart des doublettes et l'écart entre deux coups au C50 Live, avec leur évolution.",s:"img:timerarme"}],
   note:""},
- profil:{ico:"🪪",nom:"Mon profil",court:"Licence, certificat médical, autorisation et rappels.",
+ profil:{ico:"🪪",nom:"Mon profil",court:"Licence, certificat médical et autorisations, avec rappels d'échéance.",
   chapo:"Vos documents de tireur au même endroit, et un rappel avant chaque date de fin.",
   etapes:[
    {t:"Ouvrir Mon profil",x:"Page disponible à partir de la version 1.2.27 de TARAN+. Dans Réglages, touchez la tuile « Mon profil ». Votre empreinte ou le code du téléphone est demandé à chaque ouverture.",s:"img:regcat"},
@@ -338,7 +338,7 @@ function scene(type,p,france){
 }
 
 function pageDiy(){
- app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>${T("🏁 DIY Five to Gogo")}</h1><p class="chapo">${T("Bonus : un mini parcours de 4 cibles décroissantes et d'une stop plate, à tracer sur la clôture et au sol d'une salle. Réglez la distance, regardez le plan et les repères du parcours officiel, puis la vue depuis le carré du tireur.")}</p>
+ app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>${T("🏁 DIY Five to Go")}</h1><p class="chapo">${T("Bonus : un mini parcours de 4 cibles décroissantes et d'une stop plate, à tracer sur la clôture et au sol d'une salle. Réglez la distance, regardez le plan et les repères du parcours officiel, puis la vue depuis le carré du tireur.")}</p>
  <div class="scene">
    <div class="onglets" role="group" aria-label="${T("Choix de la vue")}">
      <button id="bPlan" aria-pressed="true">${T("Vue de dessus")}</button>
@@ -589,9 +589,9 @@ function pageDemarrage(){
  const etapes=[
   ["pays",T("Choisir votre pays et votre langue"),`<p>${T("Réglages › Pays. Le pays donne les bonnes cibles et les bonnes règles ; la langue suit celle du téléphone.")}</p>${plus("reglages",T("Détails : Réglages"))}`],
   ["ratelier",T("Ajouter votre arme"),`<p>${T("Râtelier › bouton +. Un nom et un calibre suffisent : le calibre règle la détection des impacts.")}</p>${plus("ratelier",T("Détails : Râtelier"))}`],
-  ["seance",T("Choisir comment tirer"),`<p>${T("Deux chemins, selon votre situation :")}</p><div class="choix"><a href="#/live"><b>🎯 ${T("En direct")}</b><small>${T("Le téléphone compte les coups pendant que vous tirez (C50 Live)")}</small></a><a href="#/analyse"><b>🔍 ${T("Photo déjà tirée")}</b><small>${T("Photographiez la cible après la série (Analyse de cible)")}</small></a></div>`],
+  ["seance",T("Choisir votre mode d'analyse"),`<p>${T("Deux chemins, selon votre situation :")}</p><div class="choix"><a href="#/live"><b>🎯 ${T("En direct")}</b><small>${T("Le téléphone compte les coups pendant que vous tirez (C50 Live)")}</small></a><a href="#/analyse"><b>🔍 ${T("Photo déjà tirée")}</b><small>${T("Photographiez la cible après la série (Analyse de cible)")}</small></a></div>`],
   ["detect",T("Vérifier les impacts"),`<p>${T("Les impacts détectés sont cerclés. Touchez-en un pour le retirer, une zone vide pour en ajouter. Les moins sûrs sont en rouge.")}</p>${plus("analyse",T("Détails : Analyse de cible"))}`],
-  ["score",T("Lire le score et garder la séance"),`<p>${T("Score, groupement et progression sont enregistrés dans l'Historique : vous retrouvez vos séances et vos courbes quand vous voulez.")}</p>${plus("historique",T("Détails : Historique"))}`]];
+  ["score",T("Lire le score et garder la séance"),`<p>${T("Votre score, votre groupement et vos statistiques sont enregistrés automatiquement dans l'Historique.")}</p>${plus("historique",T("Détails : Historique"))}`]];
  const suite=["live","analyse","timer","ratelier","historique","profil"].map(k=>{const d=contenu(k);return `<a class="tuile" href="#/${k}"><span class="ico">${d.ico}</span><b>${d.nom}</b><small>${d.court}</small></a>`}).join("");
  app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>🚀 ${T("Démarrage rapide")} <span class="duree">${T("≈ 3 min")}</span></h1><p class="chapo">${T("De l'installation à votre premier score. Chaque étape renvoie vers la page détaillée si vous voulez aller plus loin.")}</p>
  <ol class="qs">${etapes.map(([n,t,h],i)=>`<li>${img(n)}<div><h2><span class="n">${i+1}</span>${t}</h2>${h}</div></li>`).join("")}</ol>
@@ -603,9 +603,9 @@ function pageApercu(){
  const pg=(k,b,pro)=>{const d=contenu(k);return {k,ico:d.ico,nom:d.nom,sub:d.court,b,pro}};
  const lib=(k,ico,nom,sub,b,pro)=>({k,ico,nom:T(nom),sub:T(sub),b,pro});
  const E=[
-  ["1",T("Je prépare"),T("Une seule fois"),[pg("profil",G+" "+L("image licence : Pro")),pg("ratelier",L("1 arme en gratuit")),pg("reglages",G)]],
+  ["1",T("Je prépare"),T("Une seule fois"),[pg("profil",G),pg("ratelier",L("1 arme en gratuit")),pg("reglages",G)]],
   ["2",T("Je tire"),T("Au stand, avec le téléphone"),[pg("live",L("1 session/jour")),pg("timer",L("limité par jour")),pg("tar",L("1 match/jour")),pg("drills",L("1 drill/jour")),pg("sequences",L("2 stages en gratuit")),pg("montre",P,1)]],
-  ["3",T("Je regarde ma cible"),T("Après la série"),[pg("analyse",L("2 séances/jour")),pg("calibrage",G),lib("analyse","🧭","Réglage optique","Combien de clics corriger",P,1)]],
+  ["3",T("Je regarde ma cible"),T("Après la série"),[pg("analyse",L("2 séances/jour")),pg("calibrage",G),lib("analyse","🧭","Réglage optique","Calculer les corrections en clics pour recentrer son groupement.",P,1)]],
   ["4",T("Je garde et je progresse"),T("Tout est enregistré"),[pg("historique",L("2 dernières séances")),lib("historique","📄","Export PDF","Un rapport complet de la séance",P,1),lib("analyse","📲","Partager","Une image de mon bilan",G),lib("reglages","💾","Sauvegarde","Un fichier pour changer de téléphone",G)]]];
  const jeton=x=>`<a class="jeton${x.pro?" p":""}" href="#/${x.k}"><span class="ico">${x.ico}</span><span><b>${x.nom}</b><small>${x.sub}</small>${x.b}</span></a>`;
  const dia=`${RACINE}doc/${LG==="fr"?"diagramme-fonctionnel":"functional-diagram"}.html`;
