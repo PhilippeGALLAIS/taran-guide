@@ -44,9 +44,9 @@ const PAGES = {
  timer:{ico:"⏱️",nom:"Shot timer",court:"Chronomètre de tir : libre, 3 s / 7 s, olympique, Match TAR, Five to Go, Drills.",
   chapo:"Un vrai timer de stand : bip de départ, temps de chaque coup, bilan de série.",
   etapes:[
-   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique, Match TAR, Five to Go ou Drills. Chaque tuile rappelle son principe. Plus bas, la tuile « Apprendre mon arme » sert à reconnaître le son de votre arme.",s:"img:timer"},
+   {t:"Choisir le mode",x:"Libre, pistolet 3 s / 7 s, vitesse olympique, Match TAR, Five to Go ou Drills. Chaque tuile rappelle son principe. Plus bas, la tuile « Apprendre mon arme » sert à reconnaître le son de votre arme. TSV / IPSC et Tir à sec ont leur propre page dans ce guide.",s:"img:timer"},
    {t:"Régler l'entraînement",x:"Nombre de coups, départ immédiat, fixe ou aléatoire, par time et arrêt après silence : tout se règle avec des curseurs ou les boutons − / +. Les réglages sont rangés en blocs repliables (A Programme, B Assistance, C Arme et suivi) et « + Enregistrer » garde jusqu'à 3 profils.",s:"img:libre"},
-   {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Go ont leurs propres réglages, rangés dans les mêmes blocs, avec leurs profils. C50 Live peut compter les points entre les séries. En fin de passe 3 s / 7 s, « Partager mon bilan » crée une image du score.",s:"img:t37"},
+   {t:"Les modes de compétition",x:"Pistolet 3 s / 7 s, vitesse olympique et Five to Go ont leurs propres réglages, rangés dans les mêmes blocs, avec leurs profils. C50 Live peut compter les points entre les séries. En fin de passe 3 s / 7 s, « Partager mon bilan » crée une image du score. Le résultat d'un Five to Go se partage de la même façon.",s:"img:t37"},
    {t:"Départ au bip, temps par coup",x:"Le micro chronomètre chaque coup. En Shot timer libre, « Coup 1 » donne votre temps de réaction depuis le bip et « Coups entendus : n sur N » le compte. Moyenne, meilleur et plus lent coup sont calculés, puis suivis dans Historique & progression.",s:"timer"},
    {t:"Apprendre mon arme",x:"Choisissez l'arme, puis tirez 5 coups, un à la fois, en validant chacun. « Valider » prend le dernier son entendu ; si un voisin a tiré en même temps, écartez-le et tirez à nouveau. Ensuite, le Shot timer et le C50 Live ignorent les tirs qui ne ressemblent pas à votre arme, doublettes comprises. Les armes à air (plombs et airsoft) ont leur propre filtre : une arme à air apprise avant la version 1.2 s'affiche « à apprendre », il suffit de la réapprendre. Avec une montre connectée, les tirs sont validés tout seuls.",s:"img:apprendre"},
    {t:"Un profil qui s'affine seul",x:"Chaque série propre (le bon nombre de coups, tous reconnus, aucun parasite) affine le profil. Si vous changez de stand ou de munitions et que des coups sont ignorés à tort, utilisez « Réapprendre ».",s:"img:apprendre"}],
@@ -107,7 +107,7 @@ const PAGES = {
    {t:"Des drills connus",x:"« Bibliothèque de drills » : Bill Drill, Blake Drill, El Presidente, Mozambique… avec les cibles, le déroulé et la position de départ. « Ajouter à mes séquences » en fait une séquence que vous pouvez modifier.",s:"img:sqbiblio"},
    {t:"Les commandements IPSC",x:"Dans la séquence, « Commandements IPSC » : « Court » annonce « Are you ready? », « Standby », puis le bip 1 à 4 s après. « Complet » suit tous les ordres, du chargement à la mise en sécurité. C'est pour l'entraînement : en club ou en match, l'arbitre commande.",s:"img:sqordres"},
    {t:"Tirer le stage",x:"Le bandeau montre l'étape en cours. Le nombre de coups est libre : le chrono s'arrête après 10 s sans tir, ou avec « Arrêter », et garde le temps du dernier tir. Un drill s'arrête au nombre de coups prévu.",s:"img:sqrun"},
-   {t:"Le bilan",x:"Temps, réaction et durée de chaque étape, avec l'écart sur vos meilleurs temps. Un bruit a été pris pour un tir à la fin ? « Retirer le dernier coup » corrige le temps.",s:"img:sqbilan"},
+   {t:"Le bilan",x:"Temps, réaction et durée de chaque étape, avec l'écart sur vos meilleurs temps. Un bruit a été pris pour un tir à la fin ? « Retirer le dernier coup » corrige le temps. « Partager mon bilan » en fait une image, comme pour le total d'un match.",s:"img:sqbilan"},
    {t:"Votre niveau",x:"Pour les drills connus qui ont des temps de référence, le bilan donne votre niveau et le temps à gagner pour le suivant. Les points perdus comptent comme du temps en plus.",s:"img:sqniveau"},
    {t:"Points et Hit Factor",x:"Saisissez les A, C, D, Miss, le métal tombé, les no-shoots et les procédures. Le Hit Factor est le total des points divisé par le temps.",s:"img:sqpoints"},
    {t:"Votre progression",x:"La courbe suit votre Hit Factor ou votre temps. Le run idéal additionne vos meilleurs temps de chaque étape.",s:"img:sqprog"},
@@ -118,8 +118,26 @@ const PAGES = {
    {t:"Envoyer à la montre",x:"« Envoyer à la montre » copie un stage, un club ou un match. « Sur la montre » s'affiche quand la montre a confirmé.",s:"img:sqmenu"},
    {t:"Tirer avec la montre seule",x:"Sur la montre, ouvrez « Mes stages », choisissez un stage, puis « DÉMARRER » : elle chronomètre sans téléphone. « Saisir les points » note les impacts au poignet. Le run arrive sur le téléphone quand vous ouvrez Shot timer › TSV / IPSC.",s:"montre",p:5}],
   note:"Règles IPSC (TSV en France) : comptage Comstock, les 2 meilleurs impacts comptent par carton. Page valable à partir de la version 1.2.40 de TARAN+."},
+ tirasec:{ico:"🔁",nom:"Tir à sec",court:"Arme vide : la montre mesure vos rechargements, dégainés et changements de cible.",
+  chapo:"Entraînez-vous chez vous, arme vide : la montre donne le départ, mesure vos gestes et montre où passe le temps.",
+  etapes:[
+   {t:"Ouvrir Tir à sec",x:"Shot timer › Tir à sec : vous tirez sans munition et la montre mesure vos gestes. Il faut une montre Wear OS avec TARAN+ : voir la page « Montre connectée ».",s:"img:astuile"},
+   {t:"L'arme vide, toujours",x:"Chambre vérifiée, chargeurs vides, aucune munition dans la pièce, canon vers une direction sûre. Avec une arme en .22 LR, utilisez une cartouche inerte.",s:"img:asmenu"},
+   {t:"Choisir l'exercice",x:"« Rechargement », « Changement de cible », « Dégainé » ou « Enchaînement ». Le déroulé s'affiche sous votre choix : position de départ, puis gestes à faire.",s:"img:asmenu"},
+   {t:"Régler la séance",x:"Choisissez l'arme et le nombre de répétitions : − et + vont de 5 en 5, ou touchez le nombre pour l'écrire. « Bip du téléphone » accompagne la vibration de la montre : laissez l'écran ouvert et montez le volume.",s:"img:asreglages"},
+   {t:"Lancer sur la montre",x:"« Lancer sur la montre » ouvre l'exercice à votre poignet. Vérifiez que l'arme est vide, puis touchez « Vérifié ».",s:"img:asmverif"},
+   {t:"Se remettre en place",x:"Avant chaque répétition, prenez votre temps. Touchez « Je suis prêt » : le départ (vibration et bip) arrive 3 à 5 secondes plus tard.",s:"img:asmpret"},
+   {t:"Lire votre temps",x:"La montre affiche le temps et ses étapes. « Suivante » le garde, « Écarter » le retire. « Pas reconnu » : la répétition ne compte pas, refaites-la.",s:"img:asmtemps"},
+   {t:"Le bilan",x:"La séance arrive sur le téléphone : temps médian, meilleur temps et « Où passe le temps », étape par étape. La courbe suit vos séances du même exercice avec la même arme.",s:"img:asbilan"},
+   {t:"Les défauts du rechargement",x:"Montre à la main forte : TARAN+ cherche les bras restés tendus. Montre à la main faible : la culasse fermée trop tôt. Chaque défaut vu est compté et expliqué. Cette recherche est encore à l'essai.",s:"img:asdefauts"},
+   {t:"Rengainer sans se presser",x:"Quand vous partez de l'étui, TARAN+ vérifie que vous gardez l'arme en place une seconde après le dernier clic. La remise à l'étui n'est jamais chronométrée.",s:"img:asarret"},
+   {t:"Créer votre drill",x:"« + Créer un drill » : choisissez le départ (à l'étui, à 45° ou en visée), puis ajoutez les gestes : clic, rechargement, autre cible, déplacement, genou. Le drill finit toujours par un clic.",s:"img:asdrill"},
+   {t:"Le bilan d'un drill",x:"Le temps de chaque partie, et « Gestes vus par la montre » : déplacements et mises à genou, faits ou oubliés. Pour le genou, ce n'est qu'une indication.",s:"img:asdrillbilan"},
+   {t:"Retrouver vos séances",x:"« Mes séances » les range par mois. Filtrez par exercice et par arme, puis touchez une séance pour rouvrir son bilan.",s:"img:asseances"},
+   {t:"Partager",x:"« Partager mon bilan » crée une image avec votre temps médian. Vos défauts n'y figurent jamais.",s:"img:aspartage"}],
+  note:"La reconnaissance est réglée sur un seul tireur, droitier : elle peut manquer certains de vos gestes. Elle mesure le temps, pas la précision. Page valable à partir de la version 1.2.63 de TARAN+."},
  montre:{ico:"⌚",nom:"Montre connectée",court:"Détecte automatiquement les tirs grâce aux mouvements de la montre.",
-  chapo:"Avec TARAN+ sur une montre Wear OS (par exemple une Galaxy Watch), un son n'est compté comme votre tir que si la montre sent le recul au même moment. Les tirs des voisins sont écartés, et la montre affiche vos coups et lance vos séries. Réservé à la version Pro.",
+  chapo:"Avec TARAN+ sur une montre Wear OS (par exemple une Galaxy Watch), un son n'est compté comme votre tir que si la montre sent le recul au même moment. Les tirs des voisins sont écartés, et la montre affiche vos coups et lance vos séries.",
   etapes:[
    {t:"Installer TARAN+ sur la montre",x:"TARAN+ doit être installé sur la montre, reliée à votre téléphone. La liaison est directe entre la montre et le téléphone : rien ne passe par Internet.",s:"montre",p:1},
    {t:"Activer la montre",x:"Réglages › Montre connectée : activez « Confirmer mes tirs avec la montre ». La ligne d'état indique si la montre est trouvée. Si la montre est trouvée mais ne répond pas, installez TARAN+ dessus.",s:"img:montrereglage"},
@@ -133,7 +151,8 @@ const PAGES = {
    {t:"Vos coups sur la montre",x:"Chaque coup s'affiche : son numéro, l'écart avec le précédent et un anneau qui se remplit. Au 1er coup, la montre donne votre temps de réaction depuis le bip.",s:"montre",p:2},
    {t:"La fin de série",x:"La synthèse reste affichée, avec le meilleur écart et le bouton « Recommencer » qui relance une série sur le téléphone.",s:"montre",p:4},
    {t:"Apprendre mon arme",x:"Montre au poignet, vos 5 tirs d'apprentissage sont validés tout seuls (son + recul). Ensuite, chaque tir confirmé par la montre affine le profil de votre arme. Sans recul détecté, les boutons Valider / Écarter restent là.",s:"img:apprendre"},
-   {t:"Tirer avec la montre seule",x:"Sur la montre, ouvrez « Mes stages », choisissez un stage, puis « DÉMARRER » : elle chronomètre sans téléphone. « Saisir les points » note les impacts au poignet. Le run arrive sur le téléphone quand vous ouvrez Shot timer › TSV / IPSC.",s:"montre",p:5}],
+   {t:"Tirer avec la montre seule",x:"Sur la montre, ouvrez « Mes stages », choisissez un stage, puis « DÉMARRER » : elle chronomètre sans téléphone. « Saisir les points » note les impacts au poignet. Le run arrive sur le téléphone quand vous ouvrez Shot timer › TSV / IPSC.",s:"montre",p:5},
+   {t:"S'entraîner sans munition",x:"Arme vide, la montre mesure aussi vos rechargements, vos dégainés et vos changements de cible : voir la page Tir à sec.",s:"img:asmtemps"}],
   note:"Portez la montre au poignet de votre choix : le recul est plus faible au poignet de soutien, mais il reste bien senti. Le téléphone garde le temps exact de chaque coup, la montre ne fait que confirmer."},
  diy:{ico:"🏁",nom:"DIY Five to Go",court:"Bonus : tracer un mini parcours de 4 cibles et une stop plate, avec simulateur.",custom:true,
   chapo:"",etapes:[],note:""},
@@ -173,6 +192,7 @@ const PAGES = {
   etapes:[
    {t:"Ouvrir Mon profil",x:"Page disponible à partir de la version 1.2.27 de TARAN+. Dans Réglages, touchez la tuile « Mon profil ». Votre empreinte ou le code du téléphone est demandé à chaque ouverture.",s:"img:regcat"},
    {t:"Votre fiche",x:"« Modifier » permet de saisir nom, prénom, alias et date de naissance. Ajoutez une photo ou un avatar si vous le souhaitez. Vos documents et leur durée restante s'affichent en dessous.",s:"img:pffiche"},
+   {t:"Tireur",x:"La carte « Tireur » retient votre main forte et le poignet où vous portez la montre. La montre ne voit pas les mêmes gestes d'un poignet à l'autre.",s:"img:pftireur"},
    {t:"La licence de tir",x:"Ajoutez-la avec Scanner, Photo ou Fichier (image ou PDF). En France, le PDF se télécharge dans votre compte EDEN (eden.fftir.org), page Licence. Saisissez aussi sa date de fin, puis « Enregistrer ».",s:"img:pflicence"},
    {t:"Présenter un document",x:"Licence oubliée ? Ouvrez « Licence de tir » et touchez l'image : elle s'affiche en plein écran, même sans réseau. Le certificat médical fonctionne de la même",s:"img:pflicence"},
    {t:"Le certificat médical",x:"En France, saisissez la date écrite par le médecin : TARAN+ calcule la fin, un an plus tard. S'il est enregistré dans EDEN, vous le retrouvez dans « Mes informations ». Avec un autre pays d'usage, saisissez directement la date de fin. TARAN+ garde seulement cette date, pas le certificat.",s:"img:pfcertif"},
@@ -201,7 +221,7 @@ const PAGES = {
    {t:"Assistance",x:"Rien n'est envoyé sans votre action : un e-mail est préparé et vous le relisez avant l'envoi. La politique de confidentialité est accessible ici.",s:"img:reg4"}],
   note:""},
 };
-const ORDRE=["live","analyse","calibrage","timer","tar","drills","sequences","montre","ratelier","entretien","historique","profil","reglages","diy"];
+const ORDRE=["live","analyse","calibrage","timer","tar","drills","sequences","tirasec","montre","ratelier","entretien","historique","profil","reglages","diy"];
 
 /* ---------- Scènes SVG ---------- */
 function scene(type,p,france){
@@ -604,7 +624,7 @@ function pageApercu(){
  const lib=(k,ico,nom,sub,b,pro)=>({k,ico,nom:T(nom),sub:T(sub),b,pro});
  const E=[
   ["1",T("Je prépare"),T("Une seule fois"),[pg("profil",G),pg("ratelier",L("1 arme en gratuit")),pg("reglages",G)]],
-  ["2",T("Je tire"),T("Au stand, avec le téléphone"),[pg("live",L("1 session/jour")),pg("timer",L("limité par jour")),pg("tar",L("1 match/jour")),pg("drills",L("1 drill/jour")),pg("sequences",L("2 stages en gratuit")),pg("montre",P,1)]],
+  ["2",T("Je tire"),T("Au stand, avec le téléphone"),[pg("live",L("1 session/jour")),pg("timer",L("limité par jour")),pg("tar",L("1 match/jour")),pg("drills",L("1 drill/jour")),pg("sequences",L("2 stages en gratuit")),pg("tirasec",L("1 séance/jour")),pg("montre",G)]],
   ["3",T("Je regarde ma cible"),T("Après la série"),[pg("analyse",L("2 séances/jour")),pg("calibrage",G),lib("analyse","🧭","Réglage optique","Calculer les corrections en clics pour recentrer son groupement.",P,1)]],
   ["4",T("Je garde et je progresse"),T("Tout est enregistré"),[pg("historique",L("2 dernières séances")),lib("historique","📄","Export PDF","Un rapport complet de la séance",P,1),lib("analyse","📲","Partager","Une image de mon bilan",G),lib("reglages","💾","Sauvegarde","Un fichier pour changer de téléphone",G)]]];
  const jeton=x=>`<a class="jeton${x.pro?" p":""}" href="#/${x.k}"><span class="ico">${x.ico}</span><span><b>${x.nom}</b><small>${x.sub}</small>${x.b}</span></a>`;
@@ -612,7 +632,7 @@ function pageApercu(){
  app.innerHTML=`<a class="retour" href="#/">← ${u().som}</a><h1>${T("TARAN+ en un coup d'œil")}</h1><p class="chapo">${T("Le parcours d'un tireur dans l'appli, en 4 étapes. Touchez une fonction pour ouvrir sa page.")}</p>
  <div class="legende-fp"><b>${T("Gratuit ou Pro ?")}</b>${G}${L("Gratuit avec limites")}${P}</div>
  <div class="flux">${E.map(([n,t,q,js],i)=>`<section class="etape"><header><span class="num">${n}</span><div><h2>${t}</h2><div class="q">${q}</div></div></header><div class="jetons">${js.map(jeton).join("")}</div></section>${i<3?'<div class="fleche" aria-hidden="true">↓</div>':""}`).join("")}</div>
- <div class="pro-encart"><h2>🔒 ${T("Passer à Pro")}</h2><p>${T("Un achat unique, sans abonnement : plus aucune limite, et le réglage optique, l'export PDF et la montre connectée. Rien n'est jamais effacé en version gratuite.")}</p></div>
+ <div class="pro-encart"><h2>🔒 ${T("Passer à Pro")}</h2><p>${T("Un achat unique, sans abonnement : plus aucune limite, et le réglage optique et l'export PDF. Rien n'est jamais effacé en version gratuite.")}</p></div>
  <div class="tel"><span class="ico">🔒</span><p><b>${T("Tout reste sur votre téléphone.")}</b> ${T("Vos photos, séances et armes ne sont envoyées nulle part. Seule votre sauvegarde ou un PDF quitte l'appli, quand vous le décidez.")}</p></div>
  <div class="liens"><a href="#/demarrage">${T("Démarrage rapide")} →</a><a href="${dia}" target="_blank" rel="noopener">${T("Diagramme fonctionnel détaillé (pour les curieux)")} →</a></div>`;
 }
